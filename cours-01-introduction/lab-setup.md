@@ -1,3 +1,9 @@
+---
+title: Mise en place du lab
+parent: "Cours 01 — Introduction"
+nav_order: 1
+---
+
 # Mise en place du laboratoire
 
 Objectif : un environnement **isolé** où l'on peut attaquer des machines volontairement vulnérables, sans toucher à Internet ni au réseau local.

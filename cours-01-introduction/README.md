@@ -1,3 +1,10 @@
+---
+title: "Cours 01 — Introduction"
+nav_order: 2
+has_children: true
+permalink: /cours-01-introduction/
+---
+
 # Cours 01 — Introduction à l'Ethical Hacking
 
 ## Objectifs

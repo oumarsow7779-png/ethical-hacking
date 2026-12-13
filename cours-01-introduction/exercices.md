@@ -1,3 +1,9 @@
+---
+title: Exercices
+parent: "Cours 01 — Introduction"
+nav_order: 2
+---
+
 # Exercices — Cours 01
 
 ## Partie A — Questions de cours
