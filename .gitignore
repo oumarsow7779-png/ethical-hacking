@@ -1,0 +1,27 @@
+# Machines virtuelles et images (trop lourdes pour GitHub)
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.iso
+*.vbox
+*.vbox-prev
+
+# Captures réseau et résultats de scans pouvant contenir des données sensibles
+*.pcap
+*.pcapng
+*.cap
+
+# Fichiers de mots de passe / hashes / clés
+*.key
+*.pem
+*.hash
+wordlists/
+secrets/
+.env
+
+# Système
+.DS_Store
+Thumbs.db
+*.swp
+*~
