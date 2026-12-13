@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{% if page.module != nil %}{% assign m = site.data.modules[page.module] %}{% endif %}
+<div class="wrap prose-wrap">
+  {% if m %}
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <a class="back-chip" href="{{ '/modules/' | append: m.slug | append: '/' | relative_url }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+      Module {{ m.code }} · {{ m.title }}
+    </a>
+  </nav>
+  {% if page.dir == "/cours-01-introduction/" %}
+  <div class="subnav" role="tablist">
+    <a href="{{ '/cours-01-introduction/' | relative_url }}" {% if page.url == "/cours-01-introduction/" %}aria-current="page"{% endif %}>Notes</a>
+    <a href="{{ '/cours-01-introduction/lab-setup.html' | relative_url }}" {% if page.name == "lab-setup.md" %}aria-current="page"{% endif %}>Mise en place du lab</a>
+    <a href="{{ '/cours-01-introduction/exercices.html' | relative_url }}" {% if page.name == "exercices.md" %}aria-current="page"{% endif %}>Exercices</a>
+  </div>
+  {% endif %}
+  {% endif %}
+  <article class="prose">
+    {{ content }}
+  </article>
+</div>

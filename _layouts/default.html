@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'fr' }}" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {% if page.url == "/" %}{% assign doc_title = site.title | append: " · " | append: site.universite %}{% else %}{% assign doc_title = page.title | append: " · " | append: site.title %}{% endif %}
+  <title>{{ doc_title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ethical Hacking">
+  <meta property="og:title" content="{{ doc_title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/img/icon-512.png' | absolute_url }}">
+  <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/img/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/icon-180.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script>
+    (function(){try{var t=localStorage.getItem('eh-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
+  </script>
+</head>
+<body class="{{ page.body_class | default: 'page' }}">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="Accueil">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="currentColor"/><path d="M11 16.2l3.4 3.4L21.5 12.5" fill="none" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>Ethical Hacking</strong><small>{{ site.universite }}</small></span>
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="{{ '/' | relative_url }}" {% if page.url == "/" %}aria-current="page"{% endif %}>Accueil</a>
+      <a href="{{ '/modules/' | relative_url }}" {% if page.layout == "module" or page.url == "/modules/" %}aria-current="page"{% endif %}>Modules</a>
+      <a href="{{ '/labs/' | relative_url }}" {% if page.url == "/labs/" %}aria-current="page"{% endif %}>Labs</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-open-search aria-label="Rechercher">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème">
+        <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+    </div>
+    <div class="read-progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <main id="contenu">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <p class="footer-warn"><strong>Usage strictement pédagogique.</strong> Ces techniques se pratiquent uniquement dans le labo isolé ou avec une autorisation écrite du propriétaire (loi sénégalaise n° 2008-11 sur la cybercriminalité).</p>
+    <p class="footer-meta">{{ site.universite }} · {{ site.niveau }} · <a href="{{ site.repo_url }}" rel="noopener">Code source sur GitHub</a></p>
+  </footer>
+
+  <nav class="tabbar" aria-label="Navigation mobile">
+    <a href="{{ '/' | relative_url }}" {% if page.url == "/" %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span>
+    </a>
+    <a href="{{ '/modules/' | relative_url }}" {% if page.layout == "module" or page.url == "/modules/" %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Modules</span>
+    </a>
+    <a href="{{ '/labs/' | relative_url }}" {% if page.url == "/labs/" %}aria-current="page"{% endif %}>
+      <svg viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>Labs</span>
+    </a>
+    <button type="button" data-open-search>
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span>
+    </button>
+  </nav>
+
+  <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+    <div class="search-panel">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="search-input" placeholder="nmap, CVE, XSS, PKI…" autocomplete="off" enterkeyhint="search" aria-label="Rechercher dans le cours">
+        <button type="button" class="search-close" data-close-search>Fermer</button>
+      </div>
+      <ul class="search-results" id="search-results" role="listbox"></ul>
+      <p class="search-hint" id="search-hint">Tapez un mot-clé : un outil, une notion, un numéro de module.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>window.EH = { base: "{{ site.baseurl }}", searchUrl: "{{ '/search.json' | relative_url }}", sw: "{{ '/sw.js' | relative_url }}" };</script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

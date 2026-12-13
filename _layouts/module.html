@@ -1,0 +1,210 @@
+---
+layout: default
+body_class: module-page
+---
+{% assign mods = site.data.modules %}
+{% assign m = mods[page.idx] %}
+{% assign prev_i = page.idx | minus: 1 %}
+{% assign next_i = page.idx | plus: 1 %}
+{% assign bloc_i = m.bloc | minus: 1 %}
+{% assign bloc = site.data.blocs[bloc_i] %}
+
+<section class="mod-hero" data-module="{{ m.code }}" data-slug="{{ m.slug }}" data-title="{{ m.title | escape }}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane">
+      <a class="back-chip on-dark" href="{{ '/modules/' | relative_url }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        Tous les modules
+      </a>
+    </nav>
+    <p class="eyebrow">Module {{ m.code }} · Bloc {{ m.bloc }} · {{ bloc.title }}</p>
+    <h1><span class="mod-num" aria-hidden="true">{{ m.code }}</span>{{ m.title }}</h1>
+    <p class="lead">{{ m.subtitle }}</p>
+    <ul class="meta-chips">
+      {% for x in m.meta %}<li><span>{{ x[0] | capitalize }}</span>{{ x[1] }}</li>{% endfor %}
+    </ul>
+    <button type="button" class="done-btn" data-done="{{ m.code }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+      <span data-label>Marquer comme terminé</span>
+    </button>
+  </div>
+</section>
+
+<div class="seg-wrap" id="seg">
+  <div class="wrap">
+    <div class="seg" role="tablist" aria-label="Parties du module">
+      <button role="tab" id="t-cours" aria-controls="cours" aria-selected="true" data-tab="cours">Cours</button>
+      <button role="tab" id="t-pratique" aria-controls="pratique" aria-selected="false" data-tab="pratique">Pratique</button>
+      <button role="tab" id="t-evaluation" aria-controls="evaluation" aria-selected="false" data-tab="evaluation">Évaluation</button>
+      <span class="seg-thumb" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap panels" id="panels">
+
+  <!-- ======================= COURS ======================= -->
+  <section class="panel" id="cours" role="tabpanel" aria-labelledby="t-cours">
+
+    <h2 class="sec-title"><small>Objectifs</small>Ce que vous saurez faire</h2>
+    <ol class="objectives">
+      {% for o in m.objectives %}<li><span class="n">{{ forloop.index | prepend: '0' }}</span><p>{{ o }}</p></li>{% endfor %}
+    </ol>
+
+    <h2 class="sec-title"><small>Notions clés</small>L'essentiel à comprendre</h2>
+    <div class="accordion">
+      {% for n in m.notions %}
+      <details class="acc" {% if forloop.first %}open{% endif %}>
+        <summary><span class="n">{{ forloop.index | prepend: '0' }}</span><span class="acc-t">{{ n[0] }}</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="acc-b"><p>{{ n[1] }}</p></div>
+      </details>
+      {% endfor %}
+    </div>
+
+    <h2 class="sec-title"><small>Méthode</small>Étape par étape</h2>
+    <div class="steps-scroller" tabindex="0" aria-label="Étapes de la méthode, faites défiler horizontalement">
+      <ol class="steps">
+        {% for s in m.method %}
+        <li class="step"><span class="step-n">Étape {{ forloop.index }}</span><h3>{{ s[0] }}</h3><p>{{ s[1] }}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="dots" aria-hidden="true">{% for s in m.method %}<i></i>{% endfor %}</div>
+
+    <h2 class="sec-title"><small>Synthèse</small>{{ m.table_title }}</h2>
+    {% assign head = m.table[0] %}
+    <div class="table-cards">
+      <table>
+        <thead><tr>{% for h in head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for r in m.table offset:1 %}
+          <tr>{% for c in r %}<td data-label="{{ head[forloop.index0] | escape }}">{{ c }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-title"><small>Boîte à outils</small>Outils de référence</h2>
+    <ul class="tools">
+      {% for t in m.tools %}<li><strong>{{ t[0] }}</strong><span>{{ t[1] }}</span></li>{% endfor %}
+    </ul>
+
+    {% if page.idx == 0 %}
+    <div class="callout">
+      <h3>Aller plus loin</h3>
+      <div class="link-cards">
+        <a href="{{ '/cours-01-introduction/' | relative_url }}"><strong>Notes détaillées</strong><span>Vocabulaire, types de hackers, phases, cadre légal</span></a>
+        <a href="{{ '/cours-01-introduction/lab-setup.html' | relative_url }}"><strong>Mise en place du lab</strong><span>VirtualBox, Kali, Metasploitable, réseau isolé</span></a>
+        <a href="{{ '/cours-01-introduction/exercices.html' | relative_url }}"><strong>Exercices</strong><span>Questions de cours, pratique et mini-rapport</span></a>
+      </div>
+    </div>
+    {% endif %}
+
+    <button type="button" class="next-part" data-go="pratique">Passer à la pratique<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+
+  <!-- ======================= PRATIQUE ======================= -->
+  <section class="panel" id="pratique" role="tabpanel" aria-labelledby="t-pratique" hidden>
+
+    <h2 class="sec-title"><small>Atelier en labo</small>{{ m.lab_title }}</h2>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>boîte à outils · 10.10.10.10</span><button type="button" class="copy" data-copy>Copier</button></div>
+      <pre><code>{{ m.lab_code | escape }}</code></pre>
+    </div>
+    <aside class="rule">
+      <strong>Règle du labo</strong>
+      {% for r in m.lab_rule %}<p>{{ r }}</p>{% endfor %}
+    </aside>
+
+    <h2 class="sec-title"><small>Travaux pratiques</small>{{ m.tp_title }}</h2>
+    <p class="tp-obj">{{ m.tp_objective }}</p>
+    <ul class="checklist" data-store="tp-{{ m.code }}">
+      {% for s in m.tp_steps %}
+      <li><label><input type="checkbox" value="{{ forloop.index }}"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="txt">{{ s }}</span></label></li>
+      {% endfor %}
+    </ul>
+    <div class="deliverable">
+      <div><small>Livrable</small><p>{{ m.tp_deliverable }}</p></div>
+      <span class="pill">{{ m.tp_duration | downcase | capitalize }}</span>
+    </div>
+
+    <article class="lab-card">
+      <div class="lab-card-head">
+        <span class="lab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg></span>
+        <div><small>Lab Docker du module</small><h3>{{ m.lab.title }}</h3></div>
+      </div>
+      <p>{{ m.lab.objective }}</p>
+      <ul class="tag-list">{% for t in m.lab.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+      <dl class="lab-facts">
+        {% if m.lab.duration != "" %}<div><dt>Durée</dt><dd>{{ m.lab.duration }}</dd></div>{% endif %}
+        {% if m.lab.team != "" %}<div><dt>Organisation</dt><dd>{{ m.lab.team }}</dd></div>{% endif %}
+        <div><dt>Approche</dt><dd>{% if m.lab.defensive %}Défensive{% else %}Audit en labo{% endif %}</dd></div>
+      </dl>
+      <div class="term small">
+        <div class="term-bar"><i></i><i></i><i></i><span>votre dépôt de labs</span><button type="button" class="copy" data-copy>Copier</button></div>
+        <pre><code>./lab.sh demarrer {{ m.num }}
+./lab.sh shell {{ m.num }}
+# … travail, puis rendu dans modules/{{ m.slug }}/rendu/RENDU.md
+./lab.sh arreter {{ m.num }}</code></pre>
+      </div>
+    </article>
+
+    <h2 class="sec-title"><small>Défense</small>Contre-mesures</h2>
+    <div class="two-col">
+      <div class="col-card">
+        <h3><span class="dot em"></span>Prévenir</h3>
+        <ul>{% for x in m.prevent %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+      <div class="col-card">
+        <h3><span class="dot gold"></span>Détecter et répondre</h3>
+        <ul>{% for x in m.detect %}<li>{{ x }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+
+    <h2 class="sec-title"><small>Droit et éthique</small>Cadre légal</h2>
+    <blockquote class="quote">{{ m.legal_quote }}</blockquote>
+    <div class="legal">
+      {% for l in m.legal %}<div><small>{{ l[0] | downcase | capitalize }}</small><p>{{ l[1] }}</p></div>{% endfor %}
+    </div>
+
+    <button type="button" class="next-part" data-go="evaluation">Passer à l'évaluation<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+
+  <!-- ======================= ÉVALUATION ======================= -->
+  <section class="panel" id="evaluation" role="tabpanel" aria-labelledby="t-evaluation" hidden>
+
+    <h2 class="sec-title"><small>Quiz de validation</small>Testez-vous</h2>
+    <p class="muted">Répondez à voix haute ou par écrit, puis indiquez si vous maîtrisez la question. Vos choix restent sur cet appareil.</p>
+    <ol class="quiz" data-store="quiz-{{ m.code }}">
+      {% for q in m.quiz %}
+      <li class="q" data-q="{{ forloop.index }}">
+        <span class="q-n">Q{{ forloop.index }}</span>
+        <p>{{ q }}</p>
+        <div class="q-actions" role="group" aria-label="Auto-évaluation Q{{ forloop.index }}">
+          <button type="button" data-val="ok">Je sais</button>
+          <button type="button" data-val="revoir">À revoir</button>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h2 class="sec-title"><small>Synthèse</small>À retenir</h2>
+    <ol class="recap">
+      {% for r in m.recap %}<li>{{ r }}</li>{% endfor %}
+    </ol>
+
+    <button type="button" class="done-btn big" data-done="{{ m.code }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+      <span data-label>Marquer comme terminé</span>
+    </button>
+  </section>
+
+  <nav class="pager" aria-label="Modules précédent et suivant">
+    {% if page.idx > 0 %}{% assign p = mods[prev_i] %}
+    <a class="pg prev" href="{{ '/modules/' | append: p.slug | append: '/' | relative_url }}" data-swipe="prev"><small>← Module {{ p.code }}</small><span>{{ p.short }}</span></a>
+    {% else %}<span></span>{% endif %}
+    {% if next_i < mods.size %}{% assign n = mods[next_i] %}
+    <a class="pg next" href="{{ '/modules/' | append: n.slug | append: '/' | relative_url }}" data-swipe="next"><small>Module {{ n.code }} →</small><span>{{ n.short }}</span></a>
+    {% endif %}
+  </nav>
+</div>

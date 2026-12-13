@@ -1,0 +1,7 @@
+<div class="chips" role="tablist" aria-label="Filtrer par bloc">
+  <button type="button" class="chip" aria-pressed="true" data-filter="all">Tous</button>
+  {% for b in site.data.blocs %}<button type="button" class="chip" aria-pressed="false" data-filter="{{ b.id }}">{{ b.id }} · {{ b.title }}</button>{% endfor %}
+</div>
+<ul class="mgrid">
+  {% for m in site.data.modules %}{% include module-card.html m=m %}{% endfor %}
+</ul>

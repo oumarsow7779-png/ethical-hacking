@@ -1,23 +1,24 @@
 title: Ethical Hacking
-description: Notes de cours, labs et exercices d'Ethical Hacking
+description: Cours de cybersécurité · hacking éthique, audit et défense · Université Amadou Mahtar Mbow
 lang: fr
+baseurl: "/ethical-hacking"
+url: "https://oumarsow7779-png.github.io"
+repo_url: "https://github.com/oumarsow7779-png/ethical-hacking"
+universite: "Université Amadou Mahtar Mbow"
+niveau: "Licence 3 / Master 1"
 
-remote_theme: just-the-docs/just-the-docs@v0.10.0
-plugins:
-  - jekyll-remote-theme
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
 
-color_scheme: dark
-
-search_enabled: true
-heading_anchors: true
-back_to_top: true
-back_to_top_text: "Haut de page"
-
-aux_links:
-  "Voir sur GitHub": "https://github.com/oumarsow7779-png/ethical-hacking"
-aux_links_new_tab: true
-
-footer_content: "⚠️ Usage strictement pédagogique — à pratiquer uniquement dans un lab isolé ou avec autorisation écrite."
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
 
 exclude:
   - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

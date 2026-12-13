@@ -1,7 +1,6 @@
 ---
-title: "Cours 01 — Introduction"
-nav_order: 2
-has_children: true
+title: "Cours 01 · Notes détaillées"
+module: 0
 permalink: /cours-01-introduction/
 ---
 

@@ -1,7 +1,6 @@
 ---
-title: Mise en place du lab
-parent: "Cours 01 — Introduction"
-nav_order: 1
+title: "Cours 01 · Mise en place du lab"
+module: 0
 ---
 
 # Mise en place du laboratoire

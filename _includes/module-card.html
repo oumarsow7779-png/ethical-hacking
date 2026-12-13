@@ -1,0 +1,8 @@
+<li class="mcard" data-bloc="{{ include.m.bloc }}" data-code="{{ include.m.code }}">
+  <a href="{{ '/modules/' | append: include.m.slug | append: '/' | relative_url }}">
+    <span class="mcard-top"><span class="mcard-num">{{ include.m.code }}</span><span class="mcard-state" aria-hidden="true"></span></span>
+    <strong>{{ include.m.title }}</strong>
+    <span class="mcard-sub">{{ include.m.subtitle }}</span>
+    <span class="mcard-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/></svg>{{ include.m.lab.title }}</span>
+  </a>
+</li>

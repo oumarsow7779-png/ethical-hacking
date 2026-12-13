@@ -1,0 +1,4028 @@
+[
+ {
+  "num": 1,
+  "title": "Introduction au hacking éthique",
+  "subtitle": "Concepts fondamentaux, acteurs, méthodologies et cadre juridique du test d'intrusion",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
+  "objectives": [
+   "Définir la triade CIA et les notions de menace, vulnérabilité, risque",
+   "Distinguer hacker éthique, hacktiviste et cybercriminel",
+   "Décrire les 5 phases d'une attaque et les méthodologies reconnues",
+   "Situer le test d'intrusion dans son cadre légal et contractuel"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (2 h cours + 1 h TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Bases réseaux (TCP/IP) et systèmes Linux/Windows"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Triade CIA",
+    "Confidentialité, Intégrité, Disponibilité : les trois propriétés que toute mesure de sécurité protège. On y ajoute souvent authenticité et non-répudiation."
+   ],
+   [
+    "Menace, vulnérabilité, risque",
+    "Une menace exploite une vulnérabilité pour produire un impact. Risque = probabilité × impact. Le pentest mesure la probabilité réelle d'exploitation."
+   ],
+   [
+    "Types de hackers",
+    "White hat (autorisé), black hat (malveillant), grey hat (sans mandat), script kiddies, hacktivistes, acteurs étatiques (APT), menaces internes."
+   ],
+   [
+    "Types de tests",
+    "Boîte noire (aucune info), boîte grise (accès partiel), boîte blanche (code et architecture fournis). Interne ou externe, annoncé ou non."
+   ]
+  ],
+  "method": [
+   [
+    "Reconnaissance",
+    "Collecte passive et active d'informations sur la cible."
+   ],
+   [
+    "Scanning",
+    "Identification des hôtes, ports, services et vulnérabilités."
+   ],
+   [
+    "Obtention d'accès",
+    "Exploitation d'une faille pour entrer dans le système."
+   ],
+   [
+    "Maintien d'accès",
+    "Persistance, élévation de privilèges, pivot latéral."
+   ],
+   [
+    "Effacement des traces",
+    "Ce que l'attaquant fait ; le pentester, lui, documente et rapporte."
+   ]
+  ],
+  "table_title": "Méthodologies et référentiels",
+  "table": [
+   [
+    "Référentiel",
+    "Apport",
+    "Usage typique"
+   ],
+   [
+    "PTES",
+    "Standard d'exécution du pentest en 7 étapes",
+    "Cadre global d'une mission"
+   ],
+   [
+    "OWASP WSTG",
+    "Guide de test des applications web",
+    "Audit d'applications"
+   ],
+   [
+    "NIST SP 800-115",
+    "Guide technique de test de sécurité",
+    "Organisations publiques"
+   ],
+   [
+    "OSSTMM",
+    "Mesure opérationnelle de la sécurité",
+    "Tests quantifiés"
+   ],
+   [
+    "MITRE ATT&CK",
+    "Base des tactiques et techniques adverses",
+    "Red team, détection"
+   ]
+  ],
+  "tools": [
+   [
+    "Kali Linux",
+    "Distribution de référence regroupant plusieurs centaines d'outils d'audit."
+   ],
+   [
+    "Parrot OS",
+    "Alternative à Kali, plus légère, orientée sécurité et vie privée."
+   ],
+   [
+    "VirtualBox / VMware",
+    "Virtualisation du labo : attaquant et cibles sur un réseau isolé."
+   ],
+   [
+    "Metasploitable 2",
+    "VM Linux volontairement vulnérable, cible pédagogique."
+   ],
+   [
+    "DVWA",
+    "Application web vulnérable pour s'exercer aux failles OWASP."
+   ],
+   [
+    "CherryTree / Obsidian",
+    "Prise de notes structurée pendant la mission."
+   ]
+  ],
+  "lab_title": "Mise en place du labo",
+  "lab_code": "# Vérifier l'adresse IP de la VM Kali\n$ ip a\n \n# Mettre à jour les paquets\n$ sudo apt update && sudo apt upgrade -y\n \n# Tester la connectivité vers Metasploitable\n$ ping -c 3 10.10.10.20\n \n# Créer l'arborescence de la mission\n$ mkdir -p ~/mission/{recon,scan,exploit,rapport}\n \n# Journaliser la session terminal\n$ script -a ~/mission/journal.log\n \n# Vérifier qu'Internet n'est pas joignable\n$ ping -c 2 8.8.8.8",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Le labo doit rester en réseau « host-only » : aucune machine cible ne doit être exposée à Internet."
+  ],
+  "prevent": [
+   "Politique de sécurité et classification des actifs",
+   "Gestion des correctifs et durcissement",
+   "Défense en profondeur (réseau, hôte, application)",
+   "Sensibilisation régulière des utilisateurs"
+  ],
+  "detect": [
+   "Journalisation centralisée (SIEM)",
+   "Surveillance réseau (IDS/IPS)",
+   "Plan de réponse aux incidents testé",
+   "Tests d'intrusion et audits périodiques"
+  ],
+  "legal_quote": "Sans autorisation écrite, une technique de hacking éthique devient une infraction. C'est le mandat, pas l'outil, qui fait la différence.",
+  "legal": [
+   [
+    "CONTRAT ET PÉRIMÈTRE",
+    "Lettre de mission signée : périmètre, dates, techniques autorisées, contacts d'urgence."
+   ],
+   [
+    "CONFIDENTIALITÉ",
+    "Accord de non-divulgation (NDA) ; les données découvertes ne sortent jamais de la mission."
+   ],
+   [
+    "DROIT SÉNÉGALAIS",
+    "Loi n°2008-11 sur la cybercriminalité : l'accès ou le maintien frauduleux dans un système est puni."
+   ]
+  ],
+  "tp_title": "Monter son labo d'audit",
+  "tp_objective": "Disposer d'un environnement isolé et fonctionnel pour l'ensemble du cours.",
+  "tp_steps": [
+   "Installer VirtualBox et importer les VM Kali, Metasploitable 2 et Windows (version d'évaluation).",
+   "Créer un réseau « host-only » 10.10.10.0/24 et y rattacher les trois VM.",
+   "Vérifier la connectivité entre les VM et l'absence d'accès Internet des cibles.",
+   "Prendre un instantané (snapshot) propre de chaque VM.",
+   "Rédiger une lettre de mission fictive pour le labo (périmètre, dates, règles)."
+  ],
+  "tp_deliverable": "Schéma du labo (IP, rôles des VM), captures de connectivité et lettre de mission signée par le binôme.",
+  "tp_duration": "DURÉE 1 H  ·  EN BINÔME",
+  "quiz": [
+   "Quelle est la différence entre une vulnérabilité et une menace ?",
+   "Citez les 5 phases d'une intrusion dans l'ordre.",
+   "Qu'est-ce qu'un test en boîte grise ?",
+   "Quel document rend un test d'intrusion légal ?"
+  ],
+  "recap": [
+   "La sécurité protège la confidentialité, l'intégrité et la disponibilité des actifs.",
+   "Le hacker éthique suit une méthodologie (PTES, OWASP, NIST) et documente tout.",
+   "Aucun test sans mandat écrit : c'est la frontière entre audit et délit."
+  ],
+  "slug": "01-introduction-hacking-ethique",
+  "short": "Introduction au hacking éthique",
+  "lab": {
+   "title": "Monter son labo d'audit",
+   "tools": [
+    "Kali",
+    "serveur Linux",
+    "web"
+   ],
+   "duration": "1 h de TP",
+   "team": "individuel",
+   "objective": "Disposer d'un environnement d'audit isolé et fonctionnel, qui servira pour tout le cours, et prendre dès maintenant les bonnes habitudes d'un auditeur : périmètre, journal, arborescence de mission.",
+   "defensive": false
+  },
+  "bloc": 1,
+  "code": "01"
+ },
+ {
+  "num": 2,
+  "title": "Footprinting et reconnaissance",
+  "subtitle": "Collecter l'information publique sur une cible avant tout contact technique",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Distinguer reconnaissance passive et active",
+   "Exploiter les sources ouvertes (OSINT) de manière méthodique",
+   "Cartographier domaines, sous-domaines et plages IP d'une organisation",
+   "Proposer des mesures pour réduire l'exposition informationnelle"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 01, notions DNS et HTTP"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Reconnaissance passive",
+    "Aucune interaction directe avec la cible : moteurs de recherche, WHOIS, registres publics, réseaux sociaux, archives web."
+   ],
+   [
+    "Reconnaissance active",
+    "Interaction directe mais légère : requêtes DNS, visite du site, bannières. Laisse des traces dans les journaux de la cible."
+   ],
+   [
+    "OSINT",
+    "Open Source Intelligence : renseignement à partir de sources ouvertes. Méthode : planifier, collecter, traiter, analyser, diffuser."
+   ],
+   [
+    "Surface d'attaque",
+    "Ensemble des points d'entrée exposés : domaines, IP, services, employés, technologies, fuites de données."
+   ]
+  ],
+  "method": [
+   [
+    "Organisation",
+    "Activités, sites, filiales, organigramme public."
+   ],
+   [
+    "Domaines et DNS",
+    "WHOIS, sous-domaines, enregistrements MX, TXT, NS."
+   ],
+   [
+    "Réseau",
+    "Plages IP, fournisseur, ASN, certificats TLS."
+   ],
+   [
+    "Personnes",
+    "Employés, formats d'e-mail, profils professionnels."
+   ],
+   [
+    "Synthèse",
+    "Cartographie consolidée de la surface d'attaque."
+   ]
+  ],
+  "table_title": "Sources d'information et ce qu'elles révèlent",
+  "table": [
+   [
+    "Source",
+    "Information obtenue",
+    "Type"
+   ],
+   [
+    "WHOIS / registres",
+    "Titulaire, dates, serveurs DNS",
+    "Passive"
+   ],
+   [
+    "Opérateurs Google",
+    "Fichiers exposés, pages oubliées",
+    "Passive"
+   ],
+   [
+    "Certificate Transparency",
+    "Sous-domaines via certificats TLS",
+    "Passive"
+   ],
+   [
+    "Wayback Machine",
+    "Anciennes versions du site",
+    "Passive"
+   ],
+   [
+    "Requêtes DNS",
+    "MX, NS, TXT, transferts de zone",
+    "Active"
+   ]
+  ],
+  "tools": [
+   [
+    "theHarvester",
+    "Collecte e-mails, sous-domaines et hôtes depuis des sources publiques."
+   ],
+   [
+    "Maltego CE",
+    "Analyse graphique des liens entre entités (domaines, personnes, IP)."
+   ],
+   [
+    "Recon-ng",
+    "Framework modulaire de reconnaissance en ligne de commande."
+   ],
+   [
+    "Amass",
+    "Énumération avancée de sous-domaines (OWASP)."
+   ],
+   [
+    "Shodan",
+    "Moteur de recherche d'équipements et services exposés sur Internet."
+   ],
+   [
+    "dig / whois",
+    "Interrogation DNS et registres de domaines."
+   ]
+  ],
+  "lab_title": "Reconnaissance sur un domaine de labo",
+  "lab_code": "# Informations d'enregistrement du domaine\n$ whois labo-uam.local\n \n# Serveurs de messagerie\n$ dig MX labo-uam.local @10.10.10.5\n \n# Tentative de transfert de zone (mal configuré ?)\n$ dig AXFR labo-uam.local @10.10.10.5\n \n# Collecte OSINT sur un domaine autorisé\n$ theHarvester -d mondomaine.sn -b crtsh\n \n# Recherche de fichiers exposés (Google)\n$ site:mondomaine.sn filetype:pdf\n \n# Énumération passive des sous-domaines\n$ amass enum -passive -d mondomaine.sn",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Pour l'OSINT réel, n'utilisez que votre propre domaine ou un domaine fourni par l'enseignant."
+  ],
+  "prevent": [
+   "Limiter les informations publiées (offres d'emploi, CV)",
+   "Désactiver les transferts de zone DNS publics",
+   "Protection WHOIS et adresses génériques",
+   "Fichier robots.txt sans chemins sensibles"
+  ],
+  "detect": [
+   "Veille sur sa propre exposition (OSINT défensif)",
+   "Surveillance des certificats émis pour ses domaines",
+   "Alertes sur fuites de données d'identifiants",
+   "Analyse des requêtes DNS inhabituelles"
+  ],
+  "legal_quote": "L'information publique n'est pas une autorisation : collecter des données personnelles reste encadré par la loi.",
+  "legal": [
+   [
+    "PÉRIMÈTRE",
+    "Ne collecter que ce qui concerne la cible mandatée, jamais des tiers ou des proches d'employés."
+   ],
+   [
+    "DONNÉES PERSONNELLES",
+    "Loi sénégalaise n°2008-12 et CDP : minimiser, protéger et détruire les données en fin de mission."
+   ],
+   [
+    "PAS D'USURPATION",
+    "Interdit de créer de faux profils ou d'interagir avec des employés sans clause explicite."
+   ]
+  ],
+  "tp_title": "Cartographier une organisation fictive",
+  "tp_objective": "Produire la carte de surface d'attaque du domaine de labo fourni.",
+  "tp_steps": [
+   "Interroger le WHOIS et les enregistrements DNS du domaine de labo.",
+   "Tester le transfert de zone sur le DNS du labo et noter le résultat.",
+   "Lister les sous-domaines et les adresses IP associées.",
+   "Identifier les technologies web (en-têtes, Wappalyzer).",
+   "Construire un graphe Maltego reliant domaines, IP et e-mails."
+  ],
+  "tp_deliverable": "Fiche de surface d'attaque : domaines, IP, services, contacts, et 3 recommandations pour réduire l'exposition.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Donnez deux exemples de reconnaissance passive.",
+   "Que révèle un transfert de zone DNS réussi ?",
+   "À quoi sert l'opérateur « filetype: » ?",
+   "Pourquoi la reconnaissance active est-elle plus risquée ?"
+  ],
+  "recap": [
+   "La reconnaissance détermine la qualité de toute la suite de la mission.",
+   "Commencer passif, passer à l'actif seulement dans le périmètre autorisé.",
+   "Côté défense : connaître et réduire sa propre exposition publique."
+  ],
+  "slug": "02-footprinting-reconnaissance",
+  "short": "Footprinting et reconnaissance",
+  "lab": {
+   "title": "Cartographier une organisation fictive",
+   "tools": [
+    "DNS BIND (transfert de zone)",
+    "site vitrine"
+   ],
+   "duration": "1 h 30",
+   "team": "individuel ou binôme",
+   "objective": "Produire la carte de surface d'attaque du domaine fictif labo-uam.local, puis proposer les mesures qui réduisent son exposition.",
+   "defensive": false
+  },
+  "bloc": 1,
+  "code": "02"
+ },
+ {
+  "num": 3,
+  "title": "Scanning des réseaux",
+  "subtitle": "Découvrir hôtes actifs, ports ouverts, services et systèmes d'exploitation",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Expliquer la poignée de main TCP et les drapeaux exploités par les scans",
+   "Choisir le type de scan adapté (SYN, Connect, UDP, ACK)",
+   "Identifier services, versions et OS avec Nmap",
+   "Interpréter les états de ports : ouvert, fermé, filtré"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modèle TCP/IP, poignée de main TCP"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Poignée de main TCP",
+    "SYN → SYN/ACK → ACK. Un port ouvert répond SYN/ACK, un port fermé répond RST, un port filtré ne répond pas."
+   ],
+   [
+    "Découverte d'hôtes",
+    "Ping ICMP, ARP sur réseau local, sondes TCP/UDP. Le scan ARP est le plus fiable sur un même segment."
+   ],
+   [
+    "Détection de services",
+    "Envoi de sondes et comparaison des réponses à une base de signatures pour déduire service et version."
+   ],
+   [
+    "Empreinte d'OS",
+    "Analyse des réponses IP/TCP (TTL, fenêtre, options) pour identifier le système d'exploitation."
+   ]
+  ],
+  "method": [
+   [
+    "Hôtes actifs",
+    "Balayage du réseau autorisé."
+   ],
+   [
+    "Ports ouverts",
+    "Scan TCP puis UDP des ports pertinents."
+   ],
+   [
+    "Services",
+    "Versions des services exposés."
+   ],
+   [
+    "OS",
+    "Empreinte du système d'exploitation."
+   ],
+   [
+    "Cartographie",
+    "Topologie et inventaire documentés."
+   ]
+  ],
+  "table_title": "Principaux types de scan",
+  "table": [
+   [
+    "Scan (option Nmap)",
+    "Principe",
+    "Remarque"
+   ],
+   [
+    "TCP SYN (-sS)",
+    "Envoie SYN, n'achève pas la connexion",
+    "Rapide, nécessite root"
+   ],
+   [
+    "TCP Connect (-sT)",
+    "Poignée de main complète",
+    "Journalisé par la cible"
+   ],
+   [
+    "UDP (-sU)",
+    "Sondes UDP, ICMP « unreachable » = fermé",
+    "Lent, souvent négligé"
+   ],
+   [
+    "ACK (-sA)",
+    "Teste la présence d'un pare-feu filtrant",
+    "Ne détecte pas l'ouverture"
+   ],
+   [
+    "Xmas / Null / FIN",
+    "Drapeaux inhabituels (RFC 793)",
+    "Inefficace sur Windows"
+   ]
+  ],
+  "tools": [
+   [
+    "Nmap",
+    "Référence du scan réseau : hôtes, ports, services, OS, scripts NSE."
+   ],
+   [
+    "Zenmap",
+    "Interface graphique de Nmap avec vue topologique."
+   ],
+   [
+    "Masscan",
+    "Scanner de ports très rapide pour de larges plages."
+   ],
+   [
+    "hping3",
+    "Forge de paquets TCP/IP pour tests de pare-feu."
+   ],
+   [
+    "Angry IP Scanner",
+    "Découverte rapide d'hôtes, multiplateforme."
+   ],
+   [
+    "netdiscover / arp-scan",
+    "Découverte d'hôtes par ARP sur le réseau local."
+   ]
+  ],
+  "lab_title": "Scanner le réseau du labo avec Nmap",
+  "lab_code": "# Découverte des hôtes actifs\n$ nmap -sn 10.10.10.0/24\n \n# Scan SYN des 1000 ports les plus courants\n$ sudo nmap -sS 10.10.10.20\n \n# Détection des versions et de l'OS\n$ sudo nmap -sV -O 10.10.10.20\n \n# Scan UDP des 50 ports principaux\n$ sudo nmap -sU --top-ports 50 10.10.10.20\n \n# Scripts NSE par défaut + export\n$ nmap -sC -sV -oA scan/msf 10.10.10.20\n \n# Tous les ports TCP\n$ sudo nmap -p- -T4 10.10.10.20",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Notez chaque commande et son résultat dans votre journal de TP."
+  ],
+  "prevent": [
+   "Fermer les ports et services inutiles",
+   "Pare-feu en politique « tout refuser par défaut »",
+   "Segmentation réseau (VLAN, DMZ)",
+   "Masquer les bannières et versions"
+  ],
+  "detect": [
+   "IDS (Snort, Suricata) avec règles de détection de scan",
+   "Corrélation des connexions refusées dans le SIEM",
+   "Honeypots pour repérer les balayages",
+   "Limitation de débit et blocage automatique"
+  ],
+  "legal_quote": "Un scan de ports non autorisé est une tentative d'accès : il peut constituer une infraction et provoquer des incidents.",
+  "legal": [
+   [
+    "FENÊTRES DE TEST",
+    "Scanner uniquement aux créneaux convenus, la cible doit pouvoir distinguer test et attaque."
+   ],
+   [
+    "IMPACT",
+    "Les scans agressifs peuvent saturer des équipements fragiles (OT, imprimantes) : adapter la vitesse."
+   ],
+   [
+    "HORS PÉRIMÈTRE",
+    "Une IP hors liste autorisée ne se scanne pas, même si elle semble liée à la cible."
+   ]
+  ],
+  "tp_title": "Inventaire du réseau de labo",
+  "tp_objective": "Produire l'inventaire complet des hôtes et services du réseau 10.10.10.0/24.",
+  "tp_steps": [
+   "Découvrir tous les hôtes actifs (ping scan et ARP).",
+   "Scanner les ports TCP de chaque hôte, puis les 100 ports UDP principaux.",
+   "Identifier versions de services et systèmes d'exploitation.",
+   "Comparer -sS et -sT dans Wireshark : observer la poignée de main.",
+   "Exporter les résultats (-oA) et construire le tableau d'inventaire."
+  ],
+  "tp_deliverable": "Tableau hôte / port / service / version / OS, capture Wireshark commentée et 3 services jugés à risque.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Que répond un port TCP fermé à un paquet SYN ?",
+   "Pourquoi le scan SYN est-il dit « semi-ouvert » ?",
+   "Que signifie l'état « filtered » dans Nmap ?",
+   "Pourquoi le scan UDP est-il lent ?"
+  ],
+  "recap": [
+   "Les réponses TCP/UDP permettent de déduire l'état de chaque port.",
+   "Nmap couvre découverte, ports, versions, OS et scripts en un seul outil.",
+   "Un service non exposé est un service qu'on n'a pas à défendre."
+  ],
+  "slug": "03-scanning-reseaux",
+  "short": "Scanning des réseaux",
+  "lab": {
+   "title": "Inventaire du réseau de labo",
+   "tools": [
+    "Nmap",
+    "tshark",
+    "pare-feu nftables"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Produire l'inventaire complet des hôtes et services du réseau 10.10.10.0/24, et comprendre ce que voit réellement chaque type de scan.",
+   "defensive": false
+  },
+  "bloc": 1,
+  "code": "03"
+ },
+ {
+  "num": 4,
+  "title": "Énumération",
+  "subtitle": "Extraire comptes, partages, services et configurations des systèmes découverts",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Définir l'énumération et la distinguer du scanning",
+   "Énumérer NetBIOS/SMB, SNMP, LDAP, NFS, SMTP et DNS",
+   "Identifier les configurations par défaut exploitables",
+   "Mettre en place les contre-mesures par protocole"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 03, notions de NetBIOS, SMB, SNMP, LDAP"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Définition",
+    "Connexion active aux services pour obtenir des informations précises : utilisateurs, groupes, partages, politiques de mots de passe."
+   ],
+   [
+    "SMB / NetBIOS",
+    "Ports 139/445. Les sessions nulles mal protégées révèlent utilisateurs et partages Windows ou Samba."
+   ],
+   [
+    "SNMP",
+    "Port UDP 161. Les chaînes de communauté par défaut (public/private) exposent la configuration complète d'un équipement."
+   ],
+   [
+    "LDAP et SMTP",
+    "LDAP (389) peut révéler l'annuaire ; SMTP (25) via VRFY/EXPN permet de valider des comptes."
+   ]
+  ],
+  "method": [
+   [
+    "Services ciblés",
+    "Partir des ports ouverts du scan."
+   ],
+   [
+    "Accès anonyme",
+    "Tester sessions nulles et comptes invités."
+   ],
+   [
+    "Comptes",
+    "Lister utilisateurs et groupes."
+   ],
+   [
+    "Ressources",
+    "Partages, exports NFS, MIB SNMP."
+   ],
+   [
+    "Politique",
+    "Règles de mot de passe et verrouillage."
+   ]
+  ],
+  "table_title": "Ports et informations à énumérer",
+  "table": [
+   [
+    "Service (port)",
+    "Informations obtenues",
+    "Outil"
+   ],
+   [
+    "SMB (139/445)",
+    "Utilisateurs, partages, politique",
+    "enum4linux-ng, smbclient"
+   ],
+   [
+    "SNMP (161/UDP)",
+    "Interfaces, processus, logiciels",
+    "snmpwalk, onesixtyone"
+   ],
+   [
+    "LDAP (389)",
+    "Structure de l'annuaire, comptes",
+    "ldapsearch"
+   ],
+   [
+    "SMTP (25)",
+    "Validité de comptes de messagerie",
+    "smtp-user-enum"
+   ],
+   [
+    "NFS (2049)",
+    "Répertoires exportés",
+    "showmount"
+   ]
+  ],
+  "tools": [
+   [
+    "enum4linux-ng",
+    "Énumération automatisée des hôtes Windows et Samba."
+   ],
+   [
+    "smbclient / smbmap",
+    "Lister et parcourir les partages SMB, vérifier les droits."
+   ],
+   [
+    "snmpwalk",
+    "Parcours de l'arbre MIB d'un agent SNMP."
+   ],
+   [
+    "ldapsearch",
+    "Requêtes LDAP sur un annuaire (AD, OpenLDAP)."
+   ],
+   [
+    "smtp-user-enum",
+    "Validation de comptes via VRFY, EXPN ou RCPT TO."
+   ],
+   [
+    "Nmap NSE",
+    "Scripts smb-enum-*, snmp-*, ldap-* intégrés."
+   ]
+  ],
+  "lab_title": "Énumérer Metasploitable",
+  "lab_code": "# Énumération SMB complète\n$ enum4linux-ng -A 10.10.10.20\n \n# Lister les partages en session anonyme\n$ smbclient -L //10.10.10.20 -N\n \n# Parcourir l'arbre SNMP (communauté public)\n$ snmpwalk -v2c -c public 10.10.10.20\n \n# Lister les exports NFS\n$ showmount -e 10.10.10.20\n \n# Valider des comptes via SMTP VRFY\n$ smtp-user-enum -M VRFY -U users.txt -t 10.10.10.20\n \n# Scripts NSE d'énumération SMB\n$ nmap --script smb-enum-* -p445 10.10.10.20",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Notez chaque commande et son résultat dans votre journal de TP."
+  ],
+  "prevent": [
+   "Interdire les sessions nulles et l'accès invité",
+   "SNMPv3 avec authentification, ou désactiver SNMP",
+   "Désactiver VRFY/EXPN sur les serveurs SMTP",
+   "Restreindre les exports NFS par IP et en lecture seule"
+  ],
+  "detect": [
+   "Alertes sur requêtes SMB anonymes répétées",
+   "Journaliser les requêtes LDAP volumineuses",
+   "Surveiller les échecs SNMP (mauvaise communauté)",
+   "Revues régulières des partages ouverts"
+  ],
+  "legal_quote": "Énumérer des comptes réels, c'est manipuler des données personnelles : elles appartiennent au client, pas au pentester.",
+  "legal": [
+   [
+    "MINIMISATION",
+    "Ne conserver que ce qui prouve la vulnérabilité ; masquer les noms complets dans le rapport."
+   ],
+   [
+    "STOCKAGE",
+    "Chiffrer les preuves collectées et les supprimer à la clôture de la mission."
+   ],
+   [
+    "PAS DE VERROUILLAGE",
+    "Les tests de comptes ne doivent pas bloquer les utilisateurs en production."
+   ]
+  ],
+  "tp_title": "Fiche d'énumération par service",
+  "tp_objective": "Extraire le maximum d'informations des services SMB, SNMP, NFS et SMTP du labo.",
+  "tp_steps": [
+   "Lancer enum4linux-ng et lister utilisateurs, groupes et partages.",
+   "Se connecter aux partages accessibles sans authentification.",
+   "Extraire via SNMP les processus et logiciels installés.",
+   "Monter un export NFS en lecture seule et analyser son contenu.",
+   "Construire la liste des comptes valides confirmés par SMTP."
+  ],
+  "tp_deliverable": "Fiche par service : informations obtenues, niveau de sensibilité, recommandation de correction.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle différence entre scanning et énumération ?",
+   "Qu'est-ce qu'une session nulle SMB ?",
+   "Quel est le risque des communautés SNMP par défaut ?",
+   "Quelle version de SNMP apporte chiffrement et authentification ?"
+  ],
+  "recap": [
+   "L'énumération transforme une liste de ports en connaissance exploitable.",
+   "Les configurations par défaut sont la première source de fuite d'information.",
+   "Chaque protocole a sa contre-mesure : authentifier, restreindre, désactiver."
+  ],
+  "slug": "04-enumeration",
+  "short": "Énumération",
+  "lab": {
+   "title": "Fiche d'énumération par service",
+   "tools": [
+    "SMB",
+    "SNMP",
+    "SMTP",
+    "avant / après durcissement"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Extraire le maximum d'informations des services SMB, SNMP et SMTP du labo, puis corriger leur configuration et prouver que l'énumération n'aboutit plus.",
+   "defensive": false
+  },
+  "bloc": 1,
+  "code": "04"
+ },
+ {
+  "num": 5,
+  "title": "Analyse de vulnérabilités",
+  "subtitle": "Identifier, évaluer et prioriser les faiblesses d'un système d'information",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Définir le cycle de gestion des vulnérabilités",
+   "Utiliser CVE, CWE et CVSS pour qualifier une faille",
+   "Mener un scan authentifié et non authentifié",
+   "Prioriser les corrections et éliminer les faux positifs"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 03 et 04"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "CVE et CWE",
+    "CVE identifie une vulnérabilité précise (CVE-2021-44228). CWE décrit la classe de faiblesse (CWE-89 : injection SQL)."
+   ],
+   [
+    "Score CVSS",
+    "Note de 0 à 10 basée sur le vecteur d'attaque, la complexité, les privilèges requis et l'impact CIA."
+   ],
+   [
+    "Scan authentifié",
+    "Le scanner se connecte avec un compte : vision précise des correctifs manquants, beaucoup moins de faux positifs."
+   ],
+   [
+    "Faux positifs / négatifs",
+    "Le scanner peut signaler une faille absente ou manquer une faille réelle : toute alerte se vérifie manuellement."
+   ]
+  ],
+  "method": [
+   [
+    "Inventaire",
+    "Connaître les actifs et leur criticité."
+   ],
+   [
+    "Détection",
+    "Scans réguliers, veille CVE."
+   ],
+   [
+    "Évaluation",
+    "CVSS + contexte métier."
+   ],
+   [
+    "Correction",
+    "Correctif, configuration ou mesure compensatoire."
+   ],
+   [
+    "Vérification",
+    "Re-scan et clôture."
+   ]
+  ],
+  "table_title": "Échelle de sévérité CVSS v3.x",
+  "table": [
+   [
+    "Sévérité",
+    "Score",
+    "Délai de correction indicatif"
+   ],
+   [
+    "Critique",
+    "9,0 à 10,0",
+    "Immédiat (moins de 7 jours)"
+   ],
+   [
+    "Élevée",
+    "7,0 à 8,9",
+    "Moins de 30 jours"
+   ],
+   [
+    "Moyenne",
+    "4,0 à 6,9",
+    "Moins de 90 jours"
+   ],
+   [
+    "Faible",
+    "0,1 à 3,9",
+    "Cycle de maintenance normal"
+   ],
+   [
+    "Information",
+    "0,0",
+    "Pas de correction requise"
+   ]
+  ],
+  "tools": [
+   [
+    "OpenVAS / Greenbone",
+    "Scanner de vulnérabilités open source complet."
+   ],
+   [
+    "Nessus Essentials",
+    "Scanner commercial, version gratuite limitée à 16 IP."
+   ],
+   [
+    "Nmap NSE vuln",
+    "Scripts de détection de vulnérabilités connues."
+   ],
+   [
+    "Nikto",
+    "Scanner de serveurs web : fichiers et configurations dangereux."
+   ],
+   [
+    "searchsploit",
+    "Recherche hors ligne dans la base Exploit-DB."
+   ],
+   [
+    "NVD / CVE.org",
+    "Bases officielles de description des vulnérabilités."
+   ]
+  ],
+  "lab_title": "Scanner et qualifier les vulnérabilités",
+  "lab_code": "# Scripts de vulnérabilités Nmap\n$ nmap --script vuln -sV 10.10.10.20\n \n# Scan web avec Nikto\n$ nikto -h http://10.10.10.20\n \n# Rechercher une version vulnérable connue\n$ searchsploit vsftpd 2.3.4\n \n# Démarrer Greenbone (OpenVAS)\n$ sudo gvm-start\n \n# Consulter les détails d'une CVE\n$ searchsploit -x 49757\n \n# Exporter le rapport Nmap en XML\n$ nmap --script vuln -oX scan/vuln.xml 10.10.10.20",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Notez chaque commande et son résultat dans votre journal de TP."
+  ],
+  "prevent": [
+   "Gestion des correctifs avec calendrier et responsables",
+   "Durcissement selon les guides CIS / ANSSI",
+   "Inventaire à jour des actifs et logiciels",
+   "Veille de sécurité (CERT, bulletins éditeurs)"
+  ],
+  "detect": [
+   "Scans de vulnérabilités périodiques et après changement",
+   "Tableau de bord des vulnérabilités ouvertes",
+   "Indicateurs : délai moyen de correction",
+   "Tests d'intrusion pour valider les corrections"
+  ],
+  "legal_quote": "Un scanner de vulnérabilités est intrusif : il peut planter des services. Son usage relève du même mandat qu'un test d'intrusion.",
+  "legal": [
+   [
+    "ACCORD PRÉALABLE",
+    "Scans planifiés avec l'exploitant, sauvegardes vérifiées avant toute campagne."
+   ],
+   [
+    "DIVULGATION",
+    "Une faille découverte se signale de façon responsable, jamais publiquement avant correction."
+   ],
+   [
+    "CONFIDENTIALITÉ",
+    "Un rapport de vulnérabilités est un document sensible : diffusion restreinte et chiffrée."
+   ]
+  ],
+  "tp_title": "Rapport de vulnérabilités priorisé",
+  "tp_objective": "Scanner les cibles du labo et produire une liste de corrections priorisée.",
+  "tp_steps": [
+   "Lancer un scan OpenVAS complet sur Metasploitable.",
+   "Lancer un scan Nmap --script vuln et comparer les résultats.",
+   "Vérifier manuellement 3 vulnérabilités pour écarter les faux positifs.",
+   "Calculer le score CVSS de l'une d'elles avec le calculateur FIRST.",
+   "Classer les 10 vulnérabilités les plus graves et proposer leur correction."
+  ],
+  "tp_deliverable": "Tableau priorisé (CVE, CVSS, actif, preuve, correction, délai) et analyse des écarts entre les deux scanners.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle est la différence entre CVE et CWE ?",
+   "Quelle sévérité correspond à un CVSS de 7,5 ?",
+   "Pourquoi préférer un scan authentifié ?",
+   "Qu'est-ce qu'un faux négatif ?"
+  ],
+  "recap": [
+   "La gestion des vulnérabilités est un cycle continu, pas un scan ponctuel.",
+   "CVSS mesure la gravité technique ; le contexte métier fixe la priorité.",
+   "Tout résultat de scanner doit être vérifié avant d'être rapporté."
+  ],
+  "slug": "05-analyse-vulnerabilites",
+  "short": "Analyse de vulnérabilités",
+  "lab": {
+   "title": "Rapport de vulnérabilités priorisé",
+   "tools": [
+    "Nmap NSE",
+    "Nikto",
+    "DVWA",
+    "CVSS"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Scanner les cibles du labo, éliminer les faux positifs, qualifier les failles (CVE, CWE, CVSS) et produire une liste de corrections priorisée.",
+   "defensive": false
+  },
+  "bloc": 1,
+  "code": "05"
+ },
+ {
+  "num": 6,
+  "title": "Sécurité des systèmes et des comptes",
+  "subtitle": "Comprendre comment les systèmes sont compromis pour durcir postes, serveurs et comptes",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Décrire les grandes catégories de compromission d'un système",
+   "Mettre en place une politique de mots de passe et de comptes robuste",
+   "Appliquer le principe du moindre privilège sous Linux et Windows",
+   "Détecter les signes d'une compromission dans les journaux"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 03 à 05, administration Linux et Windows"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Identifiants faibles",
+    "Mots de passe courts, réutilisés ou par défaut restent la première cause de compromission. La réponse : longueur, MFA et gestionnaire de mots de passe."
+   ],
+   [
+    "Stockage des mots de passe",
+    "Un système ne doit stocker que des empreintes salées avec un algorithme lent (bcrypt, Argon2, yescrypt), jamais le mot de passe en clair."
+   ],
+   [
+    "Moindre privilège",
+    "Chaque compte ne reçoit que les droits nécessaires. Les comptes administrateurs sont séparés des comptes d'usage quotidien."
+   ],
+   [
+    "Indicateurs de compromission",
+    "Comptes inconnus, tâches planifiées nouvelles, services ajoutés, connexions à des heures inhabituelles, journaux effacés."
+   ]
+  ],
+  "method": [
+   [
+    "Inventaire",
+    "Comptes, services, logiciels installés."
+   ],
+   [
+    "Réduction",
+    "Supprimer comptes et services inutiles."
+   ],
+   [
+    "Configuration",
+    "Appliquer un guide CIS ou ANSSI."
+   ],
+   [
+    "Journalisation",
+    "Activer l'audit des événements clés."
+   ],
+   [
+    "Contrôle",
+    "Audit périodique et correction des écarts."
+   ]
+  ],
+  "table_title": "Faiblesses courantes et corrections",
+  "table": [
+   [
+    "Faiblesse",
+    "Risque",
+    "Correction"
+   ],
+   [
+    "Mot de passe par défaut",
+    "Accès immédiat au système",
+    "Changement obligatoire à l'installation"
+   ],
+   [
+    "Pas de MFA",
+    "Identifiant volé = accès",
+    "MFA sur tous les accès distants"
+   ],
+   [
+    "Droits administrateur au quotidien",
+    "Impact maximal d'une erreur",
+    "Comptes séparés, sudo restreint"
+   ],
+   [
+    "Correctifs en retard",
+    "Failles publiques exploitables",
+    "Cycle de mise à jour mensuel"
+   ],
+   [
+    "Journaux désactivés",
+    "Attaque invisible",
+    "Audit et centralisation des logs"
+   ]
+  ],
+  "tools": [
+   [
+    "Lynis",
+    "Audit de durcissement des systèmes Linux avec score et recommandations."
+   ],
+   [
+    "CIS-CAT / Benchmarks",
+    "Référentiels de configuration sécurisée par système."
+   ],
+   [
+    "auditd",
+    "Journalisation fine des accès et modifications sous Linux."
+   ],
+   [
+    "Sysmon",
+    "Journalisation avancée des processus et connexions sous Windows."
+   ],
+   [
+    "fail2ban",
+    "Blocage automatique des IP après échecs répétés de connexion."
+   ],
+   [
+    "LAPS",
+    "Mots de passe administrateur locaux uniques et gérés sous Windows."
+   ]
+  ],
+  "lab_title": "Atelier défensif : auditer un serveur Linux",
+  "lab_code": "# Audit de durcissement global\n$ sudo lynis audit system\n \n# Lister les comptes avec un shell\n$ grep -v nologin /etc/passwd\n \n# Vérifier l'expiration d'un mot de passe\n$ sudo chage -l etudiant\n \n# Consulter les échecs de connexion SSH\n$ sudo grep 'Failed password' /var/log/auth.log\n \n# Surveiller les modifications de /etc/passwd\n$ sudo auditctl -w /etc/passwd -p wa -k comptes\n \n# État de la protection fail2ban\n$ sudo fail2ban-client status sshd",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Travaillez sur votre propre VM du labo, après un snapshot."
+  ],
+  "prevent": [
+   "Mots de passe longs (12+ caractères) et MFA",
+   "Comptes administrateurs séparés et nominatifs",
+   "Correctifs appliqués selon un calendrier",
+   "Désactivation des services et comptes inutiles"
+  ],
+  "detect": [
+   "Centralisation des journaux dans un SIEM",
+   "Alertes sur création de comptes et de services",
+   "Surveillance des connexions anormales",
+   "Contrôle d'intégrité des fichiers sensibles"
+  ],
+  "legal_quote": "L'audit d'un système se fait sur demande de son propriétaire, et les journaux collectés sont des données personnelles à protéger.",
+  "legal": [
+   [
+    "MANDAT",
+    "Un audit de configuration nécessite l'accord écrit du responsable du système."
+   ],
+   [
+    "VIE PRIVÉE",
+    "Les journaux révèlent l'activité des employés : accès restreint et durée de conservation définie."
+   ],
+   [
+    "PREUVE",
+    "En cas d'incident, préserver les journaux intacts pour une éventuelle procédure judiciaire."
+   ]
+  ],
+  "tp_title": "Durcir un serveur Linux",
+  "tp_objective": "Améliorer le score Lynis d'un serveur du labo et documenter chaque mesure.",
+  "tp_steps": [
+   "Lancer un audit Lynis initial et relever le score de durcissement.",
+   "Supprimer les comptes et services inutiles identifiés.",
+   "Configurer la politique de mots de passe et l'authentification SSH par clé.",
+   "Activer auditd et fail2ban, puis vérifier leur fonctionnement.",
+   "Relancer l'audit et comparer les scores avant et après."
+  ],
+  "tp_deliverable": "Rapport avant/après : score Lynis, liste des mesures appliquées et justification de chacune.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Pourquoi utiliser un algorithme de hachage lent pour les mots de passe ?",
+   "Qu'est-ce que le principe du moindre privilège ?",
+   "Citez deux indicateurs de compromission d'un système.",
+   "Quel est le rôle de fail2ban ?"
+  ],
+  "recap": [
+   "La plupart des compromissions exploitent des identifiants faibles ou des correctifs manquants.",
+   "Moindre privilège et MFA réduisent fortement l'impact d'une intrusion.",
+   "Sans journalisation, une compromission reste invisible."
+  ],
+  "slug": "06-securite-systemes-comptes",
+  "short": "Sécurité des systèmes et des comptes",
+  "lab": {
+   "title": "Durcir un serveur Linux",
+   "tools": [
+    "Lynis",
+    "fail2ban",
+    "AIDE"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Améliorer le score de durcissement Lynis du serveur srv-rh et documenter chaque mesure, sous la forme d'un script rejouable.",
+   "defensive": true
+  },
+  "bloc": 2,
+  "code": "06"
+ },
+ {
+  "num": 7,
+  "title": "Logiciels malveillants : analyse et défense",
+  "subtitle": "Familles de malwares, analyse en environnement confiné et stratégies de protection",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Classer les familles de logiciels malveillants et leurs effets",
+   "Décrire les vecteurs d'infection les plus fréquents",
+   "Mener une analyse statique simple d'un fichier suspect",
+   "Construire une stratégie de protection et de réponse"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 06, notions de processus et de réseau"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Familles",
+    "Virus, vers, chevaux de Troie, rançongiciels, logiciels espions, botnets, rootkits. Chacun se distingue par son mode de propagation et son objectif."
+   ],
+   [
+    "Vecteurs d'infection",
+    "Pièces jointes piégées, téléchargements, clés USB, failles non corrigées, logiciels piratés, publicités malveillantes."
+   ],
+   [
+    "Analyse statique",
+    "Étudier le fichier sans l'exécuter : empreinte, chaînes de caractères, en-têtes, réputation sur des bases publiques."
+   ],
+   [
+    "Analyse dynamique",
+    "Observer le comportement dans un bac à sable isolé : processus, fichiers, registre, connexions réseau."
+   ]
+  ],
+  "method": [
+   [
+    "Détection",
+    "Alerte antivirus, EDR ou utilisateur."
+   ],
+   [
+    "Confinement",
+    "Isoler la machine du réseau."
+   ],
+   [
+    "Analyse",
+    "Identifier la famille et les indicateurs."
+   ],
+   [
+    "Éradication",
+    "Nettoyer ou réinstaller, changer les secrets."
+   ],
+   [
+    "Retour d'expérience",
+    "Corriger la cause et partager les IOC."
+   ]
+  ],
+  "table_title": "Familles de malwares",
+  "table": [
+   [
+    "Famille",
+    "Comportement",
+    "Défense principale"
+   ],
+   [
+    "Rançongiciel",
+    "Chiffre les données, exige une rançon",
+    "Sauvegardes hors ligne testées"
+   ],
+   [
+    "Cheval de Troie",
+    "Se fait passer pour un logiciel légitime",
+    "Sources logicielles maîtrisées"
+   ],
+   [
+    "Ver",
+    "Se propage seul via le réseau",
+    "Correctifs et segmentation"
+   ],
+   [
+    "Logiciel espion",
+    "Collecte frappes et données",
+    "EDR et moindre privilège"
+   ],
+   [
+    "Rootkit",
+    "Se dissimule au cœur du système",
+    "Démarrage sécurisé, réinstallation"
+   ]
+  ],
+  "tools": [
+   [
+    "VirusTotal",
+    "Analyse de réputation d'un fichier ou d'une empreinte par de nombreux moteurs."
+   ],
+   [
+    "YARA",
+    "Règles de détection de motifs pour identifier des familles de malwares."
+   ],
+   [
+    "PEStudio",
+    "Analyse statique des exécutables Windows."
+   ],
+   [
+    "Process Monitor",
+    "Observation des activités fichiers, registre et processus."
+   ],
+   [
+    "ClamAV",
+    "Antivirus open source pour serveurs et passerelles."
+   ],
+   [
+    "REMnux / FLARE VM",
+    "Distributions dédiées à l'analyse en environnement isolé."
+   ]
+  ],
+  "lab_title": "Atelier défensif : analyse statique",
+  "lab_code": "# Empreinte SHA-256 du fichier suspect\n$ sha256sum echantillon.bin\n \n# Type réel du fichier\n$ file echantillon.bin\n \n# Chaînes de caractères lisibles\n$ strings -n 8 echantillon.bin | less\n \n# Scan antivirus local\n$ clamscan echantillon.bin\n \n# Appliquer une règle YARA\n$ yara regles/eicar.yar echantillon.bin\n \n# Vérifier les connexions actives\n$ ss -tunap",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Utilisez uniquement le fichier de test EICAR ou les échantillons fournis par l'enseignant, dans une VM isolée."
+  ],
+  "prevent": [
+   "Sauvegardes 3-2-1 dont une copie hors ligne",
+   "Filtrage des pièces jointes et des macros",
+   "Liste blanche d'applications",
+   "Correctifs et sensibilisation des utilisateurs"
+  ],
+  "detect": [
+   "EDR sur postes et serveurs",
+   "Règles YARA et IOC partagés (CERT)",
+   "Surveillance des flux sortants inhabituels",
+   "Plan de réponse aux rançongiciels testé"
+  ],
+  "legal_quote": "Créer ou diffuser un logiciel malveillant est une infraction. L'analyse se pratique en environnement confiné, pour défendre.",
+  "legal": [
+   [
+    "CONFINEMENT",
+    "Les échantillons restent dans un labo isolé, chiffrés et clairement étiquetés."
+   ],
+   [
+    "PARTAGE",
+    "Les indicateurs de compromission se partagent avec le CERT national (tels que le CSIRT du Sénégal)."
+   ],
+   [
+    "RANÇON",
+    "Payer ne garantit rien et finance le crime ; signaler l'incident aux autorités."
+   ]
+  ],
+  "tp_title": "Rédiger une fiche d'analyse",
+  "tp_objective": "Analyser un échantillon pédagogique et produire une fiche d'indicateurs.",
+  "tp_steps": [
+   "Calculer les empreintes MD5 et SHA-256 de l'échantillon.",
+   "Identifier le type de fichier et extraire les chaînes significatives.",
+   "Rechercher l'empreinte dans une base de réputation.",
+   "Écrire une règle YARA simple qui détecte l'échantillon.",
+   "Proposer les mesures de protection adaptées à cette famille."
+  ],
+  "tp_deliverable": "Fiche d'analyse : empreintes, indicateurs, règle YARA testée et recommandations de défense.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle différence entre un virus et un ver ?",
+   "Quelle est la meilleure protection contre un rançongiciel ?",
+   "Qu'est-ce qu'un indicateur de compromission (IOC) ?",
+   "Pourquoi analyser un malware dans un bac à sable ?"
+  ],
+  "recap": [
+   "Chaque famille de malware appelle une défense prioritaire différente.",
+   "L'analyse se fait toujours en environnement isolé et contrôlé.",
+   "Sauvegardes, correctifs et EDR forment le socle de la protection."
+  ],
+  "slug": "07-logiciels-malveillants",
+  "short": "Logiciels malveillants",
+  "lab": {
+   "title": "Fiche d'analyse statique",
+   "tools": [
+    "Échantillons inoffensifs",
+    "YARA",
+    "ClamAV"
+   ],
+   "duration": "1 h 30",
+   "team": "individuel",
+   "objective": "Analyser des échantillons pédagogiques inoffensifs et produire une fiche d'indicateurs de compromission (IOC) ainsi qu'une règle de détection YARA.",
+   "defensive": true
+  },
+  "bloc": 2,
+  "code": "07"
+ },
+ {
+  "num": 8,
+  "title": "Écoute réseau (sniffing) et protection",
+  "subtitle": "Analyser le trafic, comprendre les risques d'interception et protéger les communications",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Utiliser un analyseur de protocoles pour diagnostiquer un réseau",
+   "Expliquer pourquoi les protocoles en clair sont dangereux",
+   "Décrire le principe des attaques d'interception sur un réseau local",
+   "Déployer les protections des commutateurs et le chiffrement"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modèle OSI, ARP, DHCP, DNS"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Analyse de trafic",
+    "Capturer et décoder les paquets pour diagnostiquer, auditer ou détecter. Outil légitime du quotidien des administrateurs réseau."
+   ],
+   [
+    "Protocoles en clair",
+    "HTTP, FTP, Telnet, POP3 transmettent identifiants et données lisibles par quiconque capte le trafic."
+   ],
+   [
+    "Interception locale",
+    "Un attaquant présent sur le LAN peut falsifier les tables ARP ou un serveur DHCP pour se placer entre deux machines."
+   ],
+   [
+    "Protection",
+    "Chiffrement de bout en bout (TLS, SSH, VPN) et fonctions de sécurité des commutateurs rendent l'interception inutile ou impossible."
+   ]
+  ],
+  "method": [
+   [
+    "Inventaire",
+    "Lister les protocoles en clair utilisés."
+   ],
+   [
+    "Chiffrement",
+    "Remplacer par HTTPS, SSH, SFTP."
+   ],
+   [
+    "Commutateurs",
+    "Port security, DHCP snooping, DAI."
+   ],
+   [
+    "Segmentation",
+    "VLAN par usage et filtrage."
+   ],
+   [
+    "Surveillance",
+    "Alertes sur anomalies ARP et DHCP."
+   ]
+  ],
+  "table_title": "Protocoles en clair et alternatives sûres",
+  "table": [
+   [
+    "Protocole risqué",
+    "Donnée exposée",
+    "Alternative chiffrée"
+   ],
+   [
+    "HTTP (80)",
+    "Formulaires, cookies",
+    "HTTPS (443) + HSTS"
+   ],
+   [
+    "Telnet (23)",
+    "Identifiants, commandes",
+    "SSH (22)"
+   ],
+   [
+    "FTP (21)",
+    "Identifiants, fichiers",
+    "SFTP / FTPS"
+   ],
+   [
+    "POP3 / IMAP",
+    "Identifiants, e-mails",
+    "POP3S / IMAPS"
+   ],
+   [
+    "SNMP v1/v2c",
+    "Communautés, configuration",
+    "SNMPv3"
+   ]
+  ],
+  "tools": [
+   [
+    "Wireshark",
+    "Analyseur de protocoles graphique de référence."
+   ],
+   [
+    "tcpdump",
+    "Capture de paquets en ligne de commande."
+   ],
+   [
+    "Zeek",
+    "Analyse de trafic orientée sécurité et journalisation."
+   ],
+   [
+    "arpwatch",
+    "Détection des changements suspects dans les associations IP/MAC."
+   ],
+   [
+    "Suricata",
+    "IDS capable d'alerter sur des anomalies réseau."
+   ],
+   [
+    "WireGuard / OpenVPN",
+    "Tunnels chiffrés pour protéger les communications."
+   ]
+  ],
+  "lab_title": "Atelier défensif : observer et protéger",
+  "lab_code": "# Capturer le trafic de l'interface du labo\n$ sudo tcpdump -i eth0 -w capture.pcap\n \n# Afficher la table ARP locale\n$ ip neigh show\n \n# Surveiller les changements ARP\n$ sudo arpwatch -i eth0\n \n# Filtrer le trafic HTTP en clair\n$ tcpdump -r capture.pcap 'tcp port 80' -A\n \n# Vérifier qu'un site force HTTPS\n$ curl -I http://10.10.10.30\n \n# Contrôler l'empreinte d'un serveur SSH\n$ ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Capturez uniquement le trafic de vos propres VM du labo."
+  ],
+  "prevent": [
+   "Chiffrement systématique (TLS, SSH, VPN)",
+   "Port security et 802.1X sur les commutateurs",
+   "DHCP snooping et Dynamic ARP Inspection",
+   "Segmentation en VLAN"
+  ],
+  "detect": [
+   "arpwatch ou IDS pour les anomalies ARP",
+   "Alertes sur serveurs DHCP non autorisés",
+   "Analyse des flux avec Zeek",
+   "Vérification des certificats côté client"
+  ],
+  "legal_quote": "Intercepter des communications sans autorisation porte atteinte au secret des correspondances, même sur son propre réseau d'entreprise.",
+  "legal": [
+   [
+    "AUTORISATION",
+    "La capture de trafic est prévue dans la charte informatique et la mission d'audit."
+   ],
+   [
+    "MINIMISATION",
+    "Filtrer la capture au strict nécessaire et la supprimer après analyse."
+   ],
+   [
+    "CONTENUS",
+    "Les mots de passe ou messages aperçus ne sont ni conservés ni divulgués."
+   ]
+  ],
+  "tp_title": "Auditer le chiffrement du labo",
+  "tp_objective": "Identifier les flux en clair du labo et proposer leur remplacement.",
+  "tp_steps": [
+   "Capturer 10 minutes de trafic entre les VM du labo.",
+   "Repérer dans Wireshark les protocoles non chiffrés.",
+   "Montrer qu'un identifiant de test FTP est lisible en clair.",
+   "Migrer le service vers SFTP et refaire la capture.",
+   "Activer arpwatch et documenter les alertes générées."
+  ],
+  "tp_deliverable": "Tableau des flux (protocole, risque, alternative), captures avant/après et configuration appliquée.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Pourquoi Telnet est-il déconseillé ?",
+   "Quel est le rôle du DHCP snooping ?",
+   "Que fait la Dynamic ARP Inspection ?",
+   "Quelle est la meilleure protection contre l'écoute ?"
+  ],
+  "recap": [
+   "L'analyse de trafic est d'abord un outil de diagnostic et de défense.",
+   "Tout protocole en clair doit être remplacé par son équivalent chiffré.",
+   "Les commutateurs offrent des protections natives contre l'interception."
+  ],
+  "slug": "08-ecoute-reseau-sniffing",
+  "short": "Écoute réseau",
+  "lab": {
+   "title": "Auditer le chiffrement du labo",
+   "tools": [
+    "tcpdump",
+    "tshark",
+    "FTP → SFTP",
+    "arpwatch"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Identifier les flux en clair du labo, démontrer le risque avec un compte de test, migrer le service vers un protocole chiffré et mettre en place une détection des anomalies ARP.",
+   "defensive": true
+  },
+  "bloc": 2,
+  "code": "08"
+ },
+ {
+  "num": 9,
+  "title": "Ingénierie sociale et sensibilisation",
+  "subtitle": "Comprendre la manipulation psychologique et construire un facteur humain résistant",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H ATELIER)",
+  "objectives": [
+   "Expliquer les leviers psychologiques exploités par l'ingénierie sociale",
+   "Reconnaître hameçonnage, prétexte, appâtage et usurpation",
+   "Concevoir un programme de sensibilisation efficace",
+   "Mettre en place un circuit de signalement des tentatives"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (2 h cours + 1 h atelier)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Aucun"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Leviers psychologiques",
+    "Autorité, urgence, rareté, réciprocité, confiance, peur. L'attaquant cherche à court-circuiter la réflexion de la victime."
+   ],
+   [
+    "Hameçonnage (phishing)",
+    "Messages imitant une source de confiance pour obtenir des identifiants ou un clic. Variantes : ciblé (spear), SMS (smishing), voix (vishing)."
+   ],
+   [
+    "Prétexte et usurpation",
+    "Scénario crédible (faux technicien, faux fournisseur, faux dirigeant) pour obtenir une information ou un virement."
+   ],
+   [
+    "Menace interne",
+    "Employé malveillant ou négligent : souvent sous-estimée, elle combine accès légitime et connaissance de l'organisation."
+   ]
+  ],
+  "method": [
+   [
+    "Évaluer",
+    "Mesurer le niveau initial de vigilance."
+   ],
+   [
+    "Former",
+    "Sessions courtes et concrètes, par métier."
+   ],
+   [
+    "Exercer",
+    "Simulations encadrées et bienveillantes."
+   ],
+   [
+    "Signaler",
+    "Bouton ou adresse de signalement simple."
+   ],
+   [
+    "Mesurer",
+    "Taux de signalement et progression."
+   ]
+  ],
+  "table_title": "Signaux d'alerte d'un message frauduleux",
+  "table": [
+   [
+    "Signal",
+    "Exemple",
+    "Bon réflexe"
+   ],
+   [
+    "Urgence",
+    "« Votre compte sera fermé dans 1 h »",
+    "Prendre le temps, vérifier"
+   ],
+   [
+    "Expéditeur douteux",
+    "Domaine proche du vrai",
+    "Lire l'adresse complète"
+   ],
+   [
+    "Lien masqué",
+    "Texte et URL réelle différents",
+    "Survoler avant de cliquer"
+   ],
+   [
+    "Demande inhabituelle",
+    "Virement urgent du « directeur »",
+    "Contre-appel sur un numéro connu"
+   ],
+   [
+    "Pièce jointe inattendue",
+    "Facture d'un fournisseur inconnu",
+    "Ne pas ouvrir, signaler"
+   ]
+  ],
+  "tools": [
+   [
+    "SPF, DKIM, DMARC",
+    "Mécanismes d'authentification des e-mails contre l'usurpation de domaine."
+   ],
+   [
+    "Passerelle de messagerie",
+    "Filtrage anti-spam, anti-hameçonnage et analyse des pièces jointes."
+   ],
+   [
+    "GoPhish",
+    "Plateforme de simulations d'hameçonnage pour campagnes internes autorisées."
+   ],
+   [
+    "MFA résistante",
+    "Clés FIDO2 qui neutralisent le vol d'identifiants par hameçonnage."
+   ],
+   [
+    "Bouton de signalement",
+    "Intégré au client de messagerie, il alimente l'équipe sécurité."
+   ],
+   [
+    "Modules e-learning",
+    "Formations courtes et régulières, adaptées à chaque métier."
+   ]
+  ],
+  "lab_title": "Atelier défensif : protéger la messagerie",
+  "lab_code": "# Lire l'enregistrement SPF d'un domaine\n$ dig TXT mondomaine.sn +short\n \n# Lire la politique DMARC\n$ dig TXT _dmarc.mondomaine.sn +short\n \n# Lire une clé DKIM (sélecteur default)\n$ dig TXT default._domainkey.mondomaine.sn\n \n# Extraire les en-têtes d'un e-mail suspect\n$ grep -E '^(From|Return-Path|Received):' mail.eml\n \n# Vérifier le résultat d'authentification\n$ grep -i 'Authentication-Results' mail.eml\n \n# Extraire les liens d'un message\n$ grep -oE 'https?://[^\"<> ]+' mail.eml",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Analysez uniquement des domaines dont vous êtes responsable ou des messages reçus dans votre propre boîte."
+  ],
+  "prevent": [
+   "Sensibilisation régulière et adaptée aux métiers",
+   "SPF, DKIM et DMARC en politique « reject »",
+   "Procédure de contre-appel pour les virements",
+   "MFA résistante à l'hameçonnage"
+  ],
+  "detect": [
+   "Bouton de signalement et réponse rapide",
+   "Analyse des messages signalés par l'équipe sécurité",
+   "Surveillance des domaines ressemblants",
+   "Indicateurs : taux de clic et taux de signalement"
+  ],
+  "legal_quote": "Une simulation d'hameçonnage teste l'organisation, pas les individus. Elle doit être encadrée, proportionnée et bienveillante.",
+  "legal": [
+   [
+    "VALIDATION",
+    "Accord de la direction, des RH et des représentants du personnel avant toute campagne."
+   ],
+   [
+    "ANONYMAT",
+    "Résultats présentés de façon agrégée, jamais pour sanctionner une personne."
+   ],
+   [
+    "LIMITES",
+    "Pas de thème cruel (salaires, santé, licenciement) ni de collecte réelle de mots de passe."
+   ]
+  ],
+  "tp_title": "Concevoir une campagne de sensibilisation",
+  "tp_objective": "Construire un plan de sensibilisation pour une université fictive.",
+  "tp_steps": [
+   "Analyser 5 exemples d'hameçonnage fournis et relever leurs signaux d'alerte.",
+   "Vérifier les enregistrements SPF, DKIM et DMARC du domaine du labo.",
+   "Rédiger une affiche « 5 réflexes » pour le personnel.",
+   "Définir une procédure de signalement en 3 étapes.",
+   "Proposer des indicateurs de suivi sur 6 mois."
+  ],
+  "tp_deliverable": "Plan de sensibilisation : public, messages, calendrier, procédure de signalement et indicateurs.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Citez trois leviers psychologiques de l'ingénierie sociale.",
+   "Qu'est-ce que le spear phishing ?",
+   "À quoi sert DMARC ?",
+   "Quel indicateur montre le mieux la maturité d'une organisation ?"
+  ],
+  "recap": [
+   "L'ingénierie sociale exploite l'humain : la technique seule ne suffit pas.",
+   "Former, exercer et faciliter le signalement, sans culpabiliser.",
+   "SPF, DKIM, DMARC et MFA réduisent fortement l'usurpation."
+  ],
+  "slug": "09-ingenierie-sociale",
+  "short": "Ingénierie sociale",
+  "lab": {
+   "title": "Campagne de sensibilisation",
+   "tools": [
+    "Courriels fictifs",
+    "SPF",
+    "DKIM",
+    "DMARC"
+   ],
+   "duration": "1 h d'atelier",
+   "team": "groupes de 3",
+   "objective": "Construire un plan de sensibilisation pour une université fictive, à partir de l'analyse de vrais signaux d'alerte et des protections techniques de la messagerie (SPF, DKIM, DMARC).",
+   "defensive": true
+  },
+  "bloc": 2,
+  "code": "09"
+ },
+ {
+  "num": 10,
+  "title": "Déni de service et résilience",
+  "subtitle": "Comprendre les attaques par saturation et concevoir des services qui y résistent",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
+  "objectives": [
+   "Distinguer DoS et DDoS et leurs principales catégories",
+   "Expliquer le rôle des botnets et de l'amplification",
+   "Mettre en place des protections réseau et applicatives",
+   "Rédiger un plan de réponse à une attaque par saturation"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (2 h cours + 1 h TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 03 et 08"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "DoS et DDoS",
+    "Rendre un service indisponible en saturant ses ressources. Le DDoS mobilise de nombreuses machines, souvent un botnet."
+   ],
+   [
+    "Attaques volumétriques",
+    "Saturent la bande passante, souvent par amplification via des services UDP mal configurés (DNS, NTP, memcached)."
+   ],
+   [
+    "Attaques protocolaires",
+    "Épuisent les tables d'état des serveurs ou pare-feu, par exemple avec des demandes de connexion jamais terminées."
+   ],
+   [
+    "Attaques applicatives",
+    "Requêtes légitimes en apparence mais coûteuses (recherches, connexions lentes) visant le serveur web ou la base."
+   ]
+  ],
+  "method": [
+   [
+    "Préparer",
+    "Contrat anti-DDoS, contacts FAI, seuils."
+   ],
+   [
+    "Détecter",
+    "Alertes de trafic et de latence."
+   ],
+   [
+    "Qualifier",
+    "Type d'attaque et cible visée."
+   ],
+   [
+    "Atténuer",
+    "Filtrage, limitation, bascule."
+   ],
+   [
+    "Analyser",
+    "Bilan et amélioration du dispositif."
+   ]
+  ],
+  "table_title": "Catégories d'attaques et protections",
+  "table": [
+   [
+    "Catégorie",
+    "Ressource visée",
+    "Protection"
+   ],
+   [
+    "Volumétrique",
+    "Bande passante",
+    "Service anti-DDoS du FAI ou CDN"
+   ],
+   [
+    "Amplification",
+    "Bande passante",
+    "Fermer les services UDP ouverts"
+   ],
+   [
+    "Protocolaire",
+    "Tables d'état",
+    "SYN cookies, pare-feu dimensionné"
+   ],
+   [
+    "Applicative",
+    "CPU, base de données",
+    "WAF, cache, limitation de débit"
+   ],
+   [
+    "Connexions lentes",
+    "Connexions serveur",
+    "Délais d'expiration courts"
+   ]
+  ],
+  "tools": [
+   [
+    "CDN / anti-DDoS",
+    "Absorbent le trafic massif en amont (services des FAI ou fournisseurs cloud)."
+   ],
+   [
+    "Nginx limit_req",
+    "Limitation du débit de requêtes par client."
+   ],
+   [
+    "iptables / nftables",
+    "Limitation de connexions et filtrage au niveau système."
+   ],
+   [
+    "ModSecurity",
+    "Pare-feu applicatif web (WAF) open source."
+   ],
+   [
+    "Prometheus / Grafana",
+    "Supervision du trafic et alertes sur seuils."
+   ],
+   [
+    "SYN cookies",
+    "Protection du noyau contre l'épuisement des connexions TCP."
+   ]
+  ],
+  "lab_title": "Atelier défensif : renforcer un serveur web",
+  "lab_code": "# Vérifier l'activation des SYN cookies\n$ sysctl net.ipv4.tcp_syncookies\n \n# Compter les connexions par état\n$ ss -tan | awk '{print $1}' | sort | uniq -c\n \n# Tester la configuration Nginx\n$ sudo nginx -t\n \n# Recharger Nginx après ajout de limit_req\n$ sudo systemctl reload nginx\n \n# Test de charge modéré sur le labo\n$ ab -n 500 -c 20 http://10.10.10.30/\n \n# Observer les requêtes rejetées (code 503)\n$ grep ' 503 ' /var/log/nginx/access.log | wc -l",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Les tests de charge se font uniquement contre votre serveur du labo, avec un volume modéré."
+  ],
+  "prevent": [
+   "Contrat de protection anti-DDoS avec le FAI",
+   "Architecture redondante et répartition de charge",
+   "Limitation de débit et cache applicatif",
+   "Fermeture des services UDP exposés inutiles"
+  ],
+  "detect": [
+   "Supervision du trafic et des temps de réponse",
+   "Alertes sur pics de connexions par source",
+   "Contacts d'urgence FAI et CERT à jour",
+   "Exercices de simulation de crise"
+  ],
+  "legal_quote": "Lancer un déni de service contre un tiers est une infraction, y compris « pour tester ». Les tests de charge exigent un accord écrit.",
+  "legal": [
+   [
+    "TESTS DE CHARGE",
+    "Uniquement sur ses propres serveurs, avec l'accord de l'hébergeur et du FAI."
+   ],
+   [
+    "BOTNETS",
+    "Une machine infectée participe à des attaques : la sécuriser est aussi une responsabilité."
+   ],
+   [
+    "SIGNALEMENT",
+    "En cas d'attaque, conserver les journaux et alerter le CERT et les autorités."
+   ]
+  ],
+  "tp_title": "Rendre un service web résilient",
+  "tp_objective": "Mesurer puis améliorer la tenue en charge d'un serveur du labo.",
+  "tp_steps": [
+   "Mesurer les temps de réponse de base avec un test de charge modéré.",
+   "Activer les SYN cookies et vérifier le paramètre noyau.",
+   "Configurer limit_req et limit_conn dans Nginx.",
+   "Refaire le test et comparer les résultats.",
+   "Rédiger un plan de réponse DDoS d'une page."
+  ],
+  "tp_deliverable": "Mesures avant/après, configuration Nginx commentée et plan de réponse (contacts, seuils, actions).",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle différence entre DoS et DDoS ?",
+   "Qu'est-ce qu'une attaque par amplification ?",
+   "À quoi servent les SYN cookies ?",
+   "Pourquoi un WAF aide-t-il contre les attaques applicatives ?"
+  ],
+  "recap": [
+   "La disponibilité se prépare avant l'attaque : contrats, architecture, plan.",
+   "Chaque catégorie de DDoS appelle une protection à un niveau différent.",
+   "Tests de charge : uniquement sur ses propres serveurs, avec accord."
+  ],
+  "slug": "10-deni-de-service-resilience",
+  "short": "Déni de service et résilience",
+  "lab": {
+   "title": "Rendre un service web résilient",
+   "tools": [
+    "ab",
+    "Nginx limit_req",
+    "SYN cookies"
+   ],
+   "duration": "1 h",
+   "team": "binôme",
+   "objective": "Mesurer la tenue en charge d'un serveur web du labo, l'améliorer (SYN cookies, limitation de débit et de connexions) et rédiger un plan de réponse DDoS.",
+   "defensive": true
+  },
+  "bloc": 2,
+  "code": "10"
+ },
+ {
+  "num": 11,
+  "title": "Sécurité des sessions",
+  "subtitle": "Protéger l'identité d'un utilisateur après son authentification",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Expliquer le fonctionnement d'une session web et réseau",
+   "Décrire les risques de vol et de fixation de session",
+   "Configurer des cookies et des jetons de session sûrs",
+   "Détecter les usages anormaux d'une session"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "HTTP, cookies, TLS"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Session",
+    "Après authentification, un identifiant (cookie, jeton) prouve l'identité à chaque requête. Le voler revient à voler l'identité."
+   ],
+   [
+    "Vol de session",
+    "Un identifiant intercepté (réseau en clair, faille XSS, poste compromis) permet à un tiers d'agir à la place de l'utilisateur."
+   ],
+   [
+    "Fixation de session",
+    "L'application conserve un identifiant fixé avant la connexion. La parade : en générer un nouveau à chaque authentification."
+   ],
+   [
+    "Jetons modernes",
+    "JWT et OAuth 2.0 : jetons signés, à durée courte, à valider côté serveur (signature, expiration, audience)."
+   ]
+  ],
+  "method": [
+   [
+    "Création",
+    "Identifiant aléatoire et long, après authentification."
+   ],
+   [
+    "Transport",
+    "Uniquement via HTTPS."
+   ],
+   [
+    "Stockage",
+    "Cookie Secure, HttpOnly, SameSite."
+   ],
+   [
+    "Contrôle",
+    "Expiration d'inactivité et absolue."
+   ],
+   [
+    "Fin",
+    "Invalidation côté serveur à la déconnexion."
+   ]
+  ],
+  "table_title": "Attributs de cookie de session",
+  "table": [
+   [
+    "Attribut",
+    "Effet",
+    "Protège contre"
+   ],
+   [
+    "Secure",
+    "Envoi uniquement via HTTPS",
+    "Interception réseau"
+   ],
+   [
+    "HttpOnly",
+    "Inaccessible au JavaScript",
+    "Vol via XSS"
+   ],
+   [
+    "SameSite=Lax/Strict",
+    "Non envoyé depuis un site tiers",
+    "CSRF"
+   ],
+   [
+    "Max-Age court",
+    "Expiration rapide",
+    "Réutilisation tardive"
+   ],
+   [
+    "Préfixe __Host-",
+    "Lié au domaine exact et à HTTPS",
+    "Injection de cookie"
+   ]
+  ],
+  "tools": [
+   [
+    "OWASP ZAP",
+    "Proxy d'audit pour examiner cookies et en-têtes de son application."
+   ],
+   [
+    "DevTools navigateur",
+    "Inspection des cookies, attributs et requêtes."
+   ],
+   [
+    "jwt.io / jwt-cli",
+    "Décodage et vérification de jetons JWT."
+   ],
+   [
+    "OWASP ASVS",
+    "Exigences de vérification pour la gestion de session (chapitre V3)."
+   ],
+   [
+    "Keycloak",
+    "Fournisseur d'identité open source (OIDC, SAML, MFA)."
+   ],
+   [
+    "SIEM",
+    "Corrélation des sessions : changement d'IP, de pays, d'agent."
+   ]
+  ],
+  "lab_title": "Atelier défensif : auditer ses cookies",
+  "lab_code": "# Afficher les en-têtes Set-Cookie\n$ curl -sI http://10.10.10.30/login.php | grep -i cookie\n \n# Vérifier la redirection vers HTTPS\n$ curl -sI http://10.10.10.30 | grep -i location\n \n# Vérifier l'en-tête HSTS\n$ curl -sI https://10.10.10.30 -k | grep -i strict\n \n# Décoder un JWT de test (partie payload)\n$ echo $PAYLOAD | base64 -d\n \n# Paramètres de session PHP\n$ php -i | grep -E 'session.cookie_(secure|httponly)'\n \n# Tester la configuration Apache\n$ sudo apachectl configtest",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Auditez l'application DVWA du labo ou votre propre application."
+  ],
+  "prevent": [
+   "Identifiants de session longs et aléatoires",
+   "Régénération de l'identifiant après connexion",
+   "Cookies Secure, HttpOnly, SameSite et HTTPS partout",
+   "Expiration courte et invalidation à la déconnexion"
+  ],
+  "detect": [
+   "Alerte sur changement brutal d'IP ou de pays",
+   "Limiter les sessions simultanées par compte",
+   "Journaliser création et fin des sessions",
+   "Réauthentification pour les actions sensibles"
+  ],
+  "legal_quote": "Utiliser la session d'un autre utilisateur, même découverte par hasard, est un accès frauduleux à un système.",
+  "legal": [
+   [
+    "TESTS",
+    "Utiliser uniquement des comptes de test créés pour l'audit."
+   ],
+   [
+    "DÉCOUVERTE",
+    "Un jeton réel découvert est signalé et invalidé, jamais réutilisé."
+   ],
+   [
+    "DONNÉES",
+    "Les jetons figurant dans les preuves du rapport sont masqués."
+   ]
+  ],
+  "tp_title": "Durcir la gestion de session",
+  "tp_objective": "Corriger la configuration de session d'une application du labo.",
+  "tp_steps": [
+   "Relever les attributs actuels des cookies de DVWA.",
+   "Vérifier si l'identifiant change après la connexion.",
+   "Activer Secure, HttpOnly et SameSite dans la configuration PHP.",
+   "Mettre en place HTTPS et l'en-tête HSTS.",
+   "Vérifier les corrections et les confronter à l'OWASP ASVS V3."
+  ],
+  "tp_deliverable": "Grille ASVS V3 remplie avant/après, avec configurations modifiées.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Que protège l'attribut HttpOnly ?",
+   "Comment empêcher la fixation de session ?",
+   "Que doit vérifier un serveur sur un JWT ?",
+   "À quoi sert SameSite ?"
+  ],
+  "recap": [
+   "Un identifiant de session vaut un mot de passe : il se protège comme tel.",
+   "HTTPS, attributs de cookie et régénération forment la base.",
+   "Surveiller les sessions permet de détecter un vol d'identité."
+  ],
+  "slug": "11-securite-sessions",
+  "short": "Sécurité des sessions",
+  "lab": {
+   "title": "Durcir la gestion de session",
+   "tools": [
+    "Application PHP",
+    "cookies",
+    "HSTS",
+    "ASVS V3"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Auditer puis corriger la configuration de session d'une application PHP du labo, et confronter le résultat à l'OWASP ASVS, chapitre V3 (gestion de session).",
+   "defensive": true
+  },
+  "bloc": 3,
+  "code": "11"
+ },
+ {
+  "num": 12,
+  "title": "IDS, pare-feu et honeypots",
+  "subtitle": "Concevoir, configurer et éprouver les défenses périmétriques et de détection",
+  "level": "LICENCE 3 / MASTER 1  ·  4 H (1 H 30 COURS + 2 H 30 TP)",
+  "objectives": [
+   "Distinguer pare-feu, IDS, IPS et honeypot",
+   "Écrire une politique de filtrage cohérente",
+   "Rédiger et tester des règles de détection",
+   "Comprendre les limites de la détection pour mieux la renforcer"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "4 h (1 h 30 cours + 2 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 03 et 08"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Pare-feu",
+    "Filtre le trafic selon des règles. Sans état, avec état, ou applicatif (NGFW). Politique de base : tout refuser sauf le nécessaire."
+   ],
+   [
+    "IDS et IPS",
+    "L'IDS détecte et alerte ; l'IPS, placé en coupure, bloque. Détection par signatures ou par anomalies de comportement."
+   ],
+   [
+    "Honeypot",
+    "Leurre sans usage légitime : toute interaction est suspecte. Utile pour détecter tôt et étudier les attaquants."
+   ],
+   [
+    "Limites de détection",
+    "Chiffrement, fragmentation, trafic lent ou légitime en apparence peuvent échapper aux règles : la défense doit être multicouche."
+   ]
+  ],
+  "method": [
+   [
+    "Placement",
+    "Sondes aux points de passage clés."
+   ],
+   [
+    "Règles",
+    "Jeux de signatures à jour + règles locales."
+   ],
+   [
+    "Réglage",
+    "Réduire les faux positifs."
+   ],
+   [
+    "Corrélation",
+    "Envoi des alertes au SIEM."
+   ],
+   [
+    "Revue",
+    "Tests réguliers d'efficacité."
+   ]
+  ],
+  "table_title": "Comparatif des dispositifs",
+  "table": [
+   [
+    "Dispositif",
+    "Action",
+    "Exemple open source"
+   ],
+   [
+    "Pare-feu à états",
+    "Autorise ou bloque des flux",
+    "nftables, pfSense, OPNsense"
+   ],
+   [
+    "IDS réseau",
+    "Détecte et alerte",
+    "Suricata, Snort, Zeek"
+   ],
+   [
+    "IPS",
+    "Détecte et bloque en ligne",
+    "Suricata en mode IPS"
+   ],
+   [
+    "WAF",
+    "Filtre les requêtes HTTP",
+    "ModSecurity + OWASP CRS"
+   ],
+   [
+    "Honeypot",
+    "Attire et journalise",
+    "Cowrie, T-Pot, OpenCanary"
+   ]
+  ],
+  "tools": [
+   [
+    "pfSense / OPNsense",
+    "Pare-feu et routeur open source avec interface web."
+   ],
+   [
+    "nftables",
+    "Filtrage noyau Linux, successeur d'iptables."
+   ],
+   [
+    "Suricata",
+    "IDS/IPS multithread avec règles compatibles Snort."
+   ],
+   [
+    "Zeek",
+    "Analyse comportementale et journaux réseau riches."
+   ],
+   [
+    "Cowrie",
+    "Honeypot SSH/Telnet qui enregistre les sessions."
+   ],
+   [
+    "Wazuh",
+    "SIEM/XDR open source pour centraliser les alertes."
+   ]
+  ],
+  "lab_title": "Atelier défensif : filtrer et détecter",
+  "lab_code": "# Afficher les règles nftables actives\n$ sudo nft list ruleset\n \n# Politique par défaut : refuser en entrée\n$ sudo nft add chain inet filtre in '{ policy drop; }'\n \n# Tester la configuration Suricata\n$ sudo suricata -T -c /etc/suricata/suricata.yaml\n \n# Mettre à jour les signatures\n$ sudo suricata-update\n \n# Suivre les alertes en temps réel\n$ sudo tail -f /var/log/suricata/fast.log\n \n# Vérifier un scan Nmap depuis Kali\n$ nmap -sS 10.10.10.40",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Toutes les règles se testent entre VM du labo."
+  ],
+  "prevent": [
+   "Politique « refus par défaut » documentée",
+   "Segmentation et DMZ pour les services exposés",
+   "Inspection TLS là où la loi et la charte le permettent",
+   "Revue régulière des règles obsolètes"
+  ],
+  "detect": [
+   "IDS aux points stratégiques, alertes au SIEM",
+   "Honeypots internes pour repérer les mouvements latéraux",
+   "Règles locales pour les menaces propres à l'organisation",
+   "Exercices purple team pour mesurer la détection"
+  ],
+  "legal_quote": "Tester ses défenses est une bonne pratique, à condition de rester dans le périmètre autorisé et d'informer l'équipe qui surveille.",
+  "legal": [
+   [
+    "COORDINATION",
+    "Prévenir le SOC des tests pour éviter une fausse crise."
+   ],
+   [
+    "HONEYPOTS",
+    "Un leurre ne doit pas servir de relais pour attaquer des tiers."
+   ],
+   [
+    "INSPECTION TLS",
+    "Le déchiffrement du trafic est encadré par la charte et le droit des données personnelles."
+   ]
+  ],
+  "tp_title": "Construire un périmètre défendu",
+  "tp_objective": "Protéger un segment du labo et mesurer la détection d'activités de test.",
+  "tp_steps": [
+   "Écrire une politique nftables autorisant seulement SSH et HTTPS.",
+   "Installer Suricata et mettre à jour les règles.",
+   "Écrire une règle locale qui alerte sur un scan de ports.",
+   "Déployer un honeypot Cowrie et observer les connexions.",
+   "Lancer les scans du module 03 et mesurer ce qui est détecté."
+  ],
+  "tp_deliverable": "Politique de filtrage, règle Suricata commentée, tableau « test / détecté ou non » et pistes d'amélioration.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle différence entre IDS et IPS ?",
+   "Pourquoi un honeypot génère-t-il peu de faux positifs ?",
+   "Qu'est-ce qu'une politique « refus par défaut » ?",
+   "Citez une limite de la détection par signatures."
+  ],
+  "recap": [
+   "Pare-feu, IDS et honeypots se complètent : aucun ne suffit seul.",
+   "Une règle non testée est une règle dont on ignore l'efficacité.",
+   "Mesurer régulièrement la détection, en coordination avec le SOC."
+  ],
+  "slug": "12-ids-pare-feu-honeypots",
+  "short": "IDS, pare-feu et honeypots",
+  "lab": {
+   "title": "Construire un périmètre défendu",
+   "tools": [
+    "nftables",
+    "Suricata",
+    "Cowrie"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Protéger un serveur du labo par une politique de filtrage, détecter les activités de test avec un IDS, et observer un attaquant sur un honeypot.",
+   "defensive": true
+  },
+  "bloc": 3,
+  "code": "12"
+ },
+ {
+  "num": 13,
+  "title": "Sécurité des serveurs web",
+  "subtitle": "Durcir Apache, Nginx et IIS et réduire la surface d'exposition",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Identifier les erreurs de configuration courantes des serveurs web",
+   "Appliquer une configuration TLS moderne",
+   "Mettre en place les en-têtes de sécurité HTTP",
+   "Auditer un serveur web et suivre ses correctifs"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 05 et 12, HTTP"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Erreurs de configuration",
+    "Listage de répertoires, pages par défaut, fichiers de sauvegarde exposés, messages d'erreur détaillés, versions affichées."
+   ],
+   [
+    "TLS",
+    "Protocoles TLS 1.2 et 1.3 uniquement, suites robustes, certificats valides et renouvelés automatiquement."
+   ],
+   [
+    "En-têtes de sécurité",
+    "HSTS, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy limitent de nombreuses attaques côté navigateur."
+   ],
+   [
+    "Isolation",
+    "Le serveur web tourne avec un compte dédié non privilégié, avec des droits en écriture minimaux."
+   ]
+  ],
+  "method": [
+   [
+    "Correctifs",
+    "Version supportée et à jour."
+   ],
+   [
+    "Réduction",
+    "Modules et pages par défaut retirés."
+   ],
+   [
+    "TLS",
+    "Configuration moderne et HSTS."
+   ],
+   [
+    "En-têtes",
+    "CSP et en-têtes de sécurité."
+   ],
+   [
+    "Journaux",
+    "Accès et erreurs centralisés."
+   ]
+  ],
+  "table_title": "En-têtes de sécurité HTTP",
+  "table": [
+   [
+    "En-tête",
+    "Rôle",
+    "Valeur type"
+   ],
+   [
+    "Strict-Transport-Security",
+    "Force HTTPS",
+    "max-age=31536000"
+   ],
+   [
+    "Content-Security-Policy",
+    "Limite les sources de scripts",
+    "default-src 'self'"
+   ],
+   [
+    "X-Content-Type-Options",
+    "Bloque la détection MIME",
+    "nosniff"
+   ],
+   [
+    "X-Frame-Options",
+    "Empêche l'inclusion en cadre",
+    "DENY"
+   ],
+   [
+    "Referrer-Policy",
+    "Limite les URL transmises",
+    "strict-origin-when-cross-origin"
+   ]
+  ],
+  "tools": [
+   [
+    "Mozilla SSL Config",
+    "Générateur de configurations TLS recommandées."
+   ],
+   [
+    "testssl.sh",
+    "Audit en ligne de commande de la configuration TLS."
+   ],
+   [
+    "Nikto",
+    "Détection des fichiers et configurations dangereux."
+   ],
+   [
+    "ModSecurity + CRS",
+    "WAF avec le jeu de règles OWASP Core Rule Set."
+   ],
+   [
+    "Certbot",
+    "Certificats Let's Encrypt et renouvellement automatique."
+   ],
+   [
+    "securityheaders",
+    "Vérification des en-têtes de sécurité d'un site."
+   ]
+  ],
+  "lab_title": "Atelier défensif : auditer et corriger",
+  "lab_code": "# Audit de la configuration TLS\n$ testssl.sh https://10.10.10.30\n \n# Rechercher des fichiers exposés\n$ nikto -h http://10.10.10.30\n \n# Afficher les en-têtes de réponse\n$ curl -sI https://10.10.10.30 -k\n \n# Masquer la version d'Apache\n$ echo 'ServerTokens Prod' | sudo tee -a apache2.conf\n \n# Désactiver le listage de répertoires\n$ sudo a2dismod -f autoindex\n \n# Valider puis recharger\n$ sudo apachectl configtest && sudo systemctl reload apache2",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Auditez le serveur web du labo (10.10.10.30)."
+  ],
+  "prevent": [
+   "Version supportée et correctifs appliqués",
+   "TLS 1.2/1.3, HSTS et certificats automatisés",
+   "En-têtes de sécurité et CSP",
+   "Compte de service non privilégié"
+  ],
+  "detect": [
+   "Centralisation des journaux d'accès et d'erreurs",
+   "WAF en mode détection puis blocage",
+   "Alertes sur codes 4xx/5xx anormaux",
+   "Contrôle d'intégrité des fichiers du site"
+  ],
+  "legal_quote": "Un scan de serveur web tiers sans autorisation est une tentative d'intrusion. Les audits se limitent aux serveurs du mandat.",
+  "legal": [
+   [
+    "HÉBERGEUR",
+    "Un serveur mutualisé ou cloud peut exiger l'accord de l'hébergeur."
+   ],
+   [
+    "PRODUCTION",
+    "Les scanners peuvent dégrader un site : planifier hors des heures de pointe."
+   ],
+   [
+    "DIVULGATION",
+    "Une faille trouvée sur un site public se signale au propriétaire, discrètement."
+   ]
+  ],
+  "tp_title": "Obtenir la note A",
+  "tp_objective": "Faire passer le serveur web du labo d'une configuration par défaut à une configuration durcie.",
+  "tp_steps": [
+   "Auditer le serveur avec testssl.sh, Nikto et les en-têtes HTTP.",
+   "Corriger la configuration TLS selon le profil « intermediate » de Mozilla.",
+   "Ajouter les 5 en-têtes de sécurité du tableau.",
+   "Retirer pages par défaut, listage et bannières de version.",
+   "Refaire l'audit et documenter les écarts restants."
+  ],
+  "tp_deliverable": "Rapport avant/après : résultats des 3 outils, fichiers de configuration modifiés, risques résiduels.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quel est le rôle de l'en-tête HSTS ?",
+   "Pourquoi masquer la version du serveur ?",
+   "Quelles versions de TLS faut-il autoriser ?",
+   "Que fait une Content-Security-Policy ?"
+  ],
+  "recap": [
+   "La majorité des failles de serveurs web sont des erreurs de configuration.",
+   "TLS moderne et en-têtes de sécurité se déploient en quelques lignes.",
+   "Auditer après chaque changement de configuration."
+  ],
+  "slug": "13-securite-serveurs-web",
+  "short": "Sécurité des serveurs web",
+  "lab": {
+   "title": "Obtenir la note A",
+   "tools": [
+    "Apache",
+    "testssl",
+    "Nikto",
+    "en-têtes"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Faire passer le serveur web du labo d'une configuration par défaut à une configuration durcie, mesurée par trois outils.",
+   "defensive": true
+  },
+  "bloc": 3,
+  "code": "13"
+ },
+ {
+  "num": 14,
+  "title": "Sécurité des applications web",
+  "subtitle": "Le Top 10 OWASP du point de vue du développeur et de l'auditeur",
+  "level": "LICENCE 3 / MASTER 1  ·  4 H (2 H COURS + 2 H TP)",
+  "objectives": [
+   "Présenter le Top 10 OWASP et ses catégories de risques",
+   "Expliquer le principe de chaque catégorie et sa correction",
+   "Intégrer la sécurité dans le cycle de développement",
+   "Auditer une application avec un référentiel (ASVS)"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "4 h (2 h cours + 2 h TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 13, bases de développement web"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Contrôle d'accès",
+    "Premier risque du Top 10 : un utilisateur accède à des données ou fonctions non autorisées. Vérifier les droits côté serveur, à chaque requête."
+   ],
+   [
+    "Injections et XSS",
+    "Des données non fiables interprétées comme du code. Solution : requêtes paramétrées, encodage de sortie, validation des entrées."
+   ],
+   [
+    "Configuration et composants",
+    "Paramètres par défaut et bibliothèques vulnérables. Solution : durcissement et inventaire des dépendances (SCA)."
+   ],
+   [
+    "Sécurité dès la conception",
+    "Modélisation des menaces, revue de code, tests automatisés (SAST, DAST) intégrés au pipeline CI/CD."
+   ]
+  ],
+  "method": [
+   [
+    "Exigences",
+    "Besoins de sécurité (ASVS)."
+   ],
+   [
+    "Conception",
+    "Modélisation des menaces."
+   ],
+   [
+    "Code",
+    "Bonnes pratiques, revue, SAST."
+   ],
+   [
+    "Tests",
+    "DAST et test d'intrusion."
+   ],
+   [
+    "Exploitation",
+    "Surveillance et correctifs."
+   ]
+  ],
+  "table_title": "Extrait du Top 10 OWASP et corrections",
+  "table": [
+   [
+    "Catégorie",
+    "Exemple",
+    "Correction"
+   ],
+   [
+    "Contrôle d'accès défaillant",
+    "Modifier un ID dans l'URL",
+    "Contrôle des droits côté serveur"
+   ],
+   [
+    "Défaillances cryptographiques",
+    "Données sensibles en clair",
+    "Chiffrement et TLS"
+   ],
+   [
+    "Injection",
+    "SQL, commandes, XSS",
+    "Requêtes paramétrées, encodage"
+   ],
+   [
+    "Mauvaise configuration",
+    "Messages d'erreur détaillés",
+    "Durcissement, erreurs génériques"
+   ],
+   [
+    "Composants vulnérables",
+    "Bibliothèque obsolète",
+    "Inventaire et mises à jour"
+   ]
+  ],
+  "tools": [
+   [
+    "OWASP ZAP",
+    "Scanner et proxy d'audit d'applications web (DAST)."
+   ],
+   [
+    "Burp Suite Community",
+    "Proxy d'interception pour l'audit manuel."
+   ],
+   [
+    "Semgrep",
+    "Analyse statique du code source (SAST)."
+   ],
+   [
+    "OWASP Dependency-Check",
+    "Détection des dépendances vulnérables (SCA)."
+   ],
+   [
+    "OWASP ASVS",
+    "Référentiel d'exigences de vérification."
+   ],
+   [
+    "OWASP Juice Shop",
+    "Application volontairement vulnérable pour s'exercer."
+   ]
+  ],
+  "lab_title": "Atelier défensif : auditer une application",
+  "lab_code": "# Lancer Juice Shop dans le labo\n$ docker run -d -p 3000:3000 bkimminich/juice-shop\n \n# Scan de référence ZAP (passif)\n$ zap-baseline.py -t http://10.10.10.30:3000\n \n# Analyse statique du code source\n$ semgrep --config p/owasp-top-ten ./src\n \n# Dépendances vulnérables (Node.js)\n$ npm audit --omit=dev\n \n# Dépendances vulnérables (Java, Python…)\n$ dependency-check.sh --scan ./src\n \n# Corriger les dépendances simples\n$ npm audit fix",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Auditez uniquement DVWA, Juice Shop ou votre propre code."
+  ],
+  "prevent": [
+   "Contrôle d'accès centralisé et refus par défaut",
+   "Requêtes paramétrées et encodage de sortie",
+   "Revue de code et SAST dans le pipeline",
+   "Inventaire et mise à jour des dépendances"
+  ],
+  "detect": [
+   "WAF devant les applications exposées",
+   "Journalisation des échecs de contrôle d'accès",
+   "DAST régulier sur l'environnement de recette",
+   "Programme de divulgation responsable"
+  ],
+  "legal_quote": "Tester une application en ligne sans autorisation, même pour « aider », reste un accès frauduleux. Utilisez les programmes officiels.",
+  "legal": [
+   [
+    "BUG BOUNTY",
+    "Certaines organisations autorisent les tests dans un cadre précis : en respecter strictement les règles."
+   ],
+   [
+    "DONNÉES RÉELLES",
+    "Ne jamais extraire de données réelles : une preuve minimale suffit."
+   ],
+   [
+    "RESPONSABILITÉ",
+    "Le développeur est aussi responsable de la sécurité du code qu'il livre."
+   ]
+  ],
+  "tp_title": "Auditer Juice Shop avec l'ASVS",
+  "tp_objective": "Évaluer une application vulnérable et proposer des corrections de code.",
+  "tp_steps": [
+   "Déployer Juice Shop dans le labo.",
+   "Lancer un scan ZAP de référence et trier les alertes.",
+   "Vérifier 5 exigences ASVS de niveau 1 manuellement.",
+   "Analyser les dépendances et relever les composants vulnérables.",
+   "Proposer pour 3 défauts la correction de code correspondante."
+  ],
+  "tp_deliverable": "Grille ASVS niveau 1 partielle, alertes ZAP triées et 3 propositions de correction argumentées.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quel est le premier risque du Top 10 OWASP 2021 ?",
+   "Quelle différence entre SAST et DAST ?",
+   "Comment se protéger du XSS ?",
+   "Pourquoi le contrôle d'accès doit-il être côté serveur ?"
+  ],
+  "recap": [
+   "Le Top 10 OWASP résume les risques applicatifs les plus fréquents.",
+   "La sécurité s'intègre dès la conception, pas à la fin du projet.",
+   "Outils automatisés + revue humaine + référentiel ASVS."
+  ],
+  "slug": "14-securite-applications-web",
+  "short": "Sécurité des applications web",
+  "lab": {
+   "title": "Auditer Juice Shop avec l'ASVS",
+   "tools": [
+    "Juice Shop",
+    "ZAP",
+    "Semgrep",
+    "npm audit"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Évaluer une application volontairement vulnérable (OWASP Juice Shop) par des outils automatiques et une vérification manuelle fondée sur l'OWASP ASVS niveau 1, puis proposer des corrections de code.",
+   "defensive": true
+  },
+  "bloc": 3,
+  "code": "14"
+ },
+ {
+  "num": 15,
+  "title": "Injection SQL : comprendre et prévenir",
+  "subtitle": "Le mécanisme de l'injection et les pratiques de développement qui l'éliminent",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Expliquer pourquoi la concaténation de requêtes est dangereuse",
+   "Décrire l'impact potentiel d'une injection SQL",
+   "Écrire des requêtes paramétrées dans plusieurs langages",
+   "Mettre en place une défense en profondeur côté base de données"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 14, bases SQL"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Le mécanisme",
+    "Quand une entrée utilisateur est concaténée dans une requête SQL, elle peut en modifier la structure au lieu d'être traitée comme une simple valeur."
+   ],
+   [
+    "Impact",
+    "Lecture de données confidentielles, modification ou suppression, contournement d'authentification, parfois prise de contrôle du serveur."
+   ],
+   [
+    "Requêtes paramétrées",
+    "La requête et les valeurs sont envoyées séparément : la base ne peut jamais interpréter une valeur comme du code. C'est la défense principale."
+   ],
+   [
+    "Défense en profondeur",
+    "Compte applicatif à droits minimaux, ORM bien utilisé, validation des entrées, erreurs génériques, WAF."
+   ]
+  ],
+  "method": [
+   [
+    "Repérer",
+    "Rechercher les concaténations SQL (SAST)."
+   ],
+   [
+    "Paramétrer",
+    "Réécrire en requêtes préparées."
+   ],
+   [
+    "Restreindre",
+    "Compte base à droits minimaux."
+   ],
+   [
+    "Masquer",
+    "Messages d'erreur génériques."
+   ],
+   [
+    "Vérifier",
+    "Tests automatisés et revue de code."
+   ]
+  ],
+  "table_title": "Code vulnérable et code corrigé",
+  "table": [
+   [
+    "Langage",
+    "À éviter (concaténation)",
+    "Correct (paramétré)"
+   ],
+   [
+    "PHP (PDO)",
+    "\"... WHERE id=\" . $_GET['id']",
+    "prepare('... WHERE id = ?')"
+   ],
+   [
+    "Python",
+    "f\"... WHERE nom='{nom}'\"",
+    "execute('... WHERE nom = %s', (nom,))"
+   ],
+   [
+    "Java (JDBC)",
+    "\"... WHERE id=\" + id",
+    "PreparedStatement + setInt(1, id)"
+   ],
+   [
+    "Node.js",
+    "`... WHERE id=${id}`",
+    "query('... WHERE id = $1', [id])"
+   ],
+   [
+    "C# (.NET)",
+    "\"... WHERE id=\" + id",
+    "SqlCommand + Parameters.Add"
+   ]
+  ],
+  "tools": [
+   [
+    "Semgrep / SonarQube",
+    "Détection des concaténations SQL dans le code source."
+   ],
+   [
+    "OWASP ZAP",
+    "Détection dynamique d'injections sur une application de test."
+   ],
+   [
+    "ORM (SQLAlchemy…)",
+    "Génèrent des requêtes paramétrées, à condition d'éviter le SQL brut."
+   ],
+   [
+    "ModSecurity CRS",
+    "Règles WAF détectant les motifs d'injection."
+   ],
+   [
+    "Journal de la base",
+    "Repérage des erreurs SQL anormales en production."
+   ],
+   [
+    "OWASP Cheat Sheet",
+    "Fiche de prévention de l'injection SQL, par langage."
+   ]
+  ],
+  "lab_title": "Atelier défensif : corriger le code",
+  "lab_code": "# Repérer les requêtes construites par concaténation\n$ grep -rnE 'query\\(.*\\$_(GET|POST)' ./src\n \n# Règles SAST dédiées à l'injection SQL\n$ semgrep --config p/sql-injection ./src\n \n# Créer un compte applicatif à droits minimaux\n$ mysql -e \"CREATE USER 'app'@'localhost'\"\n \n# Ne donner que les droits nécessaires\n$ mysql -e \"GRANT SELECT,INSERT ON app.* TO 'app'@'localhost'\"\n \n# Rechercher les erreurs SQL dans les journaux\n$ grep -i 'sql syntax' /var/log/apache2/error.log\n \n# Relancer les tests unitaires\n$ phpunit tests/",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Travaillez sur le code source de DVWA ou d'une application d'exemple fournie."
+  ],
+  "prevent": [
+   "Requêtes paramétrées partout, sans exception",
+   "Compte de base de données à droits minimaux",
+   "Validation des entrées par liste blanche",
+   "Messages d'erreur génériques en production"
+  ],
+  "detect": [
+   "SAST dans le pipeline CI/CD",
+   "WAF avec règles d'injection activées",
+   "Alertes sur erreurs SQL inhabituelles",
+   "Revue de code des accès à la base"
+  ],
+  "legal_quote": "Tester une injection sur un site réel sans autorisation peut exposer ou détruire des données : c'est une infraction grave.",
+  "legal": [
+   [
+    "LABO UNIQUEMENT",
+    "Les démonstrations se font sur DVWA ou Juice Shop, jamais sur un site public."
+   ],
+   [
+    "DONNÉES PERSONNELLES",
+    "Une fuite de base de données doit être notifiée à la CDP et aux personnes concernées."
+   ],
+   [
+    "RESPONSABILITÉ",
+    "Le responsable de traitement doit garantir la sécurité des données qu'il héberge."
+   ]
+  ],
+  "tp_title": "Corriger une application vulnérable",
+  "tp_objective": "Rendre une application d'exemple résistante à l'injection SQL.",
+  "tp_steps": [
+   "Repérer toutes les requêtes SQL construites par concaténation.",
+   "Réécrire chacune en requête paramétrée.",
+   "Créer un compte de base dédié avec les droits strictement nécessaires.",
+   "Remplacer les messages d'erreur détaillés par des messages génériques.",
+   "Vérifier avec Semgrep et ZAP qu'aucune alerte ne subsiste."
+  ],
+  "tp_deliverable": "Diff du code corrigé, droits SQL accordés et résultats des outils avant/après.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle est la défense principale contre l'injection SQL ?",
+   "Pourquoi l'échappement manuel est-il insuffisant ?",
+   "Comment le moindre privilège limite-t-il l'impact ?",
+   "Comment traiter un nom de colonne pour ORDER BY ?"
+  ],
+  "recap": [
+   "L'injection SQL vient du mélange entre code et données.",
+   "Les requêtes paramétrées l'éliminent quasi totalement.",
+   "Moindre privilège et erreurs génériques limitent l'impact résiduel."
+  ],
+  "slug": "15-injection-sql",
+  "short": "Injection SQL",
+  "lab": {
+   "title": "Corriger une application vulnérable",
+   "tools": [
+    "PHP/MariaDB",
+    "requêtes préparées",
+    "tests"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Rendre une application d'exemple résistante à l'injection SQL : requêtes paramétrées, compte de base à droits minimaux, messages d'erreur génériques, et preuve par les tests.",
+   "defensive": true
+  },
+  "bloc": 3,
+  "code": "15"
+ },
+ {
+  "num": 16,
+  "title": "Sécurité des réseaux sans fil",
+  "subtitle": "Normes, chiffrement et architecture d'un Wi-Fi d'entreprise sûr",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Comparer WEP, WPA2 et WPA3 et leurs faiblesses respectives",
+   "Expliquer les risques des points d'accès illégitimes",
+   "Concevoir un Wi-Fi d'entreprise avec 802.1X",
+   "Auditer la configuration de ses propres points d'accès"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 08, notions 802.11"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Normes de chiffrement",
+    "WEP est cassé depuis longtemps. WPA2-PSK dépend de la robustesse de la phrase de passe. WPA3 (SAE) résiste mieux aux attaques hors ligne."
+   ],
+   [
+    "Personnel ou Entreprise",
+    "PSK : un secret partagé par tous. Entreprise (802.1X/EAP) : authentification individuelle via un serveur RADIUS."
+   ],
+   [
+    "Points d'accès illégitimes",
+    "Un faux point d'accès imitant le réseau légitime peut capter les connexions des utilisateurs : les clients doivent vérifier le certificat du serveur."
+   ],
+   [
+    "Segmentation",
+    "Réseau invités isolé du réseau interne, isolation entre clients, VLAN par usage."
+   ]
+  ],
+  "method": [
+   [
+    "Inventaire",
+    "Points d'accès et SSID autorisés."
+   ],
+   [
+    "Chiffrement",
+    "WPA3 ou WPA2-Entreprise."
+   ],
+   [
+    "Authentification",
+    "802.1X avec RADIUS et certificats."
+   ],
+   [
+    "Segmentation",
+    "VLAN invités et internes séparés."
+   ],
+   [
+    "Surveillance",
+    "WIDS : détection d'AP illégitimes."
+   ]
+  ],
+  "table_title": "Comparatif des protocoles Wi-Fi",
+  "table": [
+   [
+    "Protocole",
+    "Faiblesse",
+    "Recommandation"
+   ],
+   [
+    "WEP",
+    "Chiffrement cassé",
+    "Interdit"
+   ],
+   [
+    "WPA (TKIP)",
+    "Algorithme obsolète",
+    "Interdit"
+   ],
+   [
+    "WPA2-PSK",
+    "Phrase faible = réseau exposé",
+    "Phrase longue, à défaut de mieux"
+   ],
+   [
+    "WPA2-Entreprise",
+    "Certificat client non vérifié",
+    "Vérification stricte du certificat"
+   ],
+   [
+    "WPA3-SAE / Entreprise",
+    "Implémentations à jour requises",
+    "Recommandé"
+   ]
+  ],
+  "tools": [
+   [
+    "FreeRADIUS",
+    "Serveur d'authentification pour le Wi-Fi 802.1X."
+   ],
+   [
+    "Kismet",
+    "Détection passive des réseaux et points d'accès, utile comme WIDS."
+   ],
+   [
+    "Wireshark",
+    "Analyse des échanges 802.11 et EAP sur son réseau."
+   ],
+   [
+    "nmcli / iw",
+    "Inventaire et diagnostic des interfaces sans fil sous Linux."
+   ],
+   [
+    "Contrôleur Wi-Fi",
+    "Gestion centralisée et détection d'AP illégitimes."
+   ],
+   [
+    "Guides ANSSI / NIST",
+    "Recommandations de sécurité des réseaux sans fil."
+   ]
+  ],
+  "lab_title": "Atelier défensif : inventorier son Wi-Fi",
+  "lab_code": "# Lister les réseaux visibles et leur sécurité\n$ nmcli -f SSID,BSSID,SECURITY dev wifi list\n \n# Détails de l'interface sans fil\n$ iw dev wlan0 info\n \n# Tester la configuration FreeRADIUS\n$ sudo freeradius -XC\n \n# Tester une authentification RADIUS\n$ radtest etudiant MotDePasse 127.0.0.1 0 testing123\n \n# Lancer Kismet pour surveiller les AP\n$ sudo kismet -c wlan0\n \n# Vérifier les VLAN configurés\n$ ip -d link show type vlan",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "N'observez et ne configurez que les points d'accès du labo ou dont vous êtes responsable."
+  ],
+  "prevent": [
+   "WPA3 ou WPA2-Entreprise avec 802.1X",
+   "Vérification stricte du certificat RADIUS par les clients",
+   "Réseau invités isolé et isolation entre clients",
+   "Désactivation du WPS"
+  ],
+  "detect": [
+   "WIDS pour détecter les points d'accès illégitimes",
+   "Inventaire des AP et contrôle des SSID diffusés",
+   "Journalisation des authentifications RADIUS",
+   "Audits Wi-Fi périodiques"
+  ],
+  "legal_quote": "Se connecter à un réseau Wi-Fi sans autorisation ou en intercepter le trafic est réprimé, même si le réseau est ouvert.",
+  "legal": [
+   [
+    "ONDES",
+    "Les réseaux des voisins sont hors périmètre, même s'ils sont visibles."
+   ],
+   [
+    "BROUILLAGE",
+    "Perturber les fréquences radio est interdit par la réglementation des télécommunications (ARTP au Sénégal)."
+   ],
+   [
+    "AUDIT",
+    "L'audit Wi-Fi d'une organisation exige une autorisation listant les SSID visés."
+   ]
+  ],
+  "tp_title": "Concevoir le Wi-Fi d'un campus",
+  "tp_objective": "Proposer et tester une architecture Wi-Fi sécurisée pour une université.",
+  "tp_steps": [
+   "Définir les SSID nécessaires (personnel, étudiants, invités) et leurs droits.",
+   "Installer FreeRADIUS et créer des comptes de test.",
+   "Configurer un point d'accès de labo en WPA2/WPA3-Entreprise.",
+   "Vérifier que le client refuse un certificat non approuvé.",
+   "Rédiger la politique d'usage du Wi-Fi."
+  ],
+  "tp_deliverable": "Schéma d'architecture, configuration RADIUS, preuves de test et politique d'usage d'une page.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Pourquoi WEP est-il interdit ?",
+   "Quel est l'avantage de WPA3-SAE ?",
+   "Pourquoi vérifier le certificat RADIUS côté client ?",
+   "Qu'est-ce qu'un WIDS ?"
+  ],
+  "recap": [
+   "WPA3 ou WPA2-Entreprise : les autres modes sont à proscrire.",
+   "L'authentification individuelle 802.1X remplace le secret partagé.",
+   "Segmenter et surveiller les ondes comme on surveille le câble."
+  ],
+  "slug": "16-reseaux-sans-fil",
+  "short": "Réseaux sans fil",
+  "lab": {
+   "title": "Concevoir le Wi-Fi d'un campus",
+   "tools": [
+    "FreeRADIUS",
+    "802.1X",
+    "eapol_test"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Proposer et tester une architecture Wi-Fi sécurisée pour une université : SSID et droits, WPA2/WPA3-Entreprise (802.1X) avec un serveur FreeRADIUS, vérification du certificat par les clients, politique d'usage.",
+   "defensive": true
+  },
+  "bloc": 4,
+  "code": "16"
+ },
+ {
+  "num": 17,
+  "title": "Sécurité des plateformes mobiles",
+  "subtitle": "Risques des smartphones et des applications, gestion de flotte et développement sûr",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Décrire le modèle de sécurité d'Android et d'iOS",
+   "Identifier les principaux risques du Top 10 Mobile OWASP",
+   "Déployer une politique de gestion des terminaux (MDM)",
+   "Auditer une application mobile de test"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Module 14"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Modèle de sécurité",
+    "Bac à sable par application, permissions, signature du code, magasins contrôlés, chiffrement du stockage."
+   ],
+   [
+    "Risques principaux",
+    "Applications malveillantes, permissions excessives, stockage non chiffré, communications sans TLS, terminaux débridés."
+   ],
+   [
+    "Gestion de flotte",
+    "MDM/EMM : inventaire, politiques (code, chiffrement), séparation pro/perso, effacement à distance."
+   ],
+   [
+    "Développement sûr",
+    "OWASP MASVS : stockage sécurisé, épinglage de certificat, pas de secret dans le code, contrôles côté serveur."
+   ]
+  ],
+  "method": [
+   [
+    "Inventaire",
+    "Terminaux et usages professionnels."
+   ],
+   [
+    "Enrôlement",
+    "MDM et profil professionnel."
+   ],
+   [
+    "Règles",
+    "Code, chiffrement, mises à jour."
+   ],
+   [
+    "Applications",
+    "Liste autorisée, sources officielles."
+   ],
+   [
+    "Perte / vol",
+    "Verrouillage et effacement à distance."
+   ]
+  ],
+  "table_title": "Risques mobiles et mesures",
+  "table": [
+   [
+    "Risque",
+    "Exemple",
+    "Mesure"
+   ],
+   [
+    "Application malveillante",
+    "Fausse application bancaire",
+    "Magasins officiels, MDM"
+   ],
+   [
+    "Stockage non sécurisé",
+    "Jeton en clair sur le téléphone",
+    "Keystore / Keychain"
+   ],
+   [
+    "Communication non sûre",
+    "API sans TLS",
+    "TLS + épinglage de certificat"
+   ],
+   [
+    "Terminal débridé",
+    "Root ou jailbreak",
+    "Détection et blocage par MDM"
+   ],
+   [
+    "Perte ou vol",
+    "Données de l'entreprise exposées",
+    "Chiffrement + effacement à distance"
+   ]
+  ],
+  "tools": [
+   [
+    "MobSF",
+    "Analyse statique et dynamique automatisée d'applications mobiles."
+   ],
+   [
+    "OWASP MASVS / MASTG",
+    "Exigences et guide de test pour applications mobiles."
+   ],
+   [
+    "Android Studio Emulator",
+    "Émulateur pour tester ses applications en labo."
+   ],
+   [
+    "adb",
+    "Outil de débogage pour inspecter un appareil de test."
+   ],
+   [
+    "MDM (Intune, Headwind…)",
+    "Gestion de flotte et application des politiques."
+   ],
+   [
+    "InsecureBankv2",
+    "Application Android volontairement vulnérable pour s'exercer."
+   ]
+  ],
+  "lab_title": "Atelier défensif : auditer une application",
+  "lab_code": "# Lancer MobSF dans le labo\n$ docker run -it -p 8000:8000 opensecurity/mobsf\n \n# Lister les appareils de test connectés\n$ adb devices\n \n# Lister les permissions d'une application\n$ adb shell dumpsys package com.exemple.app | grep permission\n \n# Vérifier le chiffrement de l'appareil\n$ adb shell getprop ro.crypto.state\n \n# Vérifier le niveau de correctifs\n$ adb shell getprop ro.build.version.security_patch\n \n# Rechercher des secrets dans le code\n$ grep -rniE 'api_key|password' ./app/src",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Analysez uniquement des applications de test ou dont vous êtes l'auteur."
+  ],
+  "prevent": [
+   "MDM avec politique de code et chiffrement",
+   "Applications uniquement depuis les magasins officiels",
+   "Mises à jour du système imposées",
+   "Développement conforme à l'OWASP MASVS"
+  ],
+  "detect": [
+   "Détection des terminaux débridés",
+   "Alertes MDM sur non-conformité",
+   "Mobile Threat Defense sur terminaux sensibles",
+   "Procédure de signalement de perte ou vol"
+  ],
+  "legal_quote": "Un smartphone contient la vie privée de son propriétaire : l'accès sans consentement est une atteinte grave.",
+  "legal": [
+   [
+    "TERMINAUX PERSONNELS",
+    "En BYOD, le MDM ne gère que le profil professionnel, pas les données personnelles."
+   ],
+   [
+    "LOGICIELS ESPIONS",
+    "Installer un logiciel de surveillance sur le téléphone d'autrui est une infraction."
+   ],
+   [
+    "APPLICATIONS",
+    "Une application qui collecte des données doit respecter la loi sur les données personnelles."
+   ]
+  ],
+  "tp_title": "Auditer une application vulnérable",
+  "tp_objective": "Évaluer une application de test avec MobSF et l'OWASP MASVS.",
+  "tp_steps": [
+   "Lancer MobSF et analyser l'application InsecureBankv2.",
+   "Relever les permissions et juger leur nécessité.",
+   "Identifier les données stockées sans chiffrement.",
+   "Vérifier l'usage de TLS pour les communications.",
+   "Rédiger 5 recommandations au développeur selon le MASVS."
+  ],
+  "tp_deliverable": "Rapport d'audit : score MobSF, constats classés et recommandations MASVS.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Qu'est-ce que le bac à sable d'une application mobile ?",
+   "À quoi sert un MDM ?",
+   "Où stocker un jeton sur Android ?",
+   "Pourquoi un terminal débridé est-il risqué ?"
+  ],
+  "recap": [
+   "Le smartphone est un poste de travail à part entière, à gérer comme tel.",
+   "MDM et mises à jour forment la base de la sécurité de flotte.",
+   "Les applications se développent et s'auditent selon l'OWASP MASVS."
+  ],
+  "slug": "17-plateformes-mobiles",
+  "short": "Plateformes mobiles",
+  "lab": {
+   "title": "Auditer une application de test",
+   "tools": [
+    "MobSF",
+    "InsecureBankv2",
+    "MASVS"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Évaluer une application Android volontairement vulnérable, conçue pour la formation (InsecureBankv2), avec l'analyseur MobSF et le référentiel OWASP MASVS, puis formuler des recommandations au développeur.",
+   "defensive": true
+  },
+  "bloc": 4,
+  "code": "17"
+ },
+ {
+  "num": 18,
+  "title": "Sécurité de l'IoT et des systèmes industriels",
+  "subtitle": "Objets connectés, SCADA et OT : des risques physiques à maîtriser",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
+  "objectives": [
+   "Décrire l'architecture des systèmes IoT et OT",
+   "Expliquer pourquoi l'OT se sécurise différemment de l'IT",
+   "Appliquer le modèle de segmentation de Purdue / IEC 62443",
+   "Réaliser un inventaire passif d'un réseau d'objets"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (2 h cours + 1 h TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 03 et 12"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "IoT",
+    "Objets connectés (caméras, capteurs, domotique) souvent livrés avec mots de passe par défaut, sans mises à jour et exposés sur Internet."
+   ],
+   [
+    "OT et SCADA",
+    "Automates (PLC), supervision (SCADA), protocoles industriels (Modbus, DNP3) conçus sans authentification ni chiffrement."
+   ],
+   [
+    "IT vs OT",
+    "En OT, la disponibilité et la sûreté des personnes priment. Un simple scan peut arrêter un automate : prudence extrême."
+   ],
+   [
+    "Segmentation",
+    "Modèle de Purdue et zones/conduits IEC 62443 : séparer strictement réseau industriel et réseau bureautique."
+   ]
+  ],
+  "method": [
+   [
+    "Inventaire",
+    "Écoute passive des équipements."
+   ],
+   [
+    "Zones",
+    "Découpage selon IEC 62443."
+   ],
+   [
+    "Conduits",
+    "Flux contrôlés entre zones."
+   ],
+   [
+    "Accès distants",
+    "Bastion, MFA, sessions enregistrées."
+   ],
+   [
+    "Surveillance",
+    "IDS industriel passif."
+   ]
+  ],
+  "table_title": "Différences entre IT et OT",
+  "table": [
+   [
+    "Critère",
+    "IT (bureautique)",
+    "OT (industriel)"
+   ],
+   [
+    "Priorité",
+    "Confidentialité",
+    "Disponibilité et sûreté"
+   ],
+   [
+    "Durée de vie",
+    "3 à 5 ans",
+    "15 à 30 ans"
+   ],
+   [
+    "Correctifs",
+    "Mensuels",
+    "Rares, planifiés à l'arrêt"
+   ],
+   [
+    "Protocoles",
+    "Chiffrés et authentifiés",
+    "Souvent en clair (Modbus)"
+   ],
+   [
+    "Tests actifs",
+    "Courants",
+    "À éviter en production"
+   ]
+  ],
+  "tools": [
+   [
+    "Zeek + plugins ICS",
+    "Analyse passive des protocoles industriels."
+   ],
+   [
+    "GRASSMARLIN",
+    "Cartographie passive des réseaux industriels."
+   ],
+   [
+    "Suricata (règles ICS)",
+    "Détection d'anomalies sur Modbus, DNP3."
+   ],
+   [
+    "Shodan (défensif)",
+    "Vérifier qu'aucun équipement de l'organisation n'est exposé."
+   ],
+   [
+    "Simulateurs PLC",
+    "OpenPLC, simulateurs Modbus pour le labo."
+   ],
+   [
+    "IEC 62443 / NIST 800-82",
+    "Référentiels de sécurité des systèmes industriels."
+   ]
+  ],
+  "lab_title": "Atelier défensif : inventaire passif",
+  "lab_code": "# Capturer passivement le trafic industriel\n$ sudo tcpdump -i eth1 port 502 -w modbus.pcap\n \n# Analyser la capture avec Zeek\n$ zeek -r modbus.pcap\n \n# Lister les échanges Modbus observés\n$ cat modbus.log | zeek-cut id.orig_h id.resp_h func\n \n# Lister les hôtes communicants\n$ cat conn.log | zeek-cut id.orig_h id.resp_h | sort -u\n \n# Vérifier le filtrage entre zones\n$ sudo nft list chain inet filtre forward\n \n# Statut du simulateur OpenPLC\n$ systemctl status openplc",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Travaillez uniquement sur le simulateur OpenPLC du labo. Pas de scan actif sur de vrais équipements."
+  ],
+  "prevent": [
+   "Segmentation stricte IT/OT et DMZ industrielle",
+   "Changement des mots de passe par défaut des objets",
+   "Accès distants via bastion avec MFA",
+   "Inventaire et suivi des firmwares"
+  ],
+  "detect": [
+   "IDS industriel passif",
+   "Alertes sur nouvelles communications ou commandes d'écriture",
+   "Vérification de l'exposition Internet des équipements",
+   "Plans de continuité tenant compte de la sûreté"
+  ],
+  "legal_quote": "Une erreur sur un système industriel peut avoir des conséquences physiques. Les tests OT demandent des autorisations et précautions renforcées.",
+  "legal": [
+   [
+    "OPÉRATEURS VITAUX",
+    "Eau, énergie, télécoms : des obligations de sécurité renforcées s'appliquent."
+   ],
+   [
+    "SÛRETÉ",
+    "Tout test est validé par l'exploitant et l'ingénieur sûreté, avec plan de retour arrière."
+   ],
+   [
+    "EXPOSITION",
+    "Un équipement découvert exposé sur Internet se signale à son propriétaire ou au CERT."
+   ]
+  ],
+  "tp_title": "Segmenter une usine fictive",
+  "tp_objective": "Proposer l'architecture sécurisée d'un site industriel simulé.",
+  "tp_steps": [
+   "Capturer passivement le trafic du simulateur Modbus.",
+   "Établir l'inventaire des équipements et de leurs échanges.",
+   "Découper le site en zones et conduits IEC 62443.",
+   "Écrire les règles de filtrage entre zones.",
+   "Définir la procédure d'accès distant d'un prestataire."
+  ],
+  "tp_deliverable": "Schéma zones/conduits, matrice des flux autorisés, règles de filtrage et procédure d'accès distant.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "Quelle est la priorité de sécurité en OT ?",
+   "Pourquoi éviter les scans actifs en OT ?",
+   "Quelle faiblesse partagent Modbus et DNP3 (versions classiques) ?",
+   "Que préconise l'IEC 62443 pour l'architecture ?"
+  ],
+  "recap": [
+   "IoT et OT combinent faiblesses techniques et conséquences physiques.",
+   "Segmentation et accès distants maîtrisés sont les mesures prioritaires.",
+   "En OT, on observe passivement avant toute action."
+  ],
+  "slug": "18-iot-systemes-industriels",
+  "short": "IoT et systèmes industriels",
+  "lab": {
+   "title": "Segmenter une usine fictive",
+   "tools": [
+    "Automate Modbus simulé",
+    "Zeek",
+    "IEC 62443"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Proposer l'architecture sécurisée d'un site industriel simulé (une station de pompage fictive) : inventaire passif, découpage en zones et conduits IEC 62443, règles de filtrage, procédure d'accès distant.",
+   "defensive": true
+  },
+  "bloc": 4,
+  "code": "18"
+ },
+ {
+  "num": 19,
+  "title": "Sécurité du cloud",
+  "subtitle": "Responsabilité partagée, identités, configuration et conteneurs",
+  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "objectives": [
+   "Expliquer le modèle de responsabilité partagée (IaaS, PaaS, SaaS)",
+   "Identifier les erreurs de configuration cloud les plus fréquentes",
+   "Appliquer le moindre privilège aux identités cloud (IAM)",
+   "Sécuriser conteneurs et infrastructure as code"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "3 h (1 h 30 cours + 1 h 30 TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Modules 06 et 13"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Responsabilité partagée",
+    "Le fournisseur sécurise l'infrastructure ; le client sécurise ses données, identités et configurations. La frontière dépend du modèle."
+   ],
+   [
+    "Erreurs de configuration",
+    "Stockage public par erreur, ports d'administration ouverts, clés d'accès dans le code : première cause d'incidents cloud."
+   ],
+   [
+    "Identités (IAM)",
+    "Dans le cloud, l'identité est le nouveau périmètre : rôles minimaux, MFA, pas de clé permanente, revue des accès."
+   ],
+   [
+    "Conteneurs",
+    "Images minimales et analysées, exécution sans root, secrets externalisés, orchestrateur (Kubernetes) durci."
+   ]
+  ],
+  "method": [
+   [
+    "Identités",
+    "MFA, rôles, pas de compte racine."
+   ],
+   [
+    "Réseau",
+    "Groupes de sécurité restrictifs."
+   ],
+   [
+    "Données",
+    "Chiffrement, accès privés."
+   ],
+   [
+    "Configuration",
+    "IaC analysée, CSPM."
+   ],
+   [
+    "Journaux",
+    "Traçabilité des actions et alertes."
+   ]
+  ],
+  "table_title": "Responsabilité partagée",
+  "table": [
+   [
+    "Élément",
+    "IaaS",
+    "SaaS"
+   ],
+   [
+    "Données et comptes",
+    "Client",
+    "Client"
+   ],
+   [
+    "Application",
+    "Client",
+    "Fournisseur"
+   ],
+   [
+    "Système d'exploitation",
+    "Client",
+    "Fournisseur"
+   ],
+   [
+    "Réseau virtuel",
+    "Client (configuration)",
+    "Fournisseur"
+   ],
+   [
+    "Infrastructure physique",
+    "Fournisseur",
+    "Fournisseur"
+   ]
+  ],
+  "tools": [
+   [
+    "ScoutSuite / Prowler",
+    "Audit de la configuration de comptes cloud (AWS, Azure, GCP)."
+   ],
+   [
+    "Trivy",
+    "Analyse des vulnérabilités d'images de conteneurs et d'IaC."
+   ],
+   [
+    "Checkov",
+    "Analyse statique de Terraform, CloudFormation, Kubernetes."
+   ],
+   [
+    "kube-bench",
+    "Vérification de Kubernetes selon le benchmark CIS."
+   ],
+   [
+    "Gitleaks",
+    "Détection de secrets et clés dans les dépôts Git."
+   ],
+   [
+    "Journaux du fournisseur",
+    "CloudTrail, Azure Activity Log, Cloud Audit Logs."
+   ]
+  ],
+  "lab_title": "Atelier défensif : auditer conteneurs et IaC",
+  "lab_code": "# Vulnérabilités d'une image de conteneur\n$ trivy image nginx:latest\n \n# Analyse d'un dossier Terraform\n$ checkov -d ./infra\n \n# Secrets oubliés dans un dépôt Git\n$ gitleaks detect --source .\n \n# Vérifier qu'un conteneur ne tourne pas en root\n$ docker inspect --format '{{.Config.User}}' app\n \n# Audit CIS d'un cluster de test\n$ kube-bench run --targets node\n \n# Audit d'un compte AWS de test\n$ prowler aws --severity critical high",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Analysez vos propres images, dépôts et comptes cloud de test."
+  ],
+  "prevent": [
+   "MFA partout, compte racine verrouillé",
+   "Rôles à privilèges minimaux, sans clés permanentes",
+   "Stockage privé par défaut et chiffrement",
+   "Analyse de l'IaC et des images dans le pipeline"
+  ],
+  "detect": [
+   "Journaux d'audit activés et centralisés",
+   "Outil CSPM pour les dérives de configuration",
+   "Alertes sur création d'accès publics",
+   "Revue trimestrielle des droits"
+  ],
+  "legal_quote": "Le cloud ne transfère pas la responsabilité : le client reste responsable de ses données et doit encadrer leur localisation.",
+  "legal": [
+   [
+    "TESTS",
+    "Les fournisseurs publient des règles de tests d'intrusion à respecter."
+   ],
+   [
+    "LOCALISATION",
+    "Le transfert de données personnelles hors du Sénégal est encadré par la CDP."
+   ],
+   [
+    "CONTRATS",
+    "Vérifier clauses de sécurité, réversibilité et notification d'incident."
+   ]
+  ],
+  "tp_title": "Sécuriser un pipeline cloud",
+  "tp_objective": "Auditer et corriger une infrastructure as code et ses images.",
+  "tp_steps": [
+   "Analyser le Terraform fourni avec Checkov.",
+   "Corriger les erreurs critiques (stockage public, ports ouverts).",
+   "Analyser l'image applicative avec Trivy et la reconstruire sur une base minimale.",
+   "Rechercher des secrets avec Gitleaks et les déplacer dans un coffre.",
+   "Rédiger la matrice de responsabilité partagée du projet."
+  ],
+  "tp_deliverable": "Rapports avant/après (Checkov, Trivy, Gitleaks), code corrigé et matrice de responsabilité.",
+  "tp_duration": "DURÉE 1 H 30  ·  EN BINÔME",
+  "quiz": [
+   "En SaaS, qui est responsable des comptes utilisateurs ?",
+   "Quelle est la cause principale d'incidents cloud ?",
+   "Pourquoi éviter les clés d'accès permanentes ?",
+   "À quoi sert un outil CSPM ?"
+  ],
+  "recap": [
+   "Responsabilité partagée : le client sécurise toujours données et identités.",
+   "L'identité est le nouveau périmètre : MFA et moindre privilège.",
+   "Automatiser les contrôles dans le pipeline (IaC, images, secrets)."
+  ],
+  "slug": "19-securite-cloud",
+  "short": "Sécurité du cloud",
+  "lab": {
+   "title": "Sécuriser un pipeline cloud",
+   "tools": [
+    "Terraform",
+    "Checkov",
+    "Trivy",
+    "Gitleaks"
+   ],
+   "duration": "1 h 30",
+   "team": "binôme",
+   "objective": "Auditer et corriger l'infrastructure as code (Terraform), l'image de conteneur et les secrets d'un projet fictif « inscriptions en ligne », puis rédiger la matrice de responsabilité partagée.",
+   "defensive": true
+  },
+  "bloc": 4,
+  "code": "19"
+ },
+ {
+  "num": 20,
+  "title": "Cryptographie appliquée",
+  "subtitle": "Chiffrement, hachage, signatures et PKI au service de la sécurité",
+  "level": "LICENCE 3 / MASTER 1  ·  4 H (2 H COURS + 2 H TP)",
+  "objectives": [
+   "Distinguer chiffrement symétrique, asymétrique et hachage",
+   "Expliquer signature numérique, certificat et PKI",
+   "Choisir des algorithmes et tailles de clés actuels",
+   "Mettre en œuvre chiffrement et signature avec OpenSSL et GPG"
+  ],
+  "meta": [
+   [
+    "DURÉE INDICATIVE",
+    "4 h (2 h cours + 2 h TP)"
+   ],
+   [
+    "NIVEAU",
+    "Licence 3 / Master 1"
+   ],
+   [
+    "PRÉREQUIS",
+    "Bases mathématiques, modules 08 et 13"
+   ],
+   [
+    "ENVIRONNEMENT",
+    "Labo isolé, cibles autorisées"
+   ]
+  ],
+  "notions": [
+   [
+    "Chiffrement symétrique",
+    "Une seule clé pour chiffrer et déchiffrer. Rapide, pour les volumes de données. Référence : AES-256 en mode GCM, ChaCha20-Poly1305."
+   ],
+   [
+    "Chiffrement asymétrique",
+    "Paire clé publique / clé privée. Sert à l'échange de clés et à la signature. RSA 3072+, courbes elliptiques (X25519, Ed25519)."
+   ],
+   [
+    "Hachage",
+    "Empreinte de taille fixe, irréversible. SHA-256 ou SHA-3 pour l'intégrité ; Argon2 ou bcrypt pour les mots de passe. MD5 et SHA-1 sont obsolètes."
+   ],
+   [
+    "PKI et certificats",
+    "Une autorité de certification lie une clé publique à une identité. Base de TLS, de la signature électronique et des VPN."
+   ]
+  ],
+  "method": [
+   [
+    "Client Hello",
+    "Suites proposées et part de clé."
+   ],
+   [
+    "Server Hello",
+    "Choix de suite, part de clé du serveur."
+   ],
+   [
+    "Certificat",
+    "Identité du serveur signée par une AC."
+   ],
+   [
+    "Vérification",
+    "Chaîne de confiance et signature."
+   ],
+   [
+    "Échange chiffré",
+    "Clés de session symétriques."
+   ]
+  ],
+  "table_title": "Algorithmes recommandés et obsolètes",
+  "table": [
+   [
+    "Usage",
+    "Recommandé",
+    "À proscrire"
+   ],
+   [
+    "Chiffrement symétrique",
+    "AES-256-GCM, ChaCha20",
+    "DES, 3DES, RC4"
+   ],
+   [
+    "Asymétrique",
+    "RSA 3072+, ECDSA, Ed25519",
+    "RSA 1024"
+   ],
+   [
+    "Hachage d'intégrité",
+    "SHA-256, SHA-3",
+    "MD5, SHA-1"
+   ],
+   [
+    "Mots de passe",
+    "Argon2id, bcrypt, scrypt",
+    "Hachage simple non salé"
+   ],
+   [
+    "Transport",
+    "TLS 1.3 et 1.2",
+    "SSL, TLS 1.0 et 1.1"
+   ]
+  ],
+  "tools": [
+   [
+    "OpenSSL",
+    "Boîte à outils de chiffrement, certificats et tests TLS."
+   ],
+   [
+    "GnuPG",
+    "Chiffrement et signature de fichiers et e-mails (OpenPGP)."
+   ],
+   [
+    "VeraCrypt / LUKS",
+    "Chiffrement de disques et volumes."
+   ],
+   [
+    "age",
+    "Outil moderne et simple de chiffrement de fichiers."
+   ],
+   [
+    "HashiCorp Vault",
+    "Gestion centralisée des secrets et des clés."
+   ],
+   [
+    "CyberChef",
+    "Atelier pédagogique d'encodage, hachage et chiffrement."
+   ]
+  ],
+  "lab_title": "Atelier : chiffrer, signer, vérifier",
+  "lab_code": "# Empreinte SHA-256 d'un fichier\n$ sha256sum rapport.pdf\n \n# Chiffrer un fichier en AES-256\n$ openssl enc -aes-256-cbc -pbkdf2 -in a.txt -out a.enc\n \n# Générer une paire de clés Ed25519\n$ openssl genpkey -algorithm ed25519 -out cle.pem\n \n# Créer une paire de clés GPG\n$ gpg --full-generate-key\n \n# Signer un document\n$ gpg --detach-sign rapport.pdf\n \n# Inspecter le certificat d'un serveur\n$ openssl s_client -connect 10.10.10.30:443",
+  "lab_rule": [
+   "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
+   "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
+   "Utilisez uniquement des fichiers et clés de test créés pour le TP."
+  ],
+  "prevent": [
+   "Algorithmes et tailles de clés à jour",
+   "Clés privées protégées (HSM, coffre, phrase de passe)",
+   "Rotation des clés et certificats",
+   "Chiffrement des données au repos et en transit"
+  ],
+  "detect": [
+   "Inventaire des certificats et alertes d'expiration",
+   "Détection des protocoles et suites obsolètes",
+   "Journalisation des usages de clés sensibles",
+   "Préparation à la cryptographie post-quantique"
+  ],
+  "legal_quote": "La cryptographie est un outil de confiance encadré : signature électronique et moyens de chiffrement relèvent de règles nationales.",
+  "legal": [
+   [
+    "SIGNATURE",
+    "Au Sénégal, la loi sur les transactions électroniques (2008) reconnaît la signature électronique."
+   ],
+   [
+    "MOYENS",
+    "L'importation et la fourniture de moyens de cryptologie peuvent être soumises à déclaration."
+   ],
+   [
+    "CLÉS",
+    "La perte d'une clé privée peut rendre des données définitivement inaccessibles : séquestre et sauvegarde."
+   ]
+  ],
+  "tp_title": "Mettre en place une mini-PKI",
+  "tp_objective": "Créer une autorité de certification de labo et sécuriser un service avec.",
+  "tp_steps": [
+   "Créer une autorité de certification racine de labo avec OpenSSL.",
+   "Générer une demande de certificat (CSR) pour le serveur web du labo.",
+   "Signer le certificat et l'installer sur le serveur.",
+   "Faire confiance à l'AC sur le client et vérifier la connexion TLS.",
+   "Échanger un document signé et chiffré avec GPG en binôme."
+  ],
+  "tp_deliverable": "Chaîne de certificats, capture de connexion TLS valide et document signé/chiffré vérifié.",
+  "tp_duration": "DURÉE 2 H  ·  EN BINÔME",
+  "quiz": [
+   "Pourquoi combiner symétrique et asymétrique dans TLS ?",
+   "Pourquoi MD5 est-il obsolète ?",
+   "Que prouve une signature numérique ?",
+   "Quel est le rôle d'une autorité de certification ?"
+  ],
+  "recap": [
+   "Symétrique pour les données, asymétrique pour les clés et la signature.",
+   "Les algorithmes vieillissent : suivre les recommandations et migrer.",
+   "La sécurité d'un système cryptographique repose sur la protection des clés."
+  ],
+  "slug": "20-cryptographie-appliquee",
+  "short": "Cryptographie appliquée",
+  "lab": {
+   "title": "Mettre en place une mini-PKI",
+   "tools": [
+    "OpenSSL",
+    "GPG"
+   ],
+   "duration": "2 h",
+   "team": "binôme (l'un joue Alice, l'autre Bob)",
+   "objective": "Créer une autorité de certification (AC) de labo, sécuriser le serveur web avec un certificat qu'elle a signé, faire confiance à cette AC côté client, puis échanger un document signé et chiffré avec GPG.",
+   "defensive": false
+  },
+  "bloc": 4,
+  "code": "20"
+ }
+]

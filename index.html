@@ -1,0 +1,62 @@
+---
+layout: default
+title: Accueil
+permalink: /
+body_class: home
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+   <div>
+    <p class="eyebrow">Cybersécurité · {{ site.niveau }}</p>
+    <h1>Hacking éthique,<br><em>audit et défense</em></h1>
+    <p class="lead">20 modules de cours, un lab Docker par module et des quiz pour vous évaluer. Conçu pour se lire aussi bien sur téléphone qu'en salle de TP.</p>
+    <div class="hero-cta">
+      <a class="btn gold" href="{{ '/modules/' | append: site.data.modules[0].slug | append: '/' | relative_url }}" id="cta-start">
+        <span data-cta-label>Commencer le module 01</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a>
+      <a class="btn ghost" href="{{ '/labs/' | relative_url }}">Voir les labs</a>
+    </div>
+    <div class="progress-card" aria-live="polite">
+      <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="ring-val" cx="22" cy="22" r="18" pathLength="100"/></svg>
+      <div><strong><span data-done-count>0</span> / 20 modules terminés</strong><span>Votre progression est enregistrée sur cet appareil.</span></div>
+    </div>
+   </div>
+    <div class="hero-aside" aria-hidden="true">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>kali@boite-a-outils:/mission</span></div>
+        <pre><code><span class="p">$ </span>./lab.sh demarrer 3
+<span class="ok">✔</span> Réseau isolé 10.10.10.0/24
+<span class="ok">✔</span> Boîte à outils   10.10.10.10
+<span class="ok">✔</span> Cibles du module prêtes
+<span class="p">$ </span>nmap -sn 10.10.10.0/24
+<span class="c"># Hôtes actifs : à vous de les trouver</span>
+<span class="p">$ </span><span class="au">▌</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="stats" aria-label="Le cours en chiffres">
+    <div><strong>20</strong><span>modules</span></div>
+    <div><strong>20</strong><span>labs Docker</span></div>
+    <div><strong>80</strong><span>questions de quiz</span></div>
+    <div><strong>63 h</strong><span>cours et TP</span></div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><small>Programme</small>Quatre blocs, vingt modules</h2>
+    {% include module-grid.html %}
+  </section>
+
+  <section class="how">
+    <h2 class="sec-title"><small>Mode d'emploi</small>Comment suivre un module</h2>
+    <ol class="how-steps">
+      <li><strong>Cours</strong><span>Objectifs, notions clés, méthode et outils, sous forme de cartes à faire défiler.</span></li>
+      <li><strong>Pratique</strong><span>Atelier en labo, TP à cocher au fil de l'eau, contre-mesures et cadre légal.</span></li>
+      <li><strong>Évaluation</strong><span>Quiz d'auto-évaluation et points à retenir, puis « Marquer comme terminé ».</span></li>
+    </ol>
+    <p class="muted">Astuce : sur téléphone, balayez vers la gauche ou la droite pour passer d'une partie à l'autre, et ajoutez le site à votre écran d'accueil pour l'ouvrir comme une application.</p>
+  </section>
+</div>

@@ -1,7 +1,6 @@
 ---
-title: Exercices
-parent: "Cours 01 — Introduction"
-nav_order: 2
+title: "Cours 01 · Exercices"
+module: 0
 ---
 
 # Exercices — Cours 01

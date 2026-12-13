@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /search.json
+---
+[{% for m in site.data.modules %}{% capture body %}{{ m.subtitle }} {{ m.objectives | join: ' ' }} {% for n in m.notions %}{{ n[0] }} {{ n[1] }} {% endfor %}{% for s in m.method %}{{ s[0] }} {% endfor %}{% for t in m.tools %}{{ t[0] }} {{ t[1] }} {% endfor %}{{ m.lab_code }} {{ m.prevent | join: ' ' }} {{ m.detect | join: ' ' }} {{ m.tp_title }} {{ m.lab.title }} {{ m.lab.tools | join: ' ' }} {% for r in m.table %}{{ r | join: ' ' }} {% endfor %}{% endcapture %}
+{"t":{{ m.code | append: ' · ' | append: m.title | jsonify }},"u":{{ '/modules/' | append: m.slug | append: '/' | relative_url | jsonify }},"k":"Module","b":{{ body | strip_newlines | jsonify }}},{% endfor %}
+{% assign pages = site.pages | where: "module", 0 %}{% for p in pages %}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":"Notes","b":{{ p.content | markdownify | replace: '<', ' <' | strip_html | strip_newlines | jsonify }}},{% endfor %}
+{"t":"Labs du cours","u":{{ '/labs/' | relative_url | jsonify }},"k":"Page","b":"lab docker lab.sh demarrer shell arreter rendu plan d'adressage 10.10.10.10 github classroom"}]

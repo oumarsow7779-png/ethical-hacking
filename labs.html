@@ -1,0 +1,66 @@
+---
+layout: default
+title: Labs
+permalink: /labs/
+description: Un lab Docker par module, sur un réseau isolé
+---
+<div class="wrap">
+  <header class="page-head">
+    <p class="eyebrow">Travaux pratiques</p>
+    <h1>Les labs du cours</h1>
+    <p class="lead">Chaque module a un lab prêt à lancer en une commande avec Docker, sur macOS, Windows et Linux. Les cibles sont volontairement vulnérables et tournent sur un réseau isolé, sans accès à Internet.</p>
+  </header>
+
+  <section class="lab-start">
+    <h2 class="sec-title"><small>Démarrage rapide</small>Quatre commandes</h2>
+    <ol class="how-steps">
+      <li><strong>Installer Docker</strong><span>Docker Desktop sur macOS et Windows, Docker Engine sur Linux.</span></li>
+      <li><strong>Récupérer votre dépôt</strong><span>Le lien GitHub Classroom vous est donné en cours. Votre dépôt est privé.</span></li>
+      <li><strong>Lancer le lab</strong><span>Un seul lab à la fois : le script arrête automatiquement les autres.</span></li>
+      <li><strong>Rendre le travail</strong><span>Complétez <code>rendu/RENDU.md</code>, puis <code>git add</code>, <code>git commit</code>, <code>git push</code>.</span></li>
+    </ol>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>terminal</span><button type="button" class="copy" data-copy>Copier</button></div>
+      <pre><code>./lab.sh demarrer 3     # construit et lance le lab du module 03
+./lab.sh shell 3        # ouvre la boîte à outils (Kali)
+./lab.sh arreter 3      # arrête le lab</code></pre>
+    </div>
+    <p class="muted">Premier lancement : comptez 10 à 20 minutes et environ 6 Go, le temps de construire la boîte à outils et les cibles. Les modules suivants réutilisent ces images.</p>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><small>Plan d'adressage</small>Le réseau du labo</h2>
+    <ul class="addr">
+      <li><code>10.10.10.10</code><span>Boîte à outils (Kali)</span></li>
+      <li><code>10.10.10.5</code><span>Serveur DNS</span></li>
+      <li><code>10.10.10.20</code><span>Serveur Linux multi-services</span></li>
+      <li><code>10.10.10.30</code><span>Serveur ou application web</span></li>
+      <li><code>10.10.10.254</code><span>Portail vers votre navigateur (localhost:8080)</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><small>Catalogue</small>Un lab par module</h2>
+    <input class="filter-input" type="search" id="lab-filter" placeholder="Filtrer par outil : nmap, Suricata, OpenSSL…" aria-label="Filtrer les labs">
+    <ul class="lab-list" id="lab-list">
+      {% for m in site.data.modules %}
+      <li data-text="{{ m.title | downcase | escape }} {{ m.lab.title | downcase | escape }} {{ m.lab.tools | join: ' ' | downcase | escape }}">
+        <a href="{{ '/modules/' | append: m.slug | append: '/' | relative_url }}#pratique">
+          <span class="ll-num">{{ m.code }}</span>
+          <span class="ll-body">
+            <small>{{ m.short }}{% if m.lab.duration != "" %} · {{ m.lab.duration }}{% endif %}{% if m.lab.team != "" %} · {{ m.lab.team }}{% endif %}</small>
+            <strong>{{ m.lab.title }}</strong>
+            <span class="tag-list sm">{% for t in m.lab.tools %}<span>{{ t }}</span>{% endfor %}</span>
+          </span>
+          <svg class="ll-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <aside class="rule">
+    <strong>Charte du labo</strong>
+    <p>Les techniques de ce cours ne s'emploient que sur les machines du labo ou avec une autorisation écrite. Hors de ce cadre, elles constituent des infractions pénales (loi n° 2008-11 sur la cybercriminalité).</p>
+  </aside>
+</div>
