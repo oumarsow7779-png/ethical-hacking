@@ -5,57 +5,85 @@ module: 0
 
 # Mise en place du laboratoire
 
-Objectif : un environnement **isolé** où l'on peut attaquer des machines volontairement vulnérables, sans toucher à Internet ni au réseau local.
+Objectif : un environnement **isolé** où l'on peut auditer des machines volontairement vulnérables, sans toucher à Internet ni au réseau local.
+
+> **Aucune machine virtuelle à installer.** Plus besoin de VirtualBox, de Kali en VM ni de Metasploitable : tout le labo tourne dans des conteneurs **Docker**, sur macOS (Intel et Apple Silicon), Windows et Linux.
 
 ## Matériel recommandé
-- 8 Go de RAM minimum (16 Go conseillé)
-- 60 Go d'espace disque libre
-- Virtualisation activée dans le BIOS (Intel VT-x / AMD-V)
+- 8 Go de mémoire vive minimum (16 Go conseillé)
+- 20 Go d'espace disque libre
+- Une bonne connexion **avant** la première séance (environ 6 Go d'images à télécharger une seule fois)
 
-## Logiciels
-| Rôle | Logiciel | Lien |
-|------|----------|------|
-| Hyperviseur | VirtualBox (gratuit) ou VMware Workstation Pro | https://www.virtualbox.org |
-| Machine attaquante | Kali Linux (image VirtualBox prête) | https://www.kali.org/get-kali/ |
-| Machine cible | Metasploitable 2 | https://sourceforge.net/projects/metasploitable/ |
-| Cible web (optionnel) | DVWA ou OWASP Juice Shop | https://github.com/digininja/DVWA |
+## Ce qu'il faut installer
+
+| Rôle | Logiciel |
+|------|----------|
+| Conteneurs | **Docker Desktop** (ou OrbStack sur Mac) |
+| Récupérer et rendre les TP | **Git** (sur Mac : `xcode-select --install`) |
+| Éditer les rendus | Un éditeur de texte, VS Code conseillé |
+
+Dans Docker Desktop, *Settings > Resources* : au moins **4 processeurs et 6 Go de mémoire**. Sous Windows, activez d'abord WSL 2 (`wsl --install`) et utilisez Git Bash pour `./lab.sh`.
+
+## Le labo du module 01
+
+| Conteneur | Adresse | Rôle |
+|-----------|---------|------|
+| `boite-a-outils` (Kali) | 10.10.10.10 | Votre poste d'audit |
+| `srv-linux` | 10.10.10.20 | Serveur Linux volontairement mal configuré (équivalent de Metasploitable) |
+| `web` | 10.10.10.30 | Serveur web simple |
+
+Le réseau `10.10.10.0/24` est **interne** : les conteneurs se voient entre eux mais ne peuvent joindre ni Internet ni votre réseau domestique.
 
 ## Étapes
 
-### 1. Installer VirtualBox
-Télécharger, installer, puis redémarrer si nécessaire.
-
-### 2. Importer Kali Linux
-- Télécharger l'image **VirtualBox** de Kali.
-- Décompresser, puis double-cliquer sur le fichier `.vbox`.
-- Identifiants par défaut : `kali` / `kali` (à changer avec `passwd`).
-
-### 3. Importer Metasploitable 2
-- Décompresser l'archive.
-- VirtualBox → *Nouvelle machine* → Linux / Ubuntu (64-bit) → *Utiliser un disque existant* → choisir le `.vmdk`.
-- Identifiants : `msfadmin` / `msfadmin`.
-- ⚠️ **Ne jamais exposer Metasploitable sur Internet ou sur votre réseau** : elle est volontairement truffée de failles.
-
-### 4. Créer un réseau isolé
-- VirtualBox → *Fichier* → *Outils* → *Gestionnaire de réseau* → onglet **Réseaux NAT** → *Créer* (ex. `LabNet`, `10.0.2.0/24`).
-- Pour **chaque VM** : *Configuration* → *Réseau* → *Carte 1* → **Réseau NAT** → `LabNet`.
-- Alternative encore plus isolée : **Réseau interne** (pas d'accès Internet du tout).
-
-### 5. Vérifier la connectivité
-Sur Kali :
+### 1. Vérifier Docker
 ```bash
-ip a                     # repérer votre IP
-sudo nmap -sn 10.0.2.0/24   # découvrir les machines du lab
-ping -c 3 <IP_metasploitable>
+docker --version
+docker compose version
+docker run --rm hello-world
 ```
 
-### 6. Prendre un instantané (snapshot)
-Sur chaque VM : *Machine* → *Prendre un instantané* → « Etat propre ». Vous pourrez revenir en arrière à tout moment.
+### 2. Récupérer votre dépôt de labs
+Le lien GitHub Classroom est donné en cours. Votre dépôt est privé.
+```bash
+git clone https://github.com/<organisation>/<votre-depot>.git
+cd <votre-depot>
+```
+
+### 3. Démarrer le lab
+```bash
+./lab.sh demarrer 1
+```
+Le premier lancement construit les images : comptez 5 à 15 minutes. Les modules suivants les réutilisent.
+
+### 4. Ouvrir un terminal dans la boîte à outils
+```bash
+docker exec -it ceh-m01-boite-a-outils-1 zsh
+```
+Le raccourci `./lab.sh shell 1` fait la même chose. Tapez `exit` pour revenir à votre Mac.
+
+### 5. Vérifier la connectivité et l'isolement
+Dans la boîte à outils :
+```bash
+ip a                           # votre adresse : 10.10.10.10
+ping -c 3 10.10.10.20          # la cible répond
+curl -s http://10.10.10.30 | head
+ping -c 2 8.8.8.8              # doit ÉCHOUER : le labo est isolé
+```
+
+### 6. Repartir à zéro
+Avec Docker, plus besoin d'instantané : il suffit d'arrêter puis de relancer le lab pour retrouver un état propre.
+```bash
+./lab.sh arreter 1
+./lab.sh demarrer 1
+```
+`./lab.sh reinit 1` fait les deux d'un coup et efface aussi les volumes du lab. Vos fichiers de travail, dans le dossier `travail/` du module (`/mission` dans la boîte à outils), sont conservés.
 
 ## Checklist
-- [ ] VirtualBox installé
-- [ ] Kali Linux démarre, mot de passe changé
-- [ ] Metasploitable démarre
-- [ ] Les deux VM sont sur le même réseau isolé
-- [ ] Kali voit Metasploitable avec `nmap -sn`
-- [ ] Snapshots pris
+- [ ] Docker Desktop installé et démarré
+- [ ] Dépôt de labs cloné
+- [ ] `./lab.sh demarrer 1` sans erreur
+- [ ] Terminal ouvert dans la boîte à outils
+- [ ] La boîte à outils voit `10.10.10.20` et `10.10.10.30`
+- [ ] `ping 8.8.8.8` échoue (isolement vérifié)
+- [ ] Lab arrêté puis relancé à l'état propre

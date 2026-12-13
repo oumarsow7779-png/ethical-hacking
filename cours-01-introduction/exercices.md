@@ -33,25 +33,27 @@ module: 0
 
 ## Partie B — Pratique (dans votre lab uniquement)
 
-### Exercice 1 — Prise en main de Kali
+Démarrez d'abord le lab : `./lab.sh demarrer 1`, puis `docker exec -it ceh-m01-boite-a-outils-1 zsh`.
+
+### Exercice 1 — Prise en main de la boîte à outils (Kali)
 ```bash
 whoami
 uname -a
 ip a
 cat /etc/os-release
 ```
-Notez l'IP de votre Kali : `__________`
+Notez l'IP de votre boîte à outils : `__________`
 
 ### Exercice 2 — Découverte du réseau
 ```bash
-sudo nmap -sn <votre_réseau>/24
+nmap -sn 10.10.10.0/24
 ```
-Notez l'IP de Metasploitable : `__________`
+Notez les adresses des machines trouvées et leur rôle supposé : `__________`
 
 ### Exercice 3 — Premier scan de ports
 ```bash
-nmap <IP_metasploitable>
-nmap -sV <IP_metasploitable>
+nmap 10.10.10.20
+nmap -sV 10.10.10.20
 ```
 - Combien de ports sont ouverts ? `____`
 - Listez 5 services et leur version :

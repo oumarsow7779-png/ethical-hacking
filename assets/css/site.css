@@ -520,3 +520,5 @@ body.no-scroll { overflow: hidden; }
 }
 .term .ok { color: #5FC096; } .term .au { color: var(--gold); }
 @media (max-width: 600px) { .term pre { font-size: .8rem; padding: 14px 16px 16px; } }
+.sub-h { font-size: 1.25rem; margin: 28px 0 8px; }
+.callout p { margin-bottom: 14px; }

@@ -103,36 +103,36 @@
   ],
   "tools": [
    [
-    "Kali Linux",
-    "Distribution de référence regroupant plusieurs centaines d'outils d'audit."
+    "Docker Desktop",
+    "Fait tourner tout le labo sur votre Mac ou votre PC : poste d'audit et cibles dans des conteneurs."
    ],
    [
-    "Parrot OS",
-    "Alternative à Kali, plus légère, orientée sécurité et vie privée."
+    "Boîte à outils (Kali)",
+    "Conteneur d'audit du cours, déjà équipé des outils (nmap, tshark, curl…), adresse 10.10.10.10."
    ],
    [
-    "VirtualBox / VMware",
-    "Virtualisation du labo : attaquant et cibles sur un réseau isolé."
+    "lab.sh",
+    "Script du dépôt de labs : démarrer, ouvrir un terminal, arrêter ou remettre à zéro un module."
    ],
    [
-    "Metasploitable 2",
-    "VM Linux volontairement vulnérable, cible pédagogique."
+    "srv-linux",
+    "Serveur Linux volontairement mal configuré, la cible du labo (équivalent de Metasploitable)."
    ],
    [
     "DVWA",
-    "Application web vulnérable pour s'exercer aux failles OWASP."
+    "Application web vulnérable pour s'exercer aux failles OWASP (modules web)."
    ],
    [
     "CherryTree / Obsidian",
     "Prise de notes structurée pendant la mission."
    ]
   ],
-  "lab_title": "Mise en place du labo",
-  "lab_code": "# Vérifier l'adresse IP de la VM Kali\n$ ip a\n \n# Mettre à jour les paquets\n$ sudo apt update && sudo apt upgrade -y\n \n# Tester la connectivité vers Metasploitable\n$ ping -c 3 10.10.10.20\n \n# Créer l'arborescence de la mission\n$ mkdir -p ~/mission/{recon,scan,exploit,rapport}\n \n# Journaliser la session terminal\n$ script -a ~/mission/journal.log\n \n# Vérifier qu'Internet n'est pas joignable\n$ ping -c 2 8.8.8.8",
+  "lab_title": "Démarrer le labo Docker",
+  "lab_code": "# Sur votre Mac, dans le dossier du dépôt de labs\n$ ./lab.sh demarrer 1\n \n# Ouvrir un terminal dans la boîte à outils (Kali)\n$ docker exec -it ceh-m01-boite-a-outils-1 zsh\n \n# Dans la boîte à outils : adresse et route\n$ ip a\n$ ip route\n \n# Tester la connectivité vers les cibles\n$ ping -c 3 10.10.10.20\n$ curl -s http://10.10.10.30 | head\n \n# Vérifier qu'Internet n'est PAS joignable (doit échouer)\n$ ping -c 2 8.8.8.8\n \n# Créer l'arborescence de la mission et journaliser\n$ mkdir -p /mission/{recon,scan,analyse,rapport}\n$ script -a /mission/journal.log",
   "lab_rule": [
    "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
    "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
-   "Le labo doit rester en réseau « host-only » : aucune machine cible ne doit être exposée à Internet."
+   "Le réseau du labo est interne : aucun conteneur cible ne peut joindre Internet ni votre réseau domestique."
   ],
   "prevent": [
    "Politique de sécurité et classification des actifs",
@@ -162,15 +162,15 @@
    ]
   ],
   "tp_title": "Monter son labo d'audit",
-  "tp_objective": "Disposer d'un environnement isolé et fonctionnel pour l'ensemble du cours.",
+  "tp_objective": "Disposer d'un labo isolé et fonctionnel pour tout le cours, avec Docker, sans aucune machine virtuelle à installer.",
   "tp_steps": [
-   "Installer VirtualBox et importer les VM Kali, Metasploitable 2 et Windows (version d'évaluation).",
-   "Créer un réseau « host-only » 10.10.10.0/24 et y rattacher les trois VM.",
-   "Vérifier la connectivité entre les VM et l'absence d'accès Internet des cibles.",
-   "Prendre un instantané (snapshot) propre de chaque VM.",
+   "Installer Docker Desktop, puis démarrer le lab : ./lab.sh demarrer 1.",
+   "Ouvrir la boîte à outils (docker exec -it ceh-m01-boite-a-outils-1 zsh) et relever son adresse IP et sa route.",
+   "Vérifier la connectivité vers srv-linux (10.10.10.20) et web (10.10.10.30), puis prouver que les cibles n'ont pas accès à Internet.",
+   "Remettre le labo à zéro : arrêter puis relancer le lab (./lab.sh arreter 1, puis ./lab.sh demarrer 1), et vérifier qu'un fichier créé avant a disparu.",
    "Rédiger une lettre de mission fictive pour le labo (périmètre, dates, règles)."
   ],
-  "tp_deliverable": "Schéma du labo (IP, rôles des VM), captures de connectivité et lettre de mission signée par le binôme.",
+  "tp_deliverable": "Schéma du labo (adresses et rôles des conteneurs), captures de connectivité et d'isolement, lettre de mission signée par le binôme.",
   "tp_duration": "DURÉE 1 H  ·  EN BINÔME",
   "quiz": [
    "Quelle est la différence entre une vulnérabilité et une menace ?",
@@ -729,7 +729,7 @@
     "Scripts smb-enum-*, snmp-*, ldap-* intégrés."
    ]
   ],
-  "lab_title": "Énumérer Metasploitable",
+  "lab_title": "Énumérer le serveur du labo",
   "lab_code": "# Énumération SMB complète\n$ enum4linux-ng -A 10.10.10.20\n \n# Lister les partages en session anonyme\n$ smbclient -L //10.10.10.20 -N\n \n# Parcourir l'arbre SNMP (communauté public)\n$ snmpwalk -v2c -c public 10.10.10.20\n \n# Lister les exports NFS\n$ showmount -e 10.10.10.20\n \n# Valider des comptes via SMTP VRFY\n$ smtp-user-enum -M VRFY -U users.txt -t 10.10.10.20\n \n# Scripts NSE d'énumération SMB\n$ nmap --script smb-enum-* -p445 10.10.10.20",
   "lab_rule": [
    "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
@@ -968,8 +968,8 @@
   "tp_title": "Rapport de vulnérabilités priorisé",
   "tp_objective": "Scanner les cibles du labo et produire une liste de corrections priorisée.",
   "tp_steps": [
-   "Lancer un scan OpenVAS complet sur Metasploitable.",
-   "Lancer un scan Nmap --script vuln et comparer les résultats.",
+   "Lancer les scripts Nmap NSE de vulnérabilités sur srv-linux (10.10.10.20).",
+   "Scanner l'application web DVWA (10.10.10.30) avec Nikto et comparer les résultats.",
    "Vérifier manuellement 3 vulnérabilités pour écarter les faux positifs.",
    "Calculer le score CVSS de l'une d'elles avec le calculateur FIRST.",
    "Classer les 10 vulnérabilités les plus graves et proposer leur correction."
@@ -1138,7 +1138,7 @@
   "lab_rule": [
    "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
    "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
-   "Travaillez sur votre propre VM du labo, après un snapshot."
+   "Travaillez dans le lab Docker du module ; ./lab.sh reinit 6 le remet à zéro à tout moment."
   ],
   "prevent": [
    "Mots de passe longs (12+ caractères) et MFA",
@@ -1339,7 +1339,7 @@
   "lab_rule": [
    "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
    "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
-   "Utilisez uniquement le fichier de test EICAR ou les échantillons fournis par l'enseignant, dans une VM isolée."
+   "Utilisez uniquement le fichier de test EICAR ou les échantillons fournis, dans le lab isolé du module."
   ],
   "prevent": [
    "Sauvegardes 3-2-1 dont une copie hors ligne",
@@ -1540,7 +1540,7 @@
   "lab_rule": [
    "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
    "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
-   "Capturez uniquement le trafic de vos propres VM du labo."
+   "Capturez uniquement le trafic des conteneurs du labo."
   ],
   "prevent": [
    "Chiffrement systématique (TLS, SSH, VPN)",
@@ -1572,8 +1572,8 @@
   "tp_title": "Auditer le chiffrement du labo",
   "tp_objective": "Identifier les flux en clair du labo et proposer leur remplacement.",
   "tp_steps": [
-   "Capturer 10 minutes de trafic entre les VM du labo.",
-   "Repérer dans Wireshark les protocoles non chiffrés.",
+   "Capturer quelques minutes de trafic depuis la sonde du labo.",
+   "Repérer dans Wireshark ou tshark les protocoles non chiffrés.",
    "Montrer qu'un identifiant de test FTP est lisible en clair.",
    "Migrer le service vers SFTP et refaire la capture.",
    "Activer arpwatch et documenter les alertes générées."
@@ -2347,7 +2347,7 @@
   "lab_rule": [
    "Ces commandes s'exécutent uniquement sur les machines du labo (réseau isolé 10.10.10.0/24).",
    "Toute utilisation hors labo sans autorisation écrite du propriétaire est une infraction pénale.",
-   "Toutes les règles se testent entre VM du labo."
+   "Toutes les règles se testent entre les conteneurs du labo."
   ],
   "prevent": [
    "Politique « refus par défaut » documentée",

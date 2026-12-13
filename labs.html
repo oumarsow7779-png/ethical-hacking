@@ -11,19 +11,41 @@ description: Un lab Docker par module, sur un réseau isolé
     <p class="lead">Chaque module a un lab prêt à lancer en une commande avec Docker, sur macOS, Windows et Linux. Les cibles sont volontairement vulnérables et tournent sur un réseau isolé, sans accès à Internet.</p>
   </header>
 
+  <aside class="callout">
+    <h3>Aucune machine virtuelle à installer</h3>
+    <p>Plus besoin de VirtualBox, de Kali en VM, de Metasploitable ni d'instantanés : le poste d'audit (Kali) et les cibles tournent dans des conteneurs Docker. Il suffit d'installer <strong>Docker Desktop</strong> et <strong>Git</strong>.</p>
+    <div class="link-cards">
+      <a href="{{ '/cours-01-introduction/lab-setup.html' | relative_url }}"><strong>Mise en place pas à pas</strong><span>Installer Docker, démarrer le lab 01, vérifier l'isolement</span></a>
+    </div>
+  </aside>
+
   <section class="lab-start">
     <h2 class="sec-title"><small>Démarrage rapide</small>Quatre commandes</h2>
     <ol class="how-steps">
-      <li><strong>Installer Docker</strong><span>Docker Desktop sur macOS et Windows, Docker Engine sur Linux.</span></li>
+      <li><strong>Installer Docker</strong><span>Docker Desktop (ou OrbStack) sur macOS, Docker Desktop avec WSL 2 sur Windows, Docker Engine sur Linux.</span></li>
       <li><strong>Récupérer votre dépôt</strong><span>Le lien GitHub Classroom vous est donné en cours. Votre dépôt est privé.</span></li>
       <li><strong>Lancer le lab</strong><span>Un seul lab à la fois : le script arrête automatiquement les autres.</span></li>
       <li><strong>Rendre le travail</strong><span>Complétez <code>rendu/RENDU.md</code>, puis <code>git add</code>, <code>git commit</code>, <code>git push</code>.</span></li>
     </ol>
     <div class="term">
       <div class="term-bar"><i></i><i></i><i></i><span>terminal</span><button type="button" class="copy" data-copy>Copier</button></div>
-      <pre><code>./lab.sh demarrer 3     # construit et lance le lab du module 03
-./lab.sh shell 3        # ouvre la boîte à outils (Kali)
-./lab.sh arreter 3      # arrête le lab</code></pre>
+      <pre><code># Démarrer le lab du module 01
+./lab.sh demarrer 1
+# Ouvrir un terminal dans la boîte à outils (Kali)
+docker exec -it ceh-m01-boite-a-outils-1 zsh
+# Arrêter le lab
+./lab.sh arreter 1</code></pre>
+    </div>
+    <p class="muted">Raccourci : <code>./lab.sh shell 1</code> ouvre aussi la boîte à outils. Pour un autre module, remplacez 1 par son numéro (le conteneur s'appelle alors <code>ceh-m03-boite-a-outils-1</code> pour le module 03, par exemple).</p>
+
+    <h3 class="sub-h">Repartir d'un labo propre</h3>
+    <p>Les conteneurs remplacent les instantanés de VM : arrêtez puis relancez le lab pour retrouver l'état de départ. Vos fichiers du dossier <code>travail/</code> sont conservés.</p>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>terminal</span><button type="button" class="copy" data-copy>Copier</button></div>
+      <pre><code>./lab.sh arreter 1
+./lab.sh demarrer 1
+# ou, en une fois, avec effacement des volumes du lab
+./lab.sh reinit 1</code></pre>
     </div>
     <p class="muted">Premier lancement : comptez 10 à 20 minutes et environ 6 Go, le temps de construire la boîte à outils et les cibles. Les modules suivants réutilisent ces images.</p>
   </section>
