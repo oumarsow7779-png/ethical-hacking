@@ -3,7 +3,7 @@
   "num": 1,
   "title": "Introduction au hacking éthique",
   "subtitle": "Concepts fondamentaux, acteurs, méthodologies et cadre juridique du test d'intrusion",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
+  "level": "MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
   "objectives": [
    "Définir la triade CIA et les notions de menace, vulnérabilité, risque",
    "Distinguer hacker éthique, hacktiviste et cybercriminel",
@@ -17,7 +17,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -204,7 +204,7 @@
   "num": 2,
   "title": "Footprinting et reconnaissance",
   "subtitle": "Collecter l'information publique sur une cible avant tout contact technique",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Distinguer reconnaissance passive et active",
    "Exploiter les sources ouvertes (OSINT) de manière méthodique",
@@ -218,7 +218,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -404,7 +404,7 @@
   "num": 3,
   "title": "Scanning des réseaux",
   "subtitle": "Découvrir hôtes actifs, ports ouverts, services et systèmes d'exploitation",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Expliquer la poignée de main TCP et les drapeaux exploités par les scans",
    "Choisir le type de scan adapté (SYN, Connect, UDP, ACK)",
@@ -418,7 +418,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -605,7 +605,7 @@
   "num": 4,
   "title": "Énumération",
   "subtitle": "Extraire comptes, partages, services et configurations des systèmes découverts",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Définir l'énumération et la distinguer du scanning",
    "Énumérer NetBIOS/SMB, SNMP, LDAP, NFS, SMTP et DNS",
@@ -619,7 +619,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -807,7 +807,7 @@
   "num": 5,
   "title": "Analyse de vulnérabilités",
   "subtitle": "Identifier, évaluer et prioriser les faiblesses d'un système d'information",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Définir le cycle de gestion des vulnérabilités",
    "Utiliser CVE, CWE et CVSS pour qualifier une faille",
@@ -821,7 +821,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -1009,7 +1009,7 @@
   "num": 6,
   "title": "Sécurité des systèmes et des comptes",
   "subtitle": "Comprendre comment les systèmes sont compromis pour durcir postes, serveurs et comptes",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Décrire les grandes catégories de compromission d'un système",
    "Mettre en place une politique de mots de passe et de comptes robuste",
@@ -1023,7 +1023,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -1210,7 +1210,7 @@
   "num": 7,
   "title": "Logiciels malveillants : analyse et défense",
   "subtitle": "Familles de malwares, analyse en environnement confiné et stratégies de protection",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Classer les familles de logiciels malveillants et leurs effets",
    "Décrire les vecteurs d'infection les plus fréquents",
@@ -1224,7 +1224,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -1411,7 +1411,7 @@
   "num": 8,
   "title": "Écoute réseau (sniffing) et protection",
   "subtitle": "Analyser le trafic, comprendre les risques d'interception et protéger les communications",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Utiliser un analyseur de protocoles pour diagnostiquer un réseau",
    "Expliquer pourquoi les protocoles en clair sont dangereux",
@@ -1425,7 +1425,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -1613,7 +1613,7 @@
   "num": 9,
   "title": "Ingénierie sociale et sensibilisation",
   "subtitle": "Comprendre la manipulation psychologique et construire un facteur humain résistant",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H ATELIER)",
+  "level": "MASTER 1  ·  3 H (2 H COURS + 1 H ATELIER)",
   "objectives": [
    "Expliquer les leviers psychologiques exploités par l'ingénierie sociale",
    "Reconnaître hameçonnage, prétexte, appâtage et usurpation",
@@ -1627,7 +1627,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -1815,7 +1815,7 @@
   "num": 10,
   "title": "Déni de service et résilience",
   "subtitle": "Comprendre les attaques par saturation et concevoir des services qui y résistent",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
+  "level": "MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
   "objectives": [
    "Distinguer DoS et DDoS et leurs principales catégories",
    "Expliquer le rôle des botnets et de l'amplification",
@@ -1829,7 +1829,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -2016,7 +2016,7 @@
   "num": 11,
   "title": "Sécurité des sessions",
   "subtitle": "Protéger l'identité d'un utilisateur après son authentification",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Expliquer le fonctionnement d'une session web et réseau",
    "Décrire les risques de vol et de fixation de session",
@@ -2030,7 +2030,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -2218,7 +2218,7 @@
   "num": 12,
   "title": "IDS, pare-feu et honeypots",
   "subtitle": "Concevoir, configurer et éprouver les défenses périmétriques et de détection",
-  "level": "LICENCE 3 / MASTER 1  ·  4 H (1 H 30 COURS + 2 H 30 TP)",
+  "level": "MASTER 1  ·  4 H (1 H 30 COURS + 2 H 30 TP)",
   "objectives": [
    "Distinguer pare-feu, IDS, IPS et honeypot",
    "Écrire une politique de filtrage cohérente",
@@ -2232,7 +2232,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -2419,7 +2419,7 @@
   "num": 13,
   "title": "Sécurité des serveurs web",
   "subtitle": "Durcir Apache, Nginx et IIS et réduire la surface d'exposition",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Identifier les erreurs de configuration courantes des serveurs web",
    "Appliquer une configuration TLS moderne",
@@ -2433,7 +2433,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -2621,7 +2621,7 @@
   "num": 14,
   "title": "Sécurité des applications web",
   "subtitle": "Le Top 10 OWASP du point de vue du développeur et de l'auditeur",
-  "level": "LICENCE 3 / MASTER 1  ·  4 H (2 H COURS + 2 H TP)",
+  "level": "MASTER 1  ·  4 H (2 H COURS + 2 H TP)",
   "objectives": [
    "Présenter le Top 10 OWASP et ses catégories de risques",
    "Expliquer le principe de chaque catégorie et sa correction",
@@ -2635,7 +2635,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -2823,7 +2823,7 @@
   "num": 15,
   "title": "Injection SQL : comprendre et prévenir",
   "subtitle": "Le mécanisme de l'injection et les pratiques de développement qui l'éliminent",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Expliquer pourquoi la concaténation de requêtes est dangereuse",
    "Décrire l'impact potentiel d'une injection SQL",
@@ -2837,7 +2837,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -3024,7 +3024,7 @@
   "num": 16,
   "title": "Sécurité des réseaux sans fil",
   "subtitle": "Normes, chiffrement et architecture d'un Wi-Fi d'entreprise sûr",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Comparer WEP, WPA2 et WPA3 et leurs faiblesses respectives",
    "Expliquer les risques des points d'accès illégitimes",
@@ -3038,7 +3038,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -3225,7 +3225,7 @@
   "num": 17,
   "title": "Sécurité des plateformes mobiles",
   "subtitle": "Risques des smartphones et des applications, gestion de flotte et développement sûr",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Décrire le modèle de sécurité d'Android et d'iOS",
    "Identifier les principaux risques du Top 10 Mobile OWASP",
@@ -3239,7 +3239,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -3426,7 +3426,7 @@
   "num": 18,
   "title": "Sécurité de l'IoT et des systèmes industriels",
   "subtitle": "Objets connectés, SCADA et OT : des risques physiques à maîtriser",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
+  "level": "MASTER 1  ·  3 H (2 H COURS + 1 H TP)",
   "objectives": [
    "Décrire l'architecture des systèmes IoT et OT",
    "Expliquer pourquoi l'OT se sécurise différemment de l'IT",
@@ -3440,7 +3440,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -3627,7 +3627,7 @@
   "num": 19,
   "title": "Sécurité du cloud",
   "subtitle": "Responsabilité partagée, identités, configuration et conteneurs",
-  "level": "LICENCE 3 / MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
+  "level": "MASTER 1  ·  3 H (1 H 30 COURS + 1 H 30 TP)",
   "objectives": [
    "Expliquer le modèle de responsabilité partagée (IaaS, PaaS, SaaS)",
    "Identifier les erreurs de configuration cloud les plus fréquentes",
@@ -3641,7 +3641,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",
@@ -3829,7 +3829,7 @@
   "num": 20,
   "title": "Cryptographie appliquée",
   "subtitle": "Chiffrement, hachage, signatures et PKI au service de la sécurité",
-  "level": "LICENCE 3 / MASTER 1  ·  4 H (2 H COURS + 2 H TP)",
+  "level": "MASTER 1  ·  4 H (2 H COURS + 2 H TP)",
   "objectives": [
    "Distinguer chiffrement symétrique, asymétrique et hachage",
    "Expliquer signature numérique, certificat et PKI",
@@ -3843,7 +3843,7 @@
    ],
    [
     "NIVEAU",
-    "Licence 3 / Master 1"
+    "Master 1"
    ],
    [
     "PRÉREQUIS",

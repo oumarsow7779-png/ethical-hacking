@@ -1,6 +1,6 @@
 # Ethical Hacking
 
-Site du cours de cybersécurité **Ethical Hacking : audit et défense** (Licence 3 / Master 1), Université Amadou Mahtar Mbow.
+Site du cours de cybersécurité **Ethical Hacking : audit et défense** (Master 1), Université Amadou Mahtar Mbow.
 
 **Site en ligne : https://oumarsow7779-png.github.io/ethical-hacking/**
 
