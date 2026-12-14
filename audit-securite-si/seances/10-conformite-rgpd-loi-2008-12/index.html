@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 10 · Conformité, RGPD et loi 2008-12 · Audit de sécurité des SI</title>
+<meta name="description" content="Auditer la conformité d&#x27;un organisme sénégalais à la loi 2008-12 sur les données personnelles et, lorsqu&#x27;il s&#x27;applique, au RGPD.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../../">Accueil</a><a href="../../seances/" aria-current="page">Séances</a><a href="../../labs/">TP et labs</a><a href="../../mini-mission/">Mini-mission</a><a href="../../ressources/">Ressources</a><a href="../../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+
+<section class="s-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg> Toutes les séances</a></nav>
+    <p class="eyebrow" style="margin-top:14px">Séance 10 · Chapitre 17</p>
+    <h1><span class="n">10</span>Conformité, RGPD et loi 2008-12</h1>
+    <p class="lead">Auditer la conformité d&#x27;un organisme sénégalais à la loi 2008-12 sur les données personnelles et, lorsqu&#x27;il s&#x27;applique, au RGPD.</p>
+    <ul class="chips"><li class="chip c">2 h cours</li><li class="chip t">1 h TP</li><li class="chip">3 h</li></ul>
+    <button type="button" class="done-btn" data-done="10"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </div>
+</section>
+<div class="seg-wrap"><div class="wrap"><div class="seg" role="tablist" aria-label="Parties de la séance">
+  <button role="tab" data-tab="cours" aria-selected="true">Cours</button>
+  <button role="tab" data-tab="pratique" aria-selected="false">TP</button>
+  <button role="tab" data-tab="evaluation" aria-selected="false">Quiz et synthèse</button>
+</div></div></div>
+<div class="wrap">
+  <section class="panel" id="cours">
+    <div class="layout">
+      <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><a href="#objectifs">Objectifs</a><a href="#deroule">Déroulé</a><a href="#ch17">Ch. 17 · Conformité, RGPD et loi 2008-12</a><a class="sub" href="#ch17-les-principes-de-la-loi-n-2008-12">Les principes de la loi n° 2008-12</a><a class="sub" href="#ch17-donnees-sensibles-et-formalites">Données sensibles et formalités</a><a class="sub" href="#ch17-droits-des-personnes">Droits des personnes</a><a class="sub" href="#ch17-quand-le-rgpd-s-applique-t-il">Quand le RGPD s&#x27;applique-t-il ?</a><a class="sub" href="#ch17-grille-d-audit-de-conformite">Grille d&#x27;audit de conformité</a><a class="sub" href="#ch17-articuler-audit-de-securite-et-conformite">Articuler audit de sécurité et conformité</a><a href="#cas">Fil rouge</a></aside>
+      <div>
+        <h2 class="sec-title" id="objectifs"><small>Objectifs</small>À la fin de la séance, vous saurez</h2>
+        <ol class="objectives"><li><span class="n">01</span><p style="margin:0">Identifier les obligations du responsable de traitement selon la loi 2008-12</p></li><li><span class="n">02</span><p style="margin:0">Situer le rôle de la CDP et les formalités préalables</p></li><li><span class="n">03</span><p style="margin:0">Déterminer quand le RGPD s'applique à un organisme sénégalais et ce qu'il ajoute</p></li><li><span class="n">04</span><p style="margin:0">Mener un audit de conformité d'un traitement et formuler des constats juridiquement fondés</p></li></ol>
+        <h2 class="sec-title" id="deroule"><small>Déroulé · 3 h</small>Plan de la séance</h2>
+        <ol class="timeline"><li><b>0 h 00</b>Loi 2008-12 : principes, droits, obligations, CDP</li><li><b>0 h 55</b>RGPD : champ d&#x27;application, apports, comparaison</li><li><b>1 h 50</b>Pause</li><li><b>2 h 00</b>TP (1 h) : autodiagnostic de conformité du DPI de la clinique</li></ol>
+        <section class="chapter" id="ch17"><h2><span class="k">Chapitre 17</span>Conformité, RGPD et loi 2008-12</h2><section class="block" id="ch17-les-principes-de-la-loi-n-2008-12"><h3>Les principes de la loi n° 2008-12</h3><ul><li><strong>Licéité et loyauté</strong> : consentement de la personne ou autre base prévue par la loi.</li><li><strong>Finalité</strong> déterminée, explicite et légitime ; pas de réutilisation incompatible.</li><li><strong>Proportionnalité</strong> : données adéquates, pertinentes, non excessives.</li><li><strong>Exactitude</strong> et <strong>durée de conservation</strong> limitée.</li><li><strong>Sécurité et confidentialité</strong> : mesures techniques et organisationnelles appropriées, y compris chez les sous-traitants.</li><li><strong>Transparence</strong> : information des personnes.</li></ul></section><section class="block" id="ch17-donnees-sensibles-et-formalites"><h3>Données sensibles et formalités</h3><p>Les données de santé, comme les données génétiques, biométriques ou relatives aux opinions, sont des <strong>données sensibles</strong> dont le traitement est en principe interdit sauf exceptions prévues par la loi (soins, consentement, intérêt public…). Les traitements font l'objet de <strong>formalités préalables</strong> auprès de la <strong>Commission de protection des données personnelles (CDP)</strong> : déclaration pour les cas courants, demande d'autorisation pour les traitements les plus sensibles. La vidéosurveillance et les transferts de données hors du Sénégal sont également encadrés.</p><div class="note"><div>Le cours donne les principes. Pour un audit réel, appuyez-vous sur le texte de la loi, son décret d'application n° 2008-721 et les délibérations de la CDP, et vérifiez qu'aucune réforme n'est entrée en vigueur.</div></div></section><section class="block" id="ch17-droits-des-personnes"><h3>Droits des personnes</h3><div class="tbl cards"><table><thead><tr><th>Droit</th><th>Ce que l'auditeur vérifie</th></tr></thead><tbody><tr><td data-l="Droit">Information</td><td data-l="Ce que l&#x27;auditeur vérifie">Mentions sur les formulaires et le portail patients</td></tr><tr><td data-l="Droit">Accès</td><td data-l="Ce que l&#x27;auditeur vérifie">Procédure de réponse, délai, registre des demandes</td></tr><tr><td data-l="Droit">Rectification et suppression</td><td data-l="Ce que l&#x27;auditeur vérifie">Capacité technique à corriger ou effacer</td></tr><tr><td data-l="Droit">Opposition</td><td data-l="Ce que l&#x27;auditeur vérifie">Prise en compte, notamment pour la prospection</td></tr></tbody></table></div></section><section class="block" id="ch17-quand-le-rgpd-s-applique-t-il"><h3>Quand le RGPD s'applique-t-il ?</h3><p>Le RGPD ajoute notamment : registre des activités de traitement (art. 30), notification des violations à l'autorité sous 72 heures (art. 33), analyse d'impact (AIPD, art. 35), délégué à la protection des données (art. 37), protection des données dès la conception (art. 25), sanctions jusqu'à 4 % du chiffre d'affaires mondial.</p><ul><li>Établissement dans l'Union européenne (filiale, bureau).</li><li>Ciblage de personnes situées dans l'Union (article 3.2) : offre de téléconsultation à la diaspora en France, suivi du comportement en ligne.</li><li>Sous-traitance pour un responsable européen (centre d'appels, développement offshore).</li></ul></section><section class="block" id="ch17-grille-d-audit-de-conformite"><h3>Grille d'audit de conformité</h3><div class="tbl cards"><table><thead><tr><th>Point</th><th>Preuve</th></tr></thead><tbody><tr><td data-l="Point">Inventaire des traitements</td><td data-l="Preuve">Registre, cartographie des données</td></tr><tr><td data-l="Point">Formalités CDP</td><td data-l="Preuve">Récépissés de déclaration, autorisations</td></tr><tr><td data-l="Point">Information des personnes</td><td data-l="Preuve">Mentions, affichage, portail</td></tr><tr><td data-l="Point">Sous-traitants</td><td data-l="Preuve">Clauses contractuelles de protection des données</td></tr><tr><td data-l="Point">Transferts hors du Sénégal</td><td data-l="Preuve">Localisation des données cloud, autorisation éventuelle</td></tr><tr><td data-l="Point">Sécurité</td><td data-l="Preuve">Résultats des séances 4 à 9</td></tr><tr><td data-l="Point">Conservation</td><td data-l="Preuve">Durées définies, purge effective</td></tr><tr><td data-l="Point">Violations</td><td data-l="Preuve">Procédure de gestion et de notification, registre</td></tr></tbody></table></div></section><section class="block" id="ch17-articuler-audit-de-securite-et-conformite"><h3>Articuler audit de sécurité et conformité</h3><p>Chaque constat technique peut avoir une portée juridique : une injection SQL sur le portail patients (séance 7) est aussi un manquement à l'obligation de sécurité du responsable de traitement ; un compte de partante actif (séance 6) aussi. Le rapport le signale sans se substituer à l'avis d'un juriste.</p></section></section>
+        <section class="case" id="cas"><h3>Fil rouge : conformité de la Clinique Kër Wér</h3><p>La clinique a déclaré son fichier du personnel à la CDP en 2015 mais aucun autre traitement. Le portail patients propose depuis 2025 la téléconsultation aux patients résidant en France et en Italie. Les sauvegardes sont hébergées dans un cloud situé en Europe. Les caméras du hall filment aussi la salle d'attente.</p></section>
+        <button type="button" class="btn em" data-go="pratique">Passer au TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="panel narrow" id="pratique" hidden style="margin-inline:auto">
+    
+<h2 class="sec-title"><small>Travaux pratiques · 1 h</small>Autodiagnostic de conformité</h2>
+<div class="tp-card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg></div><div><h3>Autodiagnostic de conformité</h3><p>Évaluer la conformité des traitements de la clinique (DPI, portail, vidéosurveillance, RH) au regard de la loi 2008-12 et du RGPD, justifier chaque réponse et obtenir la synthèse des écarts.</p></div><a class="btn gold" href="../../labs/tp10-conformite.html">Ouvrir le TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></div>
+<p>Ce TP se fait entièrement dans le navigateur : rien à installer. Vos saisies restent sur votre appareil et s’exportent en Markdown pour le rendu.</p>
+
+    <section class="case" id="cas-tp"><h3>Fil rouge : conformité de la Clinique Kër Wér</h3><p>La clinique a déclaré son fichier du personnel à la CDP en 2015 mais aucun autre traitement. Le portail patients propose depuis 2025 la téléconsultation aux patients résidant en France et en Italie. Les sauvegardes sont hébergées dans un cloud situé en Europe. Les caméras du hall filment aussi la salle d'attente.</p></section>
+    <button type="button" class="btn em" data-go="evaluation">Passer au quiz <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+  <section class="panel narrow" id="evaluation" hidden style="margin-inline:auto">
+    <h2 class="sec-title"><small>Quiz</small>Vérifiez vos acquis</h2>
+    <p class="muted">Cliquez sur une réponse : la correction s'affiche immédiatement. Vos réponses restent sur cet appareil.</p>
+    <ol class="quiz" data-seance="10"><li class="q" data-i="0" data-a="1"><p class="qt"><span>Q1</span>Les données de santé sont, selon la loi 2008-12…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>des données ordinaires</span></button><button type="button" class="opt"><span class="l">B</span><span>des données sensibles au régime protecteur</span></button><button type="button" class="opt"><span class="l">C</span><span>hors du champ de la loi</span></button><button type="button" class="opt"><span class="l">D</span><span>publiques</span></button></div></li><li class="q" data-i="1" data-a="1"><p class="qt"><span>Q2</span>Quelle autorité reçoit les formalités préalables au Sénégal ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>L&#x27;ARTP</span></button><button type="button" class="opt"><span class="l">B</span><span>La CDP</span></button><button type="button" class="opt"><span class="l">C</span><span>La BCEAO</span></button><button type="button" class="opt"><span class="l">D</span><span>L&#x27;ANSSI</span></button></div></li><li class="q" data-i="2" data-a="1"><p class="qt"><span>Q3</span>La clinique propose la téléconsultation aux patients résidant en France. Le RGPD…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>ne s&#x27;applique pas</span></button><button type="button" class="opt"><span class="l">B</span><span>peut s&#x27;appliquer au titre du ciblage (article 3.2)</span></button><button type="button" class="opt"><span class="l">C</span><span>s&#x27;applique à tous ses traitements sénégalais</span></button><button type="button" class="opt"><span class="l">D</span><span>ne concerne que les entreprises européennes</span></button></div></li><li class="q" data-i="3" data-a="1"><p class="qt"><span>Q4</span>Délai de notification d&#x27;une violation à l&#x27;autorité selon le RGPD :</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>24 h</span></button><button type="button" class="opt"><span class="l">B</span><span>72 h</span></button><button type="button" class="opt"><span class="l">C</span><span>1 mois</span></button><button type="button" class="opt"><span class="l">D</span><span>Aucun</span></button></div></li><li class="q" data-i="4" data-a="1"><p class="qt"><span>Q5</span>Une injection SQL sur le portail patients est aussi…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>un sujet purement technique</span></button><button type="button" class="opt"><span class="l">B</span><span>un manquement à l&#x27;obligation de sécurité du responsable de traitement</span></button><button type="button" class="opt"><span class="l">C</span><span>une infraction de l&#x27;auditeur</span></button><button type="button" class="opt"><span class="l">D</span><span>sans lien avec la loi</span></button></div></li></ol>
+    <div class="score" id="score-10"><strong>0 / 5</strong><span></span><button type="button" class="btn small line" data-reset="10" style="margin-left:auto">Recommencer</button></div>
+    <h2 class="sec-title"><small>Synthèse</small>À retenir</h2>
+    <ol class="recap"><li>La loi 2008-12 s'applique à tout traitement de données personnelles au Sénégal ; la CDP en est l'autorité de contrôle.</li><li>Les données de santé sont sensibles : formalités renforcées et sécurité exigeante.</li><li>Le RGPD peut s'appliquer à un organisme sénégalais qui cible des personnes dans l'Union.</li><li>Les constats techniques ont souvent une portée juridique : le rapport la signale.</li></ol>
+    <h2 class="sec-title"><small>Pour aller plus loin</small>Références</h2>
+    <ul class="refs"><li>Loi n° 2008-12 et décret n° 2008-721 (Sénégal)</li><li>Site de la CDP (cdp.sn)</li><li>Règlement (UE) 2016/679 (RGPD)</li><li>Convention de Malabo</li><li>ISO/IEC 27701</li></ul>
+    <button type="button" class="done-btn" data-done="10" style="color:var(--text);border-color:var(--line)"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </section>
+  <nav class="pager" aria-label="Séances précédente et suivante"><a class="pg prev" href="../09-cloud-pca-pra-journalisation/"><small>← Séance 09</small><span>Cloud, continuité, journaux</span></a><a class="pg next" href="../11-constats-cotation-rapport/"><small>Séance 11 →</small><span>Constats et rapport</span></a></nav>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../../seances/" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../../labs/"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>

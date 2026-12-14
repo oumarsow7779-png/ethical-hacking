@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TP 02 · Atelier d&#x27;analyse de risques · Audit de sécurité des SI</title>
+<meta name="description" content="Valeurs métier, biens supports, scénarios cotés, matrice des risques et plan de traitement, export du registre.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../">Accueil</a><a href="../seances/">Séances</a><a href="../labs/" aria-current="page">TP et labs</a><a href="../mini-mission/">Mini-mission</a><a href="../ressources/">Ressources</a><a href="../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+
+<section class="s-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="./"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg> Tous les TP</a> &nbsp;·&nbsp; <a href="../seances/02-gouvernance-pssi-analyse-risques/">Séance 02</a></nav>
+    <p class="eyebrow" style="margin-top:14px">TP 02 · Séance 02 · 1 h</p>
+    <h1><span class="n">02</span>Atelier d&#x27;analyse de risques</h1>
+    <p class="lead">Valeurs métier, biens supports, scénarios cotés, matrice des risques et plan de traitement, export du registre.</p>
+    <ul class="chips"><li class="chip t">1 h</li><li class="chip c">Dans le navigateur</li><li class="chip">Clinique Kër Wér</li></ul>
+  </div>
+</section>
+<link rel="stylesheet" href="../assets/css/labs.css?v=2026-12"><script src="../assets/js/labkit.js?v=2026-12" defer></script><script src="../assets/js/labs/tp02.js?v=2026-12" defer></script><div class="wrap lab-wrap">
+  <div class="pcard">
+    <h2>Consignes</h2>
+    <ol>
+      <li><strong>Atelier 1</strong> : vérifiez les valeurs métier et les biens supports de la clinique (onglet Contexte). Ajoutez ce qui manque.</li>
+      <li><strong>Ateliers 2 à 4</strong> : pour chaque scénario de risque, cotez la <strong>gravité</strong> (1 à 4) et la <strong>vraisemblance</strong> (1 à 4) en vous appuyant sur le cas fil rouge. Ajoutez au moins deux scénarios de votre cru.</li>
+      <li><strong>Atelier 5</strong> : choisissez une option de traitement, une mesure, un responsable et une échéance pour chaque risque « à traiter » ou « inacceptable ».</li>
+      <li>Rédigez les constats de gouvernance (onglet Constats), puis exportez le registre en Markdown pour votre rendu.</li>
+    </ol>
+    <div class="row" style="flex-wrap:wrap"><label class="fld" style="flex:1;min-width:240px"><span>Binôme</span><input id="team" placeholder="Prénom Nom, Prénom Nom"></label></div>
+  </div>
+
+  <div class="ltabs" role="tablist">
+    <button role="tab" data-lt="ctx" aria-selected="true">1 · Contexte</button>
+    <button role="tab" data-lt="reg" aria-selected="false">2 à 5 · Registre des risques</button>
+    <button role="tab" data-lt="map" aria-selected="false">Matrice</button>
+    <button role="tab" data-lt="gov" aria-selected="false">Constats de gouvernance</button>
+  </div>
+
+  <section class="lpanel" id="lt-ctx">
+    <div class="cols">
+      <div class="pcard"><h3>Valeurs métier</h3><p class="muted">Ce que la clinique doit protéger pour remplir sa mission.</p><div id="vm"></div><button class="btn small line" data-add="vm">+ Ajouter</button></div>
+      <div class="pcard"><h3>Biens supports</h3><p class="muted">Ce sur quoi reposent les valeurs métier.</p><div id="bs"></div><button class="btn small line" data-add="bs">+ Ajouter</button></div>
+      <div class="pcard"><h3>Sources de risque</h3><p class="muted">Qui pourrait nuire, et dans quel but ?</p><div id="sr"></div><button class="btn small line" data-add="sr">+ Ajouter</button></div>
+    </div>
+    <div class="pcard">
+      <h3>Échelles et critères d'acceptation</h3>
+      <div class="tbl"><table><thead><tr><th>Niveau</th><th>Gravité</th><th>Vraisemblance</th></tr></thead><tbody>
+        <tr><td>1</td><td>Mineure : gêne sans conséquence durable</td><td>Minime : improbable sur un an</td></tr>
+        <tr><td>2</td><td>Significative : service dégradé, coût limité</td><td>Significative : peut arriver</td></tr>
+        <tr><td>3</td><td>Grave : atteinte aux patients, sanction possible</td><td>Forte : déjà observé dans des organismes similaires</td></tr>
+        <tr><td>4</td><td>Critique : mise en danger de vies, arrêt d'activité</td><td>Maximale : se produira certainement</td></tr>
+      </tbody></table></div>
+      <p><span class="badge ok">1 à 3 acceptable</span> <span class="badge warn">4 à 8 à traiter</span> <span class="badge crit">9 à 16 inacceptable</span></p>
+    </div>
+  </section>
+
+  <section class="lpanel" id="lt-reg" hidden>
+    <div class="scroll-x"><table class="dtable" id="reg">
+      <thead><tr><th>#</th><th style="min-width:240px">Scénario</th><th style="min-width:150px">Valeur métier / bien support</th><th>G</th><th>V</th><th>Niveau</th><th>Traitement</th><th style="min-width:200px">Mesure</th><th>Responsable</th><th>Échéance</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="actions-bar"><button class="btn small em" id="add-risk">+ Ajouter un scénario</button></div>
+  </section>
+
+  <section class="lpanel" id="lt-map" hidden>
+    <div class="split">
+      <div class="pcard"><h3>Matrice gravité × vraisemblance</h3><div id="heat"></div></div>
+      <div class="pcard"><h3>Synthèse</h3><div class="kpis" id="kpi"></div><div id="top" style="margin-top:12px"></div></div>
+    </div>
+  </section>
+
+  <section class="lpanel" id="lt-gov" hidden>
+    <div class="pcard">
+      <h3>Constats de gouvernance (chapitre 4)</h3>
+      <p class="muted">À partir du cas fil rouge : PSSI de 2019, RSSI à temps partiel rattaché au DAF, aucune analyse de risques, fraude au faux virement absente des documents. Rédigez 3 à 5 constats (critère, constat, risque, recommandation).</p>
+      <textarea id="gov" class="inp" rows="12" placeholder="Constat 1 : ...&#10;Critère : ISO/IEC 27001:2022 clause 5.3 ...&#10;Constat : ...&#10;Risque : ...&#10;Recommandation : ..."></textarea>
+    </div>
+  </section>
+
+  <div class="actions-bar">
+    <button class="btn em" id="exp-md">Exporter le registre (Markdown)</button>
+    <button class="btn line" id="exp-json">Sauvegarder (JSON)</button>
+    <button class="btn line" id="imp-json">Restaurer</button>
+    <button class="btn line" id="raz">Réinitialiser</button>
+  </div>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../seances/"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../labs/" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>

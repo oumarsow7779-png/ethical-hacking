@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 07 · Audit applicatif · Audit de sécurité des SI</title>
+<meta name="description" content="Évaluer la sécurité d&#x27;une application web avec l&#x27;OWASP ASVS : tests en boîte grise, revue de code ciblée, constats priorisés.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../../">Accueil</a><a href="../../seances/" aria-current="page">Séances</a><a href="../../labs/">TP et labs</a><a href="../../mini-mission/">Mini-mission</a><a href="../../ressources/">Ressources</a><a href="../../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+
+<section class="s-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg> Toutes les séances</a></nav>
+    <p class="eyebrow" style="margin-top:14px">Séance 07 · Chapitre 12</p>
+    <h1><span class="n">07</span>Audit applicatif</h1>
+    <p class="lead">Évaluer la sécurité d&#x27;une application web avec l&#x27;OWASP ASVS : tests en boîte grise, revue de code ciblée, constats priorisés.</p>
+    <ul class="chips"><li class="chip c">1 h cours</li><li class="chip t">2 h TP</li><li class="chip d">Lab Docker</li><li class="chip">3 h</li></ul>
+    <button type="button" class="done-btn" data-done="7"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </div>
+</section>
+<div class="seg-wrap"><div class="wrap"><div class="seg" role="tablist" aria-label="Parties de la séance">
+  <button role="tab" data-tab="cours" aria-selected="true">Cours</button>
+  <button role="tab" data-tab="pratique" aria-selected="false">TP</button>
+  <button role="tab" data-tab="evaluation" aria-selected="false">Quiz et synthèse</button>
+</div></div></div>
+<div class="wrap">
+  <section class="panel" id="cours">
+    <div class="layout">
+      <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><a href="#objectifs">Objectifs</a><a href="#deroule">Déroulé</a><a href="#ch12">Ch. 12 · Audit applicatif</a><a class="sub" href="#ch12-les-approches">Les approches</a><a class="sub" href="#ch12-l-owasp-asvs-5-0-comme-critere-d-audit">L&#x27;OWASP ASVS 5.0 comme critère d&#x27;audit</a><a class="sub" href="#ch12-points-de-controle-essentiels">Points de contrôle essentiels</a><a class="sub" href="#ch12-revue-de-code-ciblee-un-exemple">Revue de code ciblée : un exemple</a><a class="sub" href="#ch12-outils">Outils</a><a href="#cas">Fil rouge</a></aside>
+      <div>
+        <h2 class="sec-title" id="objectifs"><small>Objectifs</small>À la fin de la séance, vous saurez</h2>
+        <ol class="objectives"><li><span class="n">01</span><p style="margin:0">Construire une grille d'audit applicatif à partir de l'OWASP ASVS 5.0</p></li><li><span class="n">02</span><p style="margin:0">Combiner tests dynamiques en boîte grise et revue de code ciblée</p></li><li><span class="n">03</span><p style="margin:0">Identifier les vulnérabilités les plus courantes : contrôle d'accès, injection, session, configuration</p></li><li><span class="n">04</span><p style="margin:0">Formuler des recommandations de correction vérifiables</p></li></ol>
+        <h2 class="sec-title" id="deroule"><small>Déroulé · 3 h</small>Plan de la séance</h2>
+        <ol class="timeline"><li><b>0 h 00</b>Cours (1 h) : méthodes, ASVS 5.0, outils, points de contrôle</li><li><b>1 h 00</b>TP Docker : découverte du portail patients, tests d&#x27;authentification et de session</li><li><b>1 h 45</b>TP : contrôle d&#x27;accès, injections, revue du code source</li><li><b>2 h 40</b>Mise en commun et cotation rapide</li></ol>
+        <section class="chapter" id="ch12"><h2><span class="k">Chapitre 12</span>Audit applicatif</h2><section class="block" id="ch12-les-approches"><h3>Les approches</h3><p>En audit, la boîte grise complétée d'une revue de code ciblée donne le meilleur rapport coût / couverture : on teste chaque rôle, puis on lit le code là où les tests suggèrent un problème.</p><div class="tbl cards"><table><thead><tr><th>Approche</th><th>Ce qu'on a</th><th>Ce qu'on trouve</th></tr></thead><tbody><tr><td data-l="Approche">Boîte noire</td><td data-l="Ce qu&#x27;on a">L'URL seulement</td><td data-l="Ce qu&#x27;on trouve">Ce qu'un attaquant externe verrait</td></tr><tr><td data-l="Approche">Boîte grise</td><td data-l="Ce qu&#x27;on a">Des comptes de test pour chaque rôle</td><td data-l="Ce qu&#x27;on trouve">Défauts de contrôle d'accès, logique métier</td></tr><tr><td data-l="Approche">Boîte blanche</td><td data-l="Ce qu&#x27;on a">Code source, architecture</td><td data-l="Ce qu&#x27;on trouve">Causes racines, défauts non visibles de l'extérieur</td></tr><tr><td data-l="Approche">Analyse statique (SAST)</td><td data-l="Ce qu&#x27;on a">Le code et un outil (Semgrep…)</td><td data-l="Ce qu&#x27;on trouve">Motifs dangereux, à trier</td></tr><tr><td data-l="Approche">Analyse des dépendances (SCA)</td><td data-l="Ce qu&#x27;on a">Le manifeste des dépendances</td><td data-l="Ce qu&#x27;on trouve">Bibliothèques vulnérables connues</td></tr></tbody></table></div></section><section class="block" id="ch12-l-owasp-asvs-5-0-comme-critere-d-audit"><h3>L'OWASP ASVS 5.0 comme critère d'audit</h3><p>L'Application Security Verification Standard (version 5.0, 2025) liste des exigences vérifiables, réparties en trois niveaux : L1 (minimum pour toute application), L2 (applications traitant des données sensibles, cas de la clinique), L3 (applications critiques). Les chapitres couvrent notamment :</p><ul><li>Encodage et assainissement, validation et logique métier</li><li>Sécurité du front web, API et services web, traitement des fichiers</li><li>Authentification, gestion des sessions, autorisation, jetons autoportés, OAuth et OIDC</li><li>Cryptographie, communications sécurisées, configuration, protection des données</li><li>Codage et architecture sécurisés, journalisation et gestion des erreurs</li></ul><div class="note"><div>Le Top 10 de l'OWASP est un document de sensibilisation, pas un référentiel d'audit. Pour un audit, on cite l'ASVS ; pour la méthode de test, le WSTG.</div></div></section><section class="block" id="ch12-points-de-controle-essentiels"><h3>Points de contrôle essentiels</h3><div class="tbl cards"><table><thead><tr><th>Domaine</th><th>Test</th><th>Défaut typique</th></tr></thead><tbody><tr><td data-l="Domaine">Authentification</td><td data-l="Test">Tentatives répétées, messages d'erreur, stockage des mots de passe</td><td data-l="Défaut typique">Pas de limitation, hachage MD5 sans sel</td></tr><tr><td data-l="Domaine">Session</td><td data-l="Test">Attributs du cookie, renouvellement à la connexion, expiration</td><td data-l="Défaut typique">Cookie sans HttpOnly ni SameSite, clé de signature faible</td></tr><tr><td data-l="Domaine">Contrôle d'accès</td><td data-l="Test">Changer l'identifiant d'un objet dans l'URL avec un autre compte</td><td data-l="Défaut typique">Référence directe non contrôlée (IDOR)</td></tr><tr><td data-l="Domaine">Injection</td><td data-l="Test">Caractères spéciaux dans chaque paramètre</td><td data-l="Défaut typique">Requête SQL construite par concaténation</td></tr><tr><td data-l="Domaine">Encodage de sortie</td><td data-l="Test">Saisie de balises HTML</td><td data-l="Défaut typique">XSS stockée</td></tr><tr><td data-l="Domaine">Configuration</td><td data-l="Test">En-têtes HTTP, pages d'erreur, mode debug</td><td data-l="Défaut typique">Traces d'erreur détaillées, en-têtes de sécurité absents</td></tr><tr><td data-l="Domaine">Journalisation</td><td data-l="Test">Les échecs de connexion sont-ils tracés ?</td><td data-l="Défaut typique">Aucune trace exploitable</td></tr></tbody></table></div></section><section class="block" id="ch12-revue-de-code-ciblee-un-exemple"><h3>Revue de code ciblée : un exemple</h3><p>La concaténation de la saisie dans la requête est la cause racine d'une injection SQL. La recommandation vérifiable : « utiliser une requête paramétrée », par exemple <code>db.execute("... LIKE ?", (f"%{q}%",))</code>, et ajouter un test automatisé qui envoie une apostrophe.</p><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>exemple</span><button type="button" class="copy" data-copy>Copier</button></div><pre><code>q = request.args.get(&#x27;q&#x27;, &#x27;&#x27;)
+sql = &quot;SELECT nom, specialite FROM medecins WHERE nom LIKE &#x27;%&quot; + q + &quot;%&#x27;&quot;
+rows = db.execute(sql).fetchall()</code></pre></div></section><section class="block" id="ch12-outils"><h3>Outils</h3><ul><li>Navigateur et outils de développement, <strong>curl</strong> pour rejouer les requêtes.</li><li>Proxy d'interception : <strong>OWASP ZAP</strong> ou Burp Suite Community.</li><li><strong>Semgrep</strong> ou <strong>Bandit</strong> (Python) pour l'analyse statique ; <strong>pip-audit</strong>, <strong>npm audit</strong> ou <strong>Trivy</strong> pour les dépendances.</li></ul></section></section>
+        <section class="case" id="cas"><h3>Fil rouge : le portail patients de la Clinique Kër Wér</h3><p>Le portail permet aux patients de consulter leurs résultats, de rechercher un médecin et d'envoyer un message au secrétariat. Il a été développé par un prestataire local en Python. La convention vous donne deux comptes patients de test et le code source. Les données du lab sont fictives.</p></section>
+        <button type="button" class="btn em" data-go="pratique">Passer au TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="panel narrow" id="pratique" hidden style="margin-inline:auto">
+    
+<h2 class="sec-title"><small>Travaux pratiques · 2 h</small>Audit du portail patients</h2>
+<div class="tp-card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg></div><div><h3>Audit du portail patients</h3><p>Audit en boîte grise du portail (deux comptes patients) et revue du code source : authentification, session, contrôle d&#x27;accès, injection, XSS, configuration. Grille ASVS 5.0 niveau 2 dans la page du TP.</p></div><a class="btn gold" href="../../labs/tp07-audit-applicatif.html">Ouvrir le TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></div>
+<p>Ce TP s’appuie sur le <strong>kit Docker audit-labs</strong> (voir <a href="../../ressources/#kit">Ressources</a>). Depuis le dossier du kit :</p><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>kit audit-labs · votre ordinateur</span><button type="button" class="copy" data-copy>Copier</button></div><pre><code>./lab.sh demarrer 7
+./lab.sh shell 7
+./lab.sh arreter 7</code></pre></div>
+
+    <section class="case" id="cas-tp"><h3>Fil rouge : le portail patients de la Clinique Kër Wér</h3><p>Le portail permet aux patients de consulter leurs résultats, de rechercher un médecin et d'envoyer un message au secrétariat. Il a été développé par un prestataire local en Python. La convention vous donne deux comptes patients de test et le code source. Les données du lab sont fictives.</p></section>
+    <button type="button" class="btn em" data-go="evaluation">Passer au quiz <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+  <section class="panel narrow" id="evaluation" hidden style="margin-inline:auto">
+    <h2 class="sec-title"><small>Quiz</small>Vérifiez vos acquis</h2>
+    <p class="muted">Cliquez sur une réponse : la correction s'affiche immédiatement. Vos réponses restent sur cet appareil.</p>
+    <ol class="quiz" data-seance="7"><li class="q" data-i="0" data-a="1"><p class="qt"><span>Q1</span>En changeant /dossier/1 en /dossier/2, le patient A voit le dossier du patient B. Quel défaut ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Injection SQL</span></button><button type="button" class="opt"><span class="l">B</span><span>Contrôle d&#x27;accès défaillant (IDOR)</span></button><button type="button" class="opt"><span class="l">C</span><span>XSS</span></button><button type="button" class="opt"><span class="l">D</span><span>CSRF</span></button></div></li><li class="q" data-i="1" data-a="1"><p class="qt"><span>Q2</span>Quel référentiel cite-t-on comme critère d&#x27;un audit applicatif ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>OWASP Top 10</span></button><button type="button" class="opt"><span class="l">B</span><span>OWASP ASVS</span></button><button type="button" class="opt"><span class="l">C</span><span>ISO 22301</span></button><button type="button" class="opt"><span class="l">D</span><span>CIS Controls</span></button></div></li><li class="q" data-i="2" data-a="1"><p class="qt"><span>Q3</span>Quel niveau ASVS pour un portail traitant des données de santé ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>L1</span></button><button type="button" class="opt"><span class="l">B</span><span>L2 au minimum</span></button><button type="button" class="opt"><span class="l">C</span><span>Aucun</span></button><button type="button" class="opt"><span class="l">D</span><span>L0</span></button></div></li><li class="q" data-i="3" data-a="1"><p class="qt"><span>Q4</span>La bonne correction d&#x27;une injection SQL est…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>filtrer les apostrophes</span></button><button type="button" class="opt"><span class="l">B</span><span>une requête paramétrée</span></button><button type="button" class="opt"><span class="l">C</span><span>masquer les erreurs</span></button><button type="button" class="opt"><span class="l">D</span><span>un pare-feu applicatif seul</span></button></div><p class="expl" hidden>Masquer les erreurs ou ajouter un WAF réduit l&#x27;exposition mais ne supprime pas la cause.</p></li><li class="q" data-i="4" data-a="0"><p class="qt"><span>Q5</span>Un cookie de session sans l&#x27;attribut HttpOnly est exposé…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>au vol par du JavaScript injecté (XSS)</span></button><button type="button" class="opt"><span class="l">B</span><span>au déni de service</span></button><button type="button" class="opt"><span class="l">C</span><span>à l&#x27;injection SQL</span></button><button type="button" class="opt"><span class="l">D</span><span>à rien</span></button></div></li></ol>
+    <div class="score" id="score-7"><strong>0 / 5</strong><span></span><button type="button" class="btn small line" data-reset="7" style="margin-left:auto">Recommencer</button></div>
+    <h2 class="sec-title"><small>Synthèse</small>À retenir</h2>
+    <ol class="recap"><li>L'ASVS sert de critère ; le WSTG décrit comment tester.</li><li>La boîte grise avec un compte par rôle révèle les défauts de contrôle d'accès, les plus fréquents et les plus graves.</li><li>La revue de code identifie la cause racine et rend la recommandation précise.</li><li>Une recommandation applicative est vérifiable : correction attendue et test qui le prouve.</li></ol>
+    <h2 class="sec-title"><small>Pour aller plus loin</small>Références</h2>
+    <ul class="refs"><li>OWASP ASVS 5.0</li><li>OWASP Web Security Testing Guide</li><li>ISO/IEC 27002:2022 mesures 8.25 à 8.29</li><li>CWE Top 25</li></ul>
+    <button type="button" class="done-btn" data-done="7" style="color:var(--text);border-color:var(--line)"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </section>
+  <nav class="pager" aria-label="Séances précédente et suivante"><a class="pg prev" href="../06-audit-systemes-acces/"><small>← Séance 06</small><span>Systèmes et accès</span></a><a class="pg next" href="../08-tests-intrusion-audit/"><small>Séance 08 →</small><span>Tests d&#x27;intrusion</span></a></nav>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../../seances/" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../../labs/"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>

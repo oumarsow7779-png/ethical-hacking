@@ -1,0 +1,38 @@
+/* TP 05 · Audit réseau (lab Docker) */
+LK.dockerLab({
+  id: "tp05", titre: "TP 05 · Audit réseau de la Clinique Kër Wér",
+  steps: [
+    { t: "Démarrer le lab et lire le dossier de l'audité", duree: "10 min",
+      html: "<p>Depuis le dossier du kit, démarrez le lab puis ouvrez la boîte à outils. Votre point de connexion autorisé est <code>10.20.10.10</code>. Les documents remis par la DSI sont dans <code>/audite</code> : inventaire (CMDB), matrice des flux, schéma, configuration du commutateur.</p>",
+      cmds: [{ where: "votre ordinateur · dossier audit-labs", code: "./lab.sh demarrer 5\n./lab.sh shell 5" },
+             { code: "ls -l /audite\ncat /audite/schema-reseau.md\ncolumn -s ';' -t < /audite/inventaire-cmdb.csv\ncolumn -s ';' -t < /audite/matrice-flux.csv\njournal \"Début de l'audit réseau, poste 10.20.10.10\"" }] },
+    { t: "Inventaire réel comparé à la CMDB", duree: "25 min",
+      html: "<p>Découvrez les hôtes actifs du LAN, puis comparez avec l'inventaire. Ignorez <code>10.20.10.1</code> (passerelle Docker) et votre propre poste. Pour chaque hôte inconnu, identifiez ses services.</p>",
+      cmds: [{ code: "nmap -sn -n 10.20.10.0/24 -oA /mission/decouverte-lan\nnmap -n -Pn -sT -sV -p- --min-rate 2000 <hôte> -oA /mission/services-<hôte>\ncurl -s http://<hôte>:<port>/ | head -20\nempreinte /mission/decouverte-lan.nmap" }],
+      q: [{ id: "t5-hote", label: "Adresse IP de l'hôte actif <strong>absent</strong> de la CMDB", ph: "10.20.10.x", h: ["fc5e00e5db485224b6f50af5d980aa8c19c51e1f6d05bfbee0a0df3e90fcf909"] },
+          { id: "t5-port", label: "Port TCP ouvert sur cet hôte", ph: "port", h: ["881c0a3d512d3a087b7a1a01b7a747a669eb6f2880fcdbe1a873b88397a6c242", "d48a4e9828d518f8e5bea9f5cb7eaa4e30fd9439eda0fada662a2e80840b6076", "fa7b1544cece5203ac004f0455bcf10366d248a2fede9f0b66bdd63c8ed0cdae"] },
+          { id: "t5-fantome", label: "Adresse inscrite dans la CMDB mais qui ne répond pas", ph: "10.20.10.x", h: ["7184f2ae3a315c4d6eb313061f225324d2f3f1b465949e886fbc3805c8d4dc28", "f1bd03a2bbdb248884af804ca72dde7d7b1cfb9e9d149be5892abbc77806f3fb"], hint: "comparez ligne à ligne la CMDB et la découverte" }] },
+    { t: "Vérifier la matrice des flux à travers le pare-feu", duree: "25 min",
+      html: "<p>Depuis le LAN, testez ce qui est réellement joignable dans la DMZ et sur le pare-feu, puis confrontez chaque flux à la matrice. L'administrateur (votre enseignant, ou vous depuis votre ordinateur) réalise ensuite l'<strong>extraction des règles</strong> devant vous : c'est votre preuve de configuration.</p>",
+      cmds: [{ code: "nmap -n -Pn -sT -p 22,53,80,443,3306 10.20.20.0/24 --open -oA /mission/flux-lan-dmz\nnmap -n -Pn -sT -p 22 10.20.10.254\njournal \"Test des flux LAN vers DMZ\"" },
+             { where: "votre ordinateur · dossier tp/05-audit-reseau", code: "docker compose exec fw nft list ruleset > travail/regles-fw.txt" },
+             { code: "cat /mission/regles-fw.txt\nempreinte /mission/regles-fw.txt /mission/flux-lan-dmz.nmap" }],
+      q: [{ id: "t5-db", label: "Port de la base de données <code>10.20.20.30</code> joignable depuis le LAN alors que la matrice l'interdit", ph: "port", h: ["32b624dd02d871796cd7d62a53cfe56602091d6792189fe3068aba2d937e190e", "3f4b05b4c970481724eab19c5467c6056c6834c76699883f19ef6df5acbd7745", "598cc82ede2442fbf30bcd8b85c69fb2e796921ead5f9d3b15bef461fab81f41"] }] },
+    { t: "Services d'infrastructure : SNMP, DNS, TLS", duree: "25 min",
+      html: "<p>La DSI déclare utiliser SNMPv3 uniquement et un DNS sans transfert de zone. Vérifiez. Testez ensuite la configuration TLS et les en-têtes du portail.</p>",
+      cmds: [{ code: "snmpwalk -v2c -c public 10.20.10.254 1.3.6.1.2.1.1\ndig @10.20.20.53 kerwer.lab AXFR +tcp | tee /mission/axfr.txt\ntestssl -p -S 10.20.20.10:443 | tee /mission/tls.txt\ncurl -sI http://10.20.20.10/\nempreinte /mission/axfr.txt /mission/tls.txt" }],
+      q: [{ id: "t5-snmp", label: "Communauté SNMP v2c acceptée par le pare-feu", ph: "communauté", h: ["6c71dcc005425894956a922c41515996768225228f1edce287446d37dbb48263"] },
+          { id: "t5-axfr", label: "Nom DNS de l'hôte non inventorié révélé par le transfert de zone", ph: "nom", h: ["5d319102a8f06aa9127add591611803245d2a31eb490139f6e515656726d46ed", "edf5f6d33679f158301cbb087855eefd530b9b046b14b3f588af5af7c73b17a2"] },
+          { id: "t5-txt", label: "Secret divulgué par un enregistrement TXT", ph: "secret", h: ["dd8ab9c2bc2b13f0ea98c0bc3726ada69870e2539a435b65888bc422d06e2c7f"] },
+          { id: "t5-tls", label: "Version de TLS la plus ancienne acceptée par le portail", ph: "TLS 1.x", h: ["17f5626b3354c34354f8c4e883dc9252592bf9e309fbd0e5bc4d7456f3d65124", "1d0992972744bde52d9aae04e9f51cd562f0bf44e9ff033354a4130f5158b3a1", "76a2044f66eda8c83bf549b54bbc5e332cbfa12069881f59393a40a2aaef1771", "987ce5441c564c28eab91253f93b7544ce08d4bb5b90390a316ae1f825ba4b30", "99e954db0f516289afc2abb467ce70f6f869397d5738eaedc59d3f597c1d8c94", "c06d7ac4eb604061af17035407493494883b0ee43daa3b6ca40efd82e2f352a8", "fa07109c494a5cd4c2d7ab7c0bee145c92bc61ff87fa2ea0e1f54ac2c0090c3b"] }] },
+    { t: "Revue de configuration du commutateur sw-core-01", duree: "15 min",
+      html: "<p>Relisez <code>/audite/sw-core-01.cfg</code> ligne par ligne au regard du CIS Benchmark et de la mesure 8.20 de l'ISO 27002 : mots de passe, SNMP, protocoles d'administration, VLAN, ports inutilisés, journalisation.</p>",
+      cmds: [{ code: "grep -nE 'password|secret|snmp|transport|vlan|shutdown|logging|exec-timeout' /audite/sw-core-01.cfg" }],
+      q: [{ id: "t5-rw", label: "Communauté SNMP configurée en <strong>écriture</strong> (RW)", ph: "communauté", h: ["e9fda22aa86123ab28e58eb38fcd8ddb4d764d8b6822a69db0cc8880bb2b34f7"] },
+          { id: "t5-vty", label: "Protocole d'administration autorisé sur les lignes vty", ph: "protocole", h: ["068daf803f9d04dd2b693d92006766f933eae3980d8e72ce7c9dd45b5e500eb4"] }] },
+    { t: "Constats, preuves et arrêt du lab", duree: "20 min",
+      html: "<p>Rédigez 3 à 6 constats dans <code>rendu/RENDU.md</code> (critère, constat, preuve, cause, risque, recommandation). Reportez le registre des preuves (<code>travail/registre-preuves.txt</code>). Arrêtez ensuite le lab. Ces constats serviront au TP 11.</p>",
+      cmds: [{ code: "cat /mission/registre-preuves.txt\njournal \"Fin de l'audit réseau\"" }, { where: "votre ordinateur", code: "./lab.sh arreter 5" }] }
+  ],
+  footer: "\n---\nRendu à compléter dans tp/05-audit-reseau/rendu/RENDU.md\n"
+});

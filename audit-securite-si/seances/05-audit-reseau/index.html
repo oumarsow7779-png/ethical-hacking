@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 05 · Audit réseau · Audit de sécurité des SI</title>
+<meta name="description" content="Comparer le réseau réel au réseau documenté : architecture, segmentation, filtrage, services exposés, configuration des équipements.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../../">Accueil</a><a href="../../seances/" aria-current="page">Séances</a><a href="../../labs/">TP et labs</a><a href="../../mini-mission/">Mini-mission</a><a href="../../ressources/">Ressources</a><a href="../../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+
+<section class="s-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg> Toutes les séances</a></nav>
+    <p class="eyebrow" style="margin-top:14px">Séance 05 · Chapitre 9</p>
+    <h1><span class="n">05</span>Audit réseau</h1>
+    <p class="lead">Comparer le réseau réel au réseau documenté : architecture, segmentation, filtrage, services exposés, configuration des équipements.</p>
+    <ul class="chips"><li class="chip c">1 h cours</li><li class="chip t">2 h TP</li><li class="chip d">Lab Docker</li><li class="chip">3 h</li></ul>
+    <button type="button" class="done-btn" data-done="5"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </div>
+</section>
+<div class="seg-wrap"><div class="wrap"><div class="seg" role="tablist" aria-label="Parties de la séance">
+  <button role="tab" data-tab="cours" aria-selected="true">Cours</button>
+  <button role="tab" data-tab="pratique" aria-selected="false">TP</button>
+  <button role="tab" data-tab="evaluation" aria-selected="false">Quiz et synthèse</button>
+</div></div></div>
+<div class="wrap">
+  <section class="panel" id="cours">
+    <div class="layout">
+      <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><a href="#objectifs">Objectifs</a><a href="#deroule">Déroulé</a><a href="#ch9">Ch. 9 · Audit réseau</a><a class="sub" href="#ch9-la-demarche-du-documente-au-reel">La démarche : du documenté au réel</a><a class="sub" href="#ch9-points-de-controle">Points de contrôle</a><a class="sub" href="#ch9-outils-de-l-auditeur-reseau">Outils de l&#x27;auditeur réseau</a><a class="sub" href="#ch9-lire-une-matrice-des-flux">Lire une matrice des flux</a><a class="sub" href="#ch9-revue-de-configuration-d-un-commutateur">Revue de configuration d&#x27;un commutateur</a><a href="#cas">Fil rouge</a></aside>
+      <div>
+        <h2 class="sec-title" id="objectifs"><small>Objectifs</small>À la fin de la séance, vous saurez</h2>
+        <ol class="objectives"><li><span class="n">01</span><p style="margin:0">Auditer une architecture réseau à partir du schéma, de l'inventaire et de la matrice des flux</p></li><li><span class="n">02</span><p style="margin:0">Vérifier par des tests que le filtrage réel correspond à la politique de flux</p></li><li><span class="n">03</span><p style="margin:0">Revoir la configuration d'un équipement réseau au regard d'un benchmark</p></li><li><span class="n">04</span><p style="margin:0">Rédiger des constats réseau étayés par des preuves</p></li></ol>
+        <h2 class="sec-title" id="deroule"><small>Déroulé · 3 h</small>Plan de la séance</h2>
+        <ol class="timeline"><li><b>0 h 00</b>Cours (1 h) : méthode d&#x27;audit réseau, points de contrôle, outils</li><li><b>1 h 00</b>TP Docker : démarrage du lab, inventaire et comparaison avec la CMDB</li><li><b>1 h 45</b>TP : vérification de la matrice des flux, revue du pare-feu et du commutateur</li><li><b>2 h 40</b>Mise en commun des constats</li></ol>
+        <section class="chapter" id="ch9"><h2><span class="k">Chapitre 9</span>Audit réseau</h2><section class="block" id="ch9-la-demarche-du-documente-au-reel"><h3>La démarche : du documenté au réel</h3><p>L'audit réseau confronte trois sources : la <strong>documentation</strong> (schéma, inventaire ou CMDB, matrice des flux), la <strong>configuration</strong> des équipements (pare-feu, commutateurs, routeurs, bornes Wi-Fi) et le <strong>comportement observé</strong> (scans, tests de flux). Chaque écart entre ces sources est un constat potentiel.</p><div class="tbl cards"><table><thead><tr><th>Source</th><th>Question</th><th>Outil ou preuve</th></tr></thead><tbody><tr><td data-l="Source">Inventaire</td><td data-l="Question">Tous les équipements actifs sont-ils connus et ont-ils un propriétaire ?</td><td data-l="Outil ou preuve">nmap -sn comparé à l'inventaire</td></tr><tr><td data-l="Source">Matrice des flux</td><td data-l="Question">Les flux ouverts sont-ils tous justifiés ?</td><td data-l="Outil ou preuve">Tests de connexion depuis chaque zone, export des règles</td></tr><tr><td data-l="Source">Pare-feu</td><td data-l="Question">Les règles sont-elles minimales, commentées, revues ?</td><td data-l="Outil ou preuve">Export de la configuration, revue ligne à ligne</td></tr><tr><td data-l="Source">Équipements</td><td data-l="Question">La configuration suit-elle un benchmark ?</td><td data-l="Outil ou preuve">CIS Benchmark, guide constructeur</td></tr><tr><td data-l="Source">Services exposés</td><td data-l="Question">Les services sont-ils à jour et chiffrés ?</td><td data-l="Outil ou preuve">nmap -sV, testssl.sh</td></tr></tbody></table></div></section><section class="block" id="ch9-points-de-controle"><h3>Points de contrôle</h3><ul><li><strong>Segmentation</strong> : séparation des zones (utilisateurs, serveurs, DMZ, administration, invités, biomédical) ; pas de flux direct d'Internet vers les zones internes.</li><li><strong>Filtrage</strong> : politique par défaut « tout refuser », règles nominatives, pas de règle <code>any any</code>, revue périodique documentée.</li><li><strong>Administration</strong> : protocoles chiffrés (SSH, HTTPS), réseau d'administration dédié, comptes nominatifs, AAA.</li><li><strong>Services d'infrastructure</strong> : DNS sans transfert de zone ouvert, SNMP v3 ou communautés non triviales en lecture seule, NTP synchronisé.</li><li><strong>Chiffrement</strong> : TLS 1.2 minimum, idéalement 1.3, suites robustes, certificats valides.</li><li><strong>Journalisation</strong> : envoi des journaux des équipements vers un serveur central horodaté.</li><li><strong>Wi-Fi</strong> : WPA2/WPA3-Entreprise pour le personnel, réseau invité isolé.</li></ul></section><section class="block" id="ch9-outils-de-l-auditeur-reseau"><h3>Outils de l'auditeur réseau</h3><div class="tbl cards"><table><thead><tr><th>Outil</th><th>Usage en audit</th></tr></thead><tbody><tr><td data-l="Outil">nmap</td><td data-l="Usage en audit">Découverte, ports, versions ; toujours enregistrer la sortie (-oA) comme preuve</td></tr><tr><td data-l="Outil">testssl.sh</td><td data-l="Usage en audit">Protocoles et suites TLS, certificats, en-têtes</td></tr><tr><td data-l="Outil">dig</td><td data-l="Usage en audit">Interrogation DNS, test du transfert de zone (AXFR)</td></tr><tr><td data-l="Outil">snmpwalk</td><td data-l="Usage en audit">Vérifier les communautés SNMP et l'information exposée</td></tr><tr><td data-l="Outil">nc, curl</td><td data-l="Usage en audit">Tests unitaires de flux d'une zone à l'autre</td></tr><tr><td data-l="Outil">Revue manuelle</td><td data-l="Usage en audit">Fichiers de configuration (pare-feu, commutateurs)</td></tr></tbody></table></div><div class="note"><div>Les tests techniques ne se lancent que dans le périmètre et les créneaux de la lettre de mission, depuis le point de connexion convenu.</div></div></section><section class="block" id="ch9-lire-une-matrice-des-flux"><h3>Lire une matrice des flux</h3><p>Toute communication observée qui ne correspond à aucune ligne est un écart. Ici, un flux SSH depuis le LAN utilisateurs vers la DMZ serait une non-conformité : l'administration ne doit partir que du réseau d'administration.</p><div class="tbl cards"><table><thead><tr><th>Source</th><th>Destination</th><th>Port</th><th>Justification</th><th>Propriétaire</th></tr></thead><tbody><tr><td data-l="Source">LAN</td><td data-l="Destination">web.kerwer.lab</td><td data-l="Port">443/tcp</td><td data-l="Justification">Portail patients</td><td data-l="Propriétaire">DSI</td></tr><tr><td data-l="Source">LAN</td><td data-l="Destination">dns.kerwer.lab</td><td data-l="Port">53/tcp, 53/udp</td><td data-l="Justification">Résolution de noms</td><td data-l="Propriétaire">DSI</td></tr><tr><td data-l="Source">Admin</td><td data-l="Destination">DMZ (toutes)</td><td data-l="Port">22/tcp</td><td data-l="Justification">Administration</td><td data-l="Propriétaire">DSI</td></tr></tbody></table></div></section><section class="block" id="ch9-revue-de-configuration-d-un-commutateur"><h3>Revue de configuration d'un commutateur</h3><p>Sur cet extrait, l'auditeur relève : mot de passe « type 7 » réversible au lieu d'<code>enable secret</code>, communauté SNMP par défaut, administration par Telnet en clair. Chaque point se rapporte au CIS Benchmark de l'équipement et à la mesure 8.20 (sécurité des réseaux) de l'ISO 27002.</p><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>exemple</span><button type="button" class="copy" data-copy>Copier</button></div><pre><code>service password-encryption
+enable password 7 0822455D0A16
+snmp-server community public RO
+line vty 0 4
+ transport input telnet</code></pre></div></section></section>
+        <section class="case" id="cas"><h3>Fil rouge : le réseau de la Clinique Kër Wér</h3><p>La DSI vous remet un schéma, l'inventaire (CMDB) et la matrice des flux. Le réseau comprend un LAN 10.20.10.0/24 et une DMZ 10.20.20.0/24 séparés par un pare-feu. Le lab Docker reproduit ce réseau. Votre point de connexion autorisé est la boîte à outils 10.20.10.10.</p></section>
+        <button type="button" class="btn em" data-go="pratique">Passer au TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="panel narrow" id="pratique" hidden style="margin-inline:auto">
+    
+<h2 class="sec-title"><small>Travaux pratiques · 2 h</small>Audit du réseau de la clinique</h2>
+<div class="tp-card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg></div><div><h3>Audit du réseau de la clinique</h3><p>Inventaire comparé à la CMDB, vérification de la matrice des flux à travers le pare-feu, revue des règles nftables, du DNS, du SNMP, du TLS et de la configuration du commutateur.</p></div><a class="btn gold" href="../../labs/tp05-audit-reseau.html">Ouvrir le TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></div>
+<p>Ce TP s’appuie sur le <strong>kit Docker audit-labs</strong> (voir <a href="../../ressources/#kit">Ressources</a>). Depuis le dossier du kit :</p><div class="term"><div class="term-bar"><i></i><i></i><i></i><span>kit audit-labs · votre ordinateur</span><button type="button" class="copy" data-copy>Copier</button></div><pre><code>./lab.sh demarrer 5
+./lab.sh shell 5
+./lab.sh arreter 5</code></pre></div>
+
+    <section class="case" id="cas-tp"><h3>Fil rouge : le réseau de la Clinique Kër Wér</h3><p>La DSI vous remet un schéma, l'inventaire (CMDB) et la matrice des flux. Le réseau comprend un LAN 10.20.10.0/24 et une DMZ 10.20.20.0/24 séparés par un pare-feu. Le lab Docker reproduit ce réseau. Votre point de connexion autorisé est la boîte à outils 10.20.10.10.</p></section>
+    <button type="button" class="btn em" data-go="evaluation">Passer au quiz <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+  <section class="panel narrow" id="evaluation" hidden style="margin-inline:auto">
+    <h2 class="sec-title"><small>Quiz</small>Vérifiez vos acquis</h2>
+    <p class="muted">Cliquez sur une réponse : la correction s'affiche immédiatement. Vos réponses restent sur cet appareil.</p>
+    <ol class="quiz" data-seance="5"><li class="q" data-i="0" data-a="1"><p class="qt"><span>Q1</span>Un scan découvre un hôte absent de l&#x27;inventaire. Quel est le constat ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Aucun, c&#x27;est normal</span></button><button type="button" class="opt"><span class="l">B</span><span>Défaut de gestion des actifs (inventaire incomplet) et service non maîtrisé</span></button><button type="button" class="opt"><span class="l">C</span><span>Un faux positif de nmap</span></button><button type="button" class="opt"><span class="l">D</span><span>Une non-conformité RGPD</span></button></div></li><li class="q" data-i="1" data-a="1"><p class="qt"><span>Q2</span>Le transfert de zone DNS est ouvert à tous. Quel risque ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Déni de service</span></button><button type="button" class="opt"><span class="l">B</span><span>Divulgation de la cartographie interne</span></button><button type="button" class="opt"><span class="l">C</span><span>Vol de mots de passe</span></button><button type="button" class="opt"><span class="l">D</span><span>Aucun</span></button></div></li><li class="q" data-i="2" data-a="1"><p class="qt"><span>Q3</span>Quelle preuve est la plus solide pour un constat de filtrage ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Le schéma réseau</span></button><button type="button" class="opt"><span class="l">B</span><span>L&#x27;export des règles réalisé devant l&#x27;auditeur, plus le test de flux enregistré</span></button><button type="button" class="opt"><span class="l">C</span><span>L&#x27;avis de l&#x27;administrateur</span></button><button type="button" class="opt"><span class="l">D</span><span>Une capture d&#x27;écran du tableau de bord</span></button></div></li><li class="q" data-i="3" data-a="0"><p class="qt"><span>Q4</span>« enable password 7 » sur un commutateur est un problème car…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>le chiffrement type 7 est réversible</span></button><button type="button" class="opt"><span class="l">B</span><span>le mot de passe est trop long</span></button><button type="button" class="opt"><span class="l">C</span><span>Telnet est obligatoire</span></button><button type="button" class="opt"><span class="l">D</span><span>il désactive SNMP</span></button></div></li><li class="q" data-i="4" data-a="2"><p class="qt"><span>Q5</span>Quelle version minimale de TLS est attendue aujourd&#x27;hui ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>SSL 3.0</span></button><button type="button" class="opt"><span class="l">B</span><span>TLS 1.0</span></button><button type="button" class="opt"><span class="l">C</span><span>TLS 1.2</span></button><button type="button" class="opt"><span class="l">D</span><span>TLS 1.1</span></button></div></li></ol>
+    <div class="score" id="score-5"><strong>0 / 5</strong><span></span><button type="button" class="btn small line" data-reset="5" style="margin-left:auto">Recommencer</button></div>
+    <h2 class="sec-title"><small>Synthèse</small>À retenir</h2>
+    <ol class="recap"><li>L'audit réseau compare documentation, configuration et comportement observé.</li><li>Chaque flux ouvert doit correspondre à une ligne justifiée de la matrice des flux.</li><li>Les sorties d'outils (-oA, exports de règles) sont des preuves : on les conserve avec leur empreinte.</li><li>Les services d'infrastructure (DNS, SNMP, NTP) sont souvent les plus bavards.</li></ol>
+    <h2 class="sec-title"><small>Pour aller plus loin</small>Références</h2>
+    <ul class="refs"><li>ISO/IEC 27002:2022 mesures 8.20 à 8.22</li><li>CIS Benchmarks (équipements réseau)</li><li>NIST SP 800-115</li><li>ANSSI, recommandations pour la définition d&#x27;une politique de filtrage</li></ul>
+    <button type="button" class="done-btn" data-done="5" style="color:var(--text);border-color:var(--line)"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </section>
+  <nav class="pager" aria-label="Séances précédente et suivante"><a class="pg prev" href="../04-audit-organisationnel-physique/"><small>← Séance 04</small><span>Organisationnel et physique</span></a><a class="pg next" href="../06-audit-systemes-acces/"><small>Séance 06 →</small><span>Systèmes et accès</span></a></nav>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../../seances/" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../../labs/"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>

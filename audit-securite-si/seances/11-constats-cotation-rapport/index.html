@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séance 11 · Constats, cotation et rapport · Audit de sécurité des SI</title>
+<meta name="description" content="Transformer des preuves en constats solides, les coter de façon défendable et produire un rapport qui fait agir la direction.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../../">Accueil</a><a href="../../seances/" aria-current="page">Séances</a><a href="../../labs/">TP et labs</a><a href="../../mini-mission/">Mini-mission</a><a href="../../ressources/">Ressources</a><a href="../../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+
+<section class="s-hero">
+  <div class="wrap">
+    <nav class="crumbs"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg> Toutes les séances</a></nav>
+    <p class="eyebrow" style="margin-top:14px">Séance 11 · Chapitres 18 et 19</p>
+    <h1><span class="n">11</span>Constats, cotation et rapport</h1>
+    <p class="lead">Transformer des preuves en constats solides, les coter de façon défendable et produire un rapport qui fait agir la direction.</p>
+    <ul class="chips"><li class="chip c">1 h cours</li><li class="chip t">2 h TP</li><li class="chip">3 h</li></ul>
+    <button type="button" class="done-btn" data-done="11"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </div>
+</section>
+<div class="seg-wrap"><div class="wrap"><div class="seg" role="tablist" aria-label="Parties de la séance">
+  <button role="tab" data-tab="cours" aria-selected="true">Cours</button>
+  <button role="tab" data-tab="pratique" aria-selected="false">TP</button>
+  <button role="tab" data-tab="evaluation" aria-selected="false">Quiz et synthèse</button>
+</div></div></div>
+<div class="wrap">
+  <section class="panel" id="cours">
+    <div class="layout">
+      <aside class="toc" aria-label="Sommaire"><p>Sur cette page</p><a href="#objectifs">Objectifs</a><a href="#deroule">Déroulé</a><a href="#ch18">Ch. 18 · Constats et cotation</a><a class="sub" href="#ch18-anatomie-d-un-constat">Anatomie d&#x27;un constat</a><a class="sub" href="#ch18-types-de-constats">Types de constats</a><a class="sub" href="#ch18-coter-par-le-risque">Coter par le risque</a><a class="sub" href="#ch18-cvss-pour-les-vulnerabilites-techniques">CVSS pour les vulnérabilités techniques</a><a href="#ch19">Ch. 19 · Le rapport d&#x27;audit</a><a class="sub" href="#ch19-structure-type">Structure type</a><a class="sub" href="#ch19-regles-d-ecriture">Règles d&#x27;écriture</a><a class="sub" href="#ch19-reunion-de-cloture">Réunion de clôture</a><a href="#cas">Fil rouge</a></aside>
+      <div>
+        <h2 class="sec-title" id="objectifs"><small>Objectifs</small>À la fin de la séance, vous saurez</h2>
+        <ol class="objectives"><li><span class="n">01</span><p style="margin:0">Rédiger un constat complet : critère, constat, preuve, cause, risque, recommandation</p></li><li><span class="n">02</span><p style="margin:0">Coter un constat par le risque et, pour une vulnérabilité technique, avec CVSS</p></li><li><span class="n">03</span><p style="margin:0">Structurer un rapport d'audit et sa synthèse pour la direction</p></li><li><span class="n">04</span><p style="margin:0">Préparer et conduire la réunion de clôture</p></li></ol>
+        <h2 class="sec-title" id="deroule"><small>Déroulé · 3 h</small>Plan de la séance</h2>
+        <ol class="timeline"><li><b>0 h 00</b>Cours (1 h) : constats, cotation, rapport, réunion de clôture</li><li><b>1 h 00</b>TP : rédaction et cotation des constats issus des TP 5 à 8</li><li><b>2 h 00</b>TP : génération du rapport et de la synthèse direction</li></ol>
+        <section class="chapter" id="ch18"><h2><span class="k">Chapitre 18</span>Constats et cotation</h2><section class="block" id="ch18-anatomie-d-un-constat"><h3>Anatomie d'un constat</h3><div class="tbl cards"><table><thead><tr><th>Rubrique</th><th>Contenu</th><th>Exemple (clinique)</th></tr></thead><tbody><tr><td data-l="Rubrique">Titre</td><td data-l="Contenu">Court et factuel</td><td data-l="Exemple (clinique)">Comptes actifs d'anciens salariés dans l'annuaire</td></tr><tr><td data-l="Rubrique">Critère</td><td data-l="Contenu">Exigence de référence</td><td data-l="Exemple (clinique)">PSSI §4.2 ; ISO 27002 5.18 ; procédure de départ</td></tr><tr><td data-l="Rubrique">Constat</td><td data-l="Contenu">Ce qui a été observé, chiffré</td><td data-l="Exemple (clinique)">3 des 7 départs de 2026 ont un compte actif, dont 1 administrateur du DPI</td></tr><tr><td data-l="Rubrique">Preuves</td><td data-l="Contenu">Références au registre</td><td data-l="Exemple (clinique)">P-06-03 (export LDAP), P-06-04 (export RH)</td></tr><tr><td data-l="Rubrique">Cause</td><td data-l="Contenu">Pourquoi c'est arrivé</td><td data-l="Exemple (clinique)">Aucune notification RH vers la DSI</td></tr><tr><td data-l="Rubrique">Risque</td><td data-l="Contenu">Conséquence possible pour l'organisme</td><td data-l="Exemple (clinique)">Accès non autorisé aux dossiers patients</td></tr><tr><td data-l="Rubrique">Cotation</td><td data-l="Contenu">Niveau et justification</td><td data-l="Exemple (clinique)">Élevé (gravité 3, vraisemblance 3)</td></tr><tr><td data-l="Rubrique">Recommandation</td><td data-l="Contenu">Action vérifiable, responsable, priorité</td><td data-l="Exemple (clinique)">Désactiver sous 48 h ; automatiser la notification RH ; revue trimestrielle</td></tr></tbody></table></div><div class="note"><div>Un constat se lit sans l'auditeur : un tiers doit comprendre ce qui ne va pas, pourquoi c'est important et comment le vérifier.</div></div></section><section class="block" id="ch18-types-de-constats"><h3>Types de constats</h3><ul><li><strong>Non-conformité majeure</strong> : absence ou défaillance totale d'une exigence, ou risque élevé.</li><li><strong>Non-conformité mineure</strong> : défaillance partielle ou ponctuelle.</li><li><strong>Opportunité d'amélioration</strong> : pratique conforme mais perfectible.</li><li><strong>Point fort</strong> : à signaler aussi, pour l'équilibre et la crédibilité du rapport.</li></ul></section><section class="block" id="ch18-coter-par-le-risque"><h3>Coter par le risque</h3><p>Pour un audit, la cotation qui compte est celle du <strong>risque pour l'organisme</strong>, avec les échelles de la séance 2 : gravité × vraisemblance, en tenant compte du contexte (données de santé, exposition, mesures compensatoires).</p></section><section class="block" id="ch18-cvss-pour-les-vulnerabilites-techniques"><h3>CVSS pour les vulnérabilités techniques</h3><p>Le <strong>Common Vulnerability Scoring System</strong> (FIRST) note la sévérité technique d'une vulnérabilité de 0 à 10. La version 4.0 (2023) est la plus récente ; la 3.1 reste très utilisée dans les outils. Le score de base décrit la vulnérabilité intrinsèque ; il ne tient pas compte de la valeur de l'actif. L'auditeur ajuste donc la priorité par le contexte.</p><div class="tbl cards"><table><thead><tr><th>Score CVSS</th><th>Sévérité</th></tr></thead><tbody><tr><td data-l="Score CVSS">0.1 à 3.9</td><td data-l="Sévérité">Faible</td></tr><tr><td data-l="Score CVSS">4.0 à 6.9</td><td data-l="Sévérité">Moyenne</td></tr><tr><td data-l="Score CVSS">7.0 à 8.9</td><td data-l="Sévérité">Élevée</td></tr><tr><td data-l="Score CVSS">9.0 à 10.0</td><td data-l="Sévérité">Critique</td></tr></tbody></table></div></section></section><section class="chapter" id="ch19"><h2><span class="k">Chapitre 19</span>Le rapport d&#x27;audit</h2><section class="block" id="ch19-structure-type"><h3>Structure type</h3><ul><li>Page de garde, classification (Confidentiel), liste de diffusion, historique des versions</li><li><strong>Synthèse pour la direction</strong> (1 à 2 pages) : contexte, conclusion générale, 3 à 5 risques majeurs, feuille de route</li><li>Rappel de la mission : objectifs, périmètre, exclusions, critères, période, équipe, limites</li><li>Méthodologie et échelles de cotation</li><li>Tableau de synthèse des constats (heatmap)</li><li>Constats détaillés, regroupés par domaine</li><li>Plan d'action recommandé : priorités, responsables, échéances</li><li>Annexes : registre des preuves (empreintes), journal des tests, glossaire</li></ul></section><section class="block" id="ch19-regles-d-ecriture"><h3>Règles d'écriture</h3><ul><li>Factuel, chiffré, sans adjectif inutile ni mise en cause de personnes.</li><li>Une idée par phrase, vocabulaire compréhensible par la direction dans la synthèse.</li><li>Aucun secret en clair : mots de passe masqués, données personnelles anonymisées.</li><li>Relecture par un second auditeur (contrôle qualité) avant diffusion.</li><li>Diffusion chiffrée, à la liste prévue par la lettre de mission.</li></ul></section><section class="block" id="ch19-reunion-de-cloture"><h3>Réunion de clôture</h3><p>Elle présente les constats <strong>avant</strong> le rapport final : l'audité peut apporter des preuves complémentaires ou contester. Les désaccords non résolus sont consignés dans le rapport (principe de présentation impartiale). On y annonce aussi la suite : délai de réponse, plan d'action, audit de suivi.</p></section></section>
+        <section class="case" id="cas"><h3>Fil rouge : la synthèse pour la directrice</h3><p>La directrice dispose de 10 minutes avant le conseil d'administration. Elle veut savoir si les patients sont en danger, ce qu'il faut faire en premier et combien de temps cela prendra. Vos constats techniques des séances 5 à 8 doivent devenir trois messages clairs.</p></section>
+        <button type="button" class="btn em" data-go="pratique">Passer au TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="panel narrow" id="pratique" hidden style="margin-inline:auto">
+    
+<h2 class="sec-title"><small>Travaux pratiques · 2 h</small>Atelier constats et rapport</h2>
+<div class="tp-card"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg></div><div><h3>Atelier constats et rapport</h3><p>Saisie des constats issus des TP 5 à 8, cotation par le risque et calculateur CVSS 3.1, matrice de chaleur, puis génération d&#x27;un rapport complet imprimable en PDF et exportable en Markdown.</p></div><a class="btn gold" href="../../labs/tp11-constats-rapport.html">Ouvrir le TP <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a></div>
+<p>Ce TP se fait entièrement dans le navigateur : rien à installer. Vos saisies restent sur votre appareil et s’exportent en Markdown pour le rendu.</p>
+
+    <section class="case" id="cas-tp"><h3>Fil rouge : la synthèse pour la directrice</h3><p>La directrice dispose de 10 minutes avant le conseil d'administration. Elle veut savoir si les patients sont en danger, ce qu'il faut faire en premier et combien de temps cela prendra. Vos constats techniques des séances 5 à 8 doivent devenir trois messages clairs.</p></section>
+    <button type="button" class="btn em" data-go="evaluation">Passer au quiz <svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </section>
+  <section class="panel narrow" id="evaluation" hidden style="margin-inline:auto">
+    <h2 class="sec-title"><small>Quiz</small>Vérifiez vos acquis</h2>
+    <p class="muted">Cliquez sur une réponse : la correction s'affiche immédiatement. Vos réponses restent sur cet appareil.</p>
+    <ol class="quiz" data-seance="11"><li class="q" data-i="0" data-a="1"><p class="qt"><span>Q1</span>Quelle rubrique explique POURQUOI un écart existe ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Le critère</span></button><button type="button" class="opt"><span class="l">B</span><span>La cause</span></button><button type="button" class="opt"><span class="l">C</span><span>La preuve</span></button><button type="button" class="opt"><span class="l">D</span><span>Le titre</span></button></div></li><li class="q" data-i="1" data-a="1"><p class="qt"><span>Q2</span>Le score de base CVSS tient compte de la valeur de l&#x27;actif pour l&#x27;organisme.</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Vrai</span></button><button type="button" class="opt"><span class="l">B</span><span>Faux</span></button></div><p class="expl" hidden>Il décrit la vulnérabilité ; le contexte se traite par la cotation du risque ou les métriques environnementales.</p></li><li class="q" data-i="2" data-a="1"><p class="qt"><span>Q3</span>La synthèse pour la direction contient…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>tous les constats détaillés</span></button><button type="button" class="opt"><span class="l">B</span><span>la conclusion, les risques majeurs et la feuille de route</span></button><button type="button" class="opt"><span class="l">C</span><span>les commandes nmap</span></button><button type="button" class="opt"><span class="l">D</span><span>les mots de passe trouvés</span></button></div></li><li class="q" data-i="3" data-a="1"><p class="qt"><span>Q4</span>L&#x27;audité conteste un constat en réunion de clôture sans apporter de preuve. Que fait l&#x27;auditeur ?</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>Il supprime le constat</span></button><button type="button" class="opt"><span class="l">B</span><span>Il maintient le constat et consigne le désaccord</span></button><button type="button" class="opt"><span class="l">C</span><span>Il modifie la preuve</span></button><button type="button" class="opt"><span class="l">D</span><span>Il annule l&#x27;audit</span></button></div></li><li class="q" data-i="4" data-a="2"><p class="qt"><span>Q5</span>Un score CVSS de 7.5 correspond à une sévérité…</p><div class="opts"><button type="button" class="opt"><span class="l">A</span><span>faible</span></button><button type="button" class="opt"><span class="l">B</span><span>moyenne</span></button><button type="button" class="opt"><span class="l">C</span><span>élevée</span></button><button type="button" class="opt"><span class="l">D</span><span>critique</span></button></div></li></ol>
+    <div class="score" id="score-11"><strong>0 / 5</strong><span></span><button type="button" class="btn small line" data-reset="11" style="margin-left:auto">Recommencer</button></div>
+    <h2 class="sec-title"><small>Synthèse</small>À retenir</h2>
+    <ol class="recap"><li>Critère, constat, preuve, cause, risque, cotation, recommandation : un constat complet tient sur une page.</li><li>La priorité se fixe par le risque pour l'organisme ; CVSS décrit la sévérité technique.</li><li>La synthèse direction tient en deux pages et mène à des décisions.</li><li>La réunion de clôture précède le rapport final ; les désaccords y sont consignés.</li></ol>
+    <h2 class="sec-title"><small>Pour aller plus loin</small>Références</h2>
+    <ul class="refs"><li>ISO 19011:2026 6.4 à 6.6</li><li>FIRST CVSS v3.1 et v4.0</li><li>ISO/IEC 27007</li><li>ITAF (ISACA), normes de rapport</li></ul>
+    <button type="button" class="done-btn" data-done="11" style="color:var(--text);border-color:var(--line)"><svg class="i" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-label>Marquer comme terminée</span></button>
+  </section>
+  <nav class="pager" aria-label="Séances précédente et suivante"><a class="pg prev" href="../10-conformite-rgpd-loi-2008-12/"><small>← Séance 10</small><span>Conformité et données</span></a><a class="pg next" href="../12-suivi-recommandations-soutenance/"><small>Séance 12 →</small><span>Suivi et soutenance</span></a></nav>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../../seances/" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../../labs/"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>

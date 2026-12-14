@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mini-mission : audit de la Clinique Kër Wér · Audit de sécurité des SI</title>
+<meta name="description" content="Cours Master 1 : audit de sécurité des systèmes d’information, 12 séances, TP Docker et outils en ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../">Accueil</a><a href="../seances/">Séances</a><a href="../labs/">TP et labs</a><a href="../mini-mission/" aria-current="page">Mini-mission</a><a href="../ressources/">Ressources</a><a href="../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Fil rouge · évaluation · séance 12</p><h1>Mini-mission : audit de la Clinique Kër Wér</h1><p>Par binôme, vous menez de bout en bout l'audit de sécurité d'un établissement de santé fictif de Thiès, des premiers échanges avec la directrice jusqu'à la soutenance devant le jury.</p></div></section>
+<div class="narrow prose">
+  <h2 class="sec-title" id="contexte"><small>Contexte</small>L'organisme audité</h2>
+  <p>La <strong>Clinique Kër Wér</strong> (organisme imaginaire) compte 120 salariés : direction, médecins, soignants, pharmacie, accueil, comptabilité, RH, une petite équipe informatique de trois personnes. Son SI comprend un dossier patient informatisé (DPI), un portail patients avec téléconsultation, une messagerie, un annuaire des comptes, un réseau LAN et une DMZ, du Wi-Fi personnel et invités, une salle serveurs et des sauvegardes dans le cloud.</p>
+  <p>Deux incidents ont déclenché la demande : une <strong>fraude au faux virement</strong> (changement de RIB fournisseur par simple courriel) et la <strong>perte d'un portable non chiffré</strong> contenant des données de patients.</p>
+  <h2 class="sec-title" id="commande"><small>Commande</small>Ce que demande la directrice</h2>
+  <ul>
+    <li>Savoir si les patients et la clinique sont exposés à des risques graves, et lesquels.</li>
+    <li>Savoir où la clinique se situe par rapport aux bonnes pratiques (ISO/IEC 27002) et à la loi n° 2008-12.</li>
+    <li>Disposer d'un plan d'action priorisé, réaliste pour un établissement de cette taille, avec des indicateurs de suivi.</li>
+  </ul>
+  <h2 class="sec-title" id="jalons"><small>Jalons</small>Construite au fil des TP</h2>
+  <div class="tbl cards"><table><thead><tr><th>Séance</th><th>Contribution à la mini-mission</th><th>Livrable</th></tr></thead><tbody>
+    <tr><td data-l="Séance">2</td><td data-l="Contribution">Analyse de risques, constats de gouvernance</td><td data-l="Livrable">Registre des risques</td></tr>
+    <tr><td data-l="Séance">3</td><td data-l="Contribution">Lettre de mission, plan d'audit, registre des preuves</td><td data-l="Livrable">Plan et registre</td></tr>
+    <tr><td data-l="Séance">4</td><td data-l="Contribution">Maturité organisationnelle, humaine et physique</td><td data-l="Livrable">Radar et justifications</td></tr>
+    <tr><td data-l="Séance">5 à 8</td><td data-l="Contribution">Audits réseau, systèmes et accès, applicatif, test d'intrusion</td><td data-l="Livrable">Fichiers RENDU.md</td></tr>
+    <tr><td data-l="Séance">10</td><td data-l="Contribution">Conformité loi 2008-12 et RGPD</td><td data-l="Livrable">Autodiagnostic</td></tr>
+    <tr><td data-l="Séance">11</td><td data-l="Contribution">Constats cotés et rapport complet</td><td data-l="Livrable">Rapport PDF</td></tr>
+    <tr><td data-l="Séance">12</td><td data-l="Contribution">Plan d'action, suivi et soutenance</td><td data-l="Livrable">Soutenance de 20 min</td></tr>
+  </tbody></table></div>
+  <h2 class="sec-title" id="rendu"><small>Rendu final</small>Le rapport d'audit</h2>
+  <ul>
+    <li>Synthèse pour la direction (2 pages maximum), sans jargon.</li>
+    <li>Au moins 10 constats complets, couvrant au moins 6 domaines, cotés par le risque.</li>
+    <li>Plan d'action P1 / P2 / P3 avec responsables, échéances et indicateurs.</li>
+    <li>Annexes : registre des preuves avec empreintes, journal du test d'intrusion, grille ASVS, radar de maturité.</li>
+    <li>Aucun secret en clair, aucune donnée personnelle non masquée.</li>
+  </ul>
+  <h2 class="sec-title" id="grille"><small>Évaluation</small>Grille de la soutenance (20 points)</h2>
+  <div class="tbl"><table><thead><tr><th>Critère</th><th>Points</th></tr></thead><tbody>
+    <tr><td>Synthèse direction claire, priorisée, compréhensible</td><td>4</td></tr>
+    <tr><td>Qualité des constats (critère, preuve, cause, risque)</td><td>5</td></tr>
+    <tr><td>Pertinence de la cotation et des recommandations</td><td>4</td></tr>
+    <tr><td>Plan d'action réaliste et indicateurs de suivi</td><td>3</td></tr>
+    <tr><td>Réponses aux objections, posture, respect du temps</td><td>4</td></tr>
+  </tbody></table></div>
+  <div class="note"><div>Le jury joue la directrice générale, le RSSI et un administrateur qui conteste certains constats. Préparez vos preuves : un constat sans preuve ne résiste pas à la première objection.</div></div>
+  <p style="margin-top:24px"><a class="btn gold" href="../labs/tp12-suivi-soutenance.html">Ouvrir l'outil de soutenance</a></p>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../seances/"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../labs/"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>

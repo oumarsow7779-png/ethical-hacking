@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ressources · Audit de sécurité des SI</title>
+<meta name="description" content="Cours Master 1 : audit de sécurité des systèmes d’information, 12 séances, TP Docker et outils en ligne.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B5D3F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081510" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('aud-theme'));if(t)document.documentElement.dataset.theme=t;}catch(e){}})();window.AUD={root:"../"};</script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../" aria-label="Accueil"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#10251C" stroke="#C9A227" stroke-width="1.3"/><circle cx="14.8" cy="14.6" r="4.3" stroke="#C9A227" stroke-width="2.2"/><path d="m18 17.8 3.4 3.4" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="brand-text"><strong>Audit de sécurité des SI</strong><small>Université Amadou Mahtar Mbow · Master 1</small></span></a>
+  <nav class="topnav" aria-label="Navigation principale"><a href="../">Accueil</a><a href="../seances/">Séances</a><a href="../labs/">TP et labs</a><a href="../mini-mission/">Mini-mission</a><a href="../ressources/" aria-current="page">Ressources</a><a href="../../">Cours CEH</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-open-search aria-label="Rechercher (Ctrl K)"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" type="button" id="theme-toggle" aria-label="Changer de thème"><svg class="i i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="i i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+  </div>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<main id="contenu">
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Ressources</p><h1>Kit de labs, références et glossaire</h1><p>Tout ce qu'il faut pour préparer les TP Docker, retrouver les référentiels cités dans le cours et réviser le vocabulaire.</p></div></section>
+<div class="narrow prose">
+  <h2 class="sec-title" id="kit"><small>TP 05 à 08</small>Installer le kit Docker audit-labs</h2>
+  <ol>
+    <li>Installez <strong>Docker Desktop</strong> (macOS Intel ou Apple Silicon, Windows avec WSL 2, ou Linux) et donnez-lui au moins 4 Go de mémoire.</li>
+    <li>Téléchargez le kit : <a class="btn small em" href="../telechargements/audit-labs.zip" download>audit-labs.zip</a>, puis décompressez-le, par exemple dans votre dossier Documents.</li>
+    <li>Ouvrez un Terminal dans le dossier du kit et construisez les images <strong>avant la séance 5</strong> (10 à 15 minutes, environ 2 Go) :</li>
+  </ol>
+  <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>votre ordinateur</span><button type="button" class="copy" data-copy>Copier</button></div><pre><code>cd ~/Documents/audit-labs
+chmod +x lab.sh
+./lab.sh preparer</code></pre></div>
+  <p>Le jour du TP, par exemple pour le TP 05 :</p>
+  <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>votre ordinateur</span><button type="button" class="copy" data-copy>Copier</button></div><pre><code>./lab.sh demarrer 5
+./lab.sh shell 5</code></pre></div>
+  <p>Arrêtez toujours le lab en fin de séance avec <code>./lab.sh arreter 5</code>. Sous Windows, utilisez Git Bash ou un terminal WSL.</p>
+  <div class="tbl cards"><table><thead><tr><th>Problème</th><th>Solution</th></tr></thead><tbody>
+    <tr><td data-l="Problème">permission denied sur ./lab.sh</td><td data-l="Solution"><code>chmod +x lab.sh</code></td></tr>
+    <tr><td data-l="Problème">Cannot connect to the Docker daemon</td><td data-l="Solution">Lancez Docker Desktop et attendez qu'il soit prêt</td></tr>
+    <tr><td data-l="Problème">Pool overlaps with other one</td><td data-l="Solution"><code>./lab.sh tout-arreter</code> puis <code>docker network prune</code></td></tr>
+    <tr><td data-l="Problème">Le port 8080 est occupé (TP 07)</td><td data-l="Solution">Remplacez 8080 par 8081 dans <code>tp/07-audit-applicatif/docker-compose.yml</code></td></tr>
+    <tr><td data-l="Problème">Repartir de zéro</td><td data-l="Solution"><code>./lab.sh reinit 6</code></td></tr>
+  </tbody></table></div>
+
+  <h2 class="sec-title" id="charte"><small>Éthique</small>Charte du labo</h2>
+  <ul>
+    <li>Les tests ne visent que les machines des labs ; aucune cible n'est exposée hors de votre ordinateur.</li>
+    <li>Hors labo, un test technique exige une convention signée par le propriétaire des systèmes (loi n° 2008-11).</li>
+    <li>La Clinique Kër Wér, ses salariés, ses patients et ses mots de passe sont fictifs ; masquez néanmoins les secrets dans vos rendus, comme dans une vraie mission.</li>
+    <li>Le dossier <code>common/</code> du kit construit les machines : le lire avant le TP revient à lire le corrigé.</li>
+  </ul>
+
+  <h2 class="sec-title" id="references"><small>Bibliographie</small>Référentiels cités</h2>
+  <div class="tbl"><table><thead><tr><th>Référentiel</th><th>Usage dans le cours</th></tr></thead><tbody>
+    <tr><td>ISO 19011:2026</td><td>Principes et conduite de l'audit (séances 1, 3, 11, 12)</td></tr>
+    <tr><td>ISO/IEC 27001:2022, 27002:2022, 27005:2022, 27007, 27008</td><td>SMSI, mesures, risques, audit du SMSI et des mesures</td></tr>
+    <tr><td>ISO/IEC 27037, 27017, 27018, 27701 ; ISO 22301</td><td>Preuves numériques, cloud, vie privée, continuité</td></tr>
+    <tr><td>EBIOS Risk Manager (ANSSI)</td><td>Analyse de risques (séance 2)</td></tr>
+    <tr><td>COBIT 2019, ITAF (ISACA), normes de l'IIA</td><td>Gouvernance et pratique professionnelle de l'audit</td></tr>
+    <tr><td>NIST CSF 2.0, SP 800-53, SP 800-115</td><td>Maturité, catalogue de mesures, tests techniques</td></tr>
+    <tr><td>CIS Controls v8.1 et CIS Benchmarks</td><td>Contrôles priorisés, configurations de référence (séances 5 et 6)</td></tr>
+    <tr><td>OWASP ASVS 5.0, WSTG</td><td>Audit applicatif (séance 7)</td></tr>
+    <tr><td>PTES, MITRE ATT&amp;CK, référentiel PASSI</td><td>Tests d'intrusion (séance 8)</td></tr>
+    <tr><td>FIRST CVSS v3.1 et v4.0</td><td>Cotation technique (séance 11)</td></tr>
+    <tr><td>CSA Cloud Controls Matrix</td><td>Audit du cloud (séance 9)</td></tr>
+    <tr><td>Lois n° 2008-11 et 2008-12, décret n° 2008-721, loi sur la cybersécurité de 2026 ; Convention de Malabo ; RGPD</td><td>Cadre juridique (séances 1 et 10)</td></tr>
+  </tbody></table></div>
+
+  <h2 class="sec-title" id="glossaire"><small>Vocabulaire</small>Glossaire</h2>
+  <div class="tbl cards"><table><thead><tr><th>Terme</th><th>Définition</th></tr></thead><tbody>
+    <tr><td data-l="Terme">ASVS</td><td data-l="Définition">Application Security Verification Standard (OWASP) : exigences vérifiables pour les applications</td></tr>
+    <tr><td data-l="Terme">BIA</td><td data-l="Définition">Bilan d'impact sur l'activité : base des objectifs de continuité</td></tr>
+    <tr><td data-l="Terme">CDP</td><td data-l="Définition">Commission de protection des données personnelles du Sénégal</td></tr>
+    <tr><td data-l="Terme">Chaîne de conservation</td><td data-l="Définition">Traçabilité des transferts de garde d'une preuve</td></tr>
+    <tr><td data-l="Terme">CMDB</td><td data-l="Définition">Base de gestion des configurations : inventaire des actifs et de leurs relations</td></tr>
+    <tr><td data-l="Terme">Constat</td><td data-l="Définition">Résultat de l'évaluation des preuves au regard des critères</td></tr>
+    <tr><td data-l="Terme">Critères d'audit</td><td data-l="Définition">Exigences de référence auxquelles on compare les preuves</td></tr>
+    <tr><td data-l="Terme">CVSS</td><td data-l="Définition">Système de notation de la sévérité des vulnérabilités (FIRST)</td></tr>
+    <tr><td data-l="Terme">DPI</td><td data-l="Définition">Dossier patient informatisé</td></tr>
+    <tr><td data-l="Terme">IDOR</td><td data-l="Définition">Référence directe à un objet sans contrôle d'autorisation</td></tr>
+    <tr><td data-l="Terme">Matrice des flux</td><td data-l="Définition">Liste des communications autorisées entre zones, avec leur justification</td></tr>
+    <tr><td data-l="Terme">PCA / PRA</td><td data-l="Définition">Plans de continuité et de reprise d'activité</td></tr>
+    <tr><td data-l="Terme">PSSI</td><td data-l="Définition">Politique de sécurité des systèmes d'information</td></tr>
+    <tr><td data-l="Terme">Revue des habilitations</td><td data-l="Définition">Contrôle périodique que chaque droit d'accès est encore justifié</td></tr>
+    <tr><td data-l="Terme">RTO / RPO</td><td data-l="Définition">Durée d'interruption maximale / perte de données maximale admissibles</td></tr>
+    <tr><td data-l="Terme">SMSI</td><td data-l="Définition">Système de management de la sécurité de l'information (ISO/IEC 27001)</td></tr>
+  </tbody></table></div>
+</div>
+
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <p class="warn"><strong>Usage strictement pédagogique.</strong> Les tests techniques présentés ici ne se pratiquent que dans le labo Docker isolé, ou sur un système réel avec une autorisation écrite de son propriétaire (loi n° 2008-11 sur la cybercriminalité). Les données des labs sont fictives ; la Clinique Kër Wér est un organisme imaginaire.</p>
+    <p>Université Amadou Mahtar Mbow · Master 1 · Audit de sécurité des SI · 36 h (20 h de cours, 16 h de TP)</p>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="Navigation mobile"><a href="../"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Accueil</span></a><a href="../seances/"><svg class="i" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5v-15Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/></svg><span>Séances</span></a><a href="../labs/"><svg class="i" viewBox="0 0 24 24"><path d="M9 3.5h6M10 3.5v6L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5v-6"/><path d="M7.5 14.5h9"/></svg><span>TP</span></a><button type="button" data-open-search><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Recherche</span></button></nav>
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Recherche" hidden>
+  <div class="search-panel">
+    <div class="search-bar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="search-input" placeholder="ISO 19011, CVSS, habilitations, loi 2008-12…" autocomplete="off" aria-label="Rechercher dans le cours"><button type="button" data-close-search>Fermer</button></div>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint">Astuce : Ctrl K ou / pour ouvrir la recherche.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../assets/js/site.js?v=2026-12" defer></script>
+</body>
+</html>
